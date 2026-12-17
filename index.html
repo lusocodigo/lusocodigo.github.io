@@ -11,357 +11,358 @@
   <meta property="og:url" content="https://lusocodigo.org" />
   <meta property="og:image" content="https://lusocodigo.org/assets/logotipo_lusocodigo.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
-  <style>
-    :root {
-      --fundo: #071220;
-      --fundo-cartao: #0d1d31;
-      --fundo-codigo: #050d17;
-      --borda: rgba(229, 185, 78, 0.22);
-      --borda-suave: rgba(148, 163, 184, 0.16);
-      --texto: #e6edf6;
-      --texto-suave: #9fb0c7;
-      --ouro: #e5b94e;
-      --esmeralda: #22c55e;
-      --esmeralda-escuro: #0f3d2e;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top center, #0e243d 0%, var(--fundo) 55%);
-      color: var(--texto);
-      line-height: 1.65;
-    }
-    a { color: var(--ouro); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    header {
-      border-bottom: 1px solid var(--borda-suave);
-      background: rgba(7, 18, 32, 0.85);
-      backdrop-filter: blur(8px);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .marca {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 700;
-      font-size: 1.15rem;
-      color: var(--texto);
-    }
-    .marca img { width: 36px; height: 36px; }
-    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
-    .nav-links a { color: var(--texto-suave); }
-    .nav-links a:hover { color: var(--ouro); text-decoration: none; }
-    .hero {
-      text-align: center;
-      padding: 68px 0 56px;
-    }
-    .hero-logo { width: 144px; height: 144px; margin-bottom: 20px; filter: drop-shadow(0 12px 28px rgba(0,0,0,0.45)); }
-    .etiqueta {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      line-height: 1.15;
-      margin: 0 0 18px;
-      letter-spacing: -0.02em;
-    }
-    .hero p {
-      max-width: 740px;
-      margin: 0 auto 30px;
-      font-size: 1.12rem;
-      color: var(--texto-suave);
-    }
-    .acoes { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.94; }
-    .btn-primario { background: var(--ouro); color: #09131f; }
-    .btn-secundario { background: var(--fundo-cartao); color: var(--texto); border: 1px solid var(--borda); }
-    section { padding: 54px 0; border-top: 1px solid var(--borda-suave); }
-    h2 { font-size: 1.75rem; margin: 0 0 12px; color: var(--ouro); }
-    .subtitulo { color: var(--texto-suave); margin: 0 0 28px; max-width: 760px; }
-    .grelha {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .cartao {
-      background: var(--fundo-cartao);
-      border: 1px solid var(--borda-suave);
-      border-radius: 12px;
-      padding: 22px;
-    }
-    .cartao h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--texto); }
-    .cartao p { margin: 0; color: var(--texto-suave); font-size: 0.95rem; }
-    .tabela-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: var(--fundo-cartao);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--borda-suave);
-    }
-    th, td {
-      padding: 13px 16px;
-      text-align: left;
-      border-bottom: 1px solid var(--borda-suave);
-      font-size: 0.95rem;
-    }
-    th { background: rgba(229, 185, 78, 0.08); color: var(--ouro); font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
-    code, pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    pre {
-      background: var(--fundo-codigo);
-      border: 1px solid var(--borda-suave);
-      border-radius: 10px;
-      padding: 18px;
-      overflow-x: auto;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: #dbeafe;
-      margin: 0;
-    }
-    .exemplos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-      margin-top: 22px;
-    }
-    .nota-institucional {
-      background: linear-gradient(135deg, rgba(15, 61, 46, 0.45), rgba(13, 29, 49, 0.9));
-      border: 1px solid var(--borda);
-      border-radius: 12px;
-      padding: 24px;
-    }
-    footer {
-      border-top: 1px solid var(--borda-suave);
-      padding: 36px 0 48px;
-      color: var(--texto-suave);
-      font-size: 0.92rem;
-    }
-    .rodape-flex {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
+  <header class="topo">
     <div class="container nav">
       <a class="marca" href="#">
         <img src="assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
-        <span>LusoCódigo (<code>.luso</code>)</span>
+        <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
       </a>
-      <nav class="nav-links">
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links">
         <a href="#missao">Missão</a>
         <a href="#niveis">7 Níveis</a>
+        <a href="#consola">Consola</a>
         <a href="#arquiteturas">Arquiteturas</a>
         <a href="#transparencia">Transparência</a>
         <a href="#sustentabilidade">Sustentabilidade</a>
-        <a href="https://github.com/lusocodigo">GitHub</a>
+        <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero" style="border-top:none;">
-      <img class="hero-logo" src="assets/logotipo_lusocodigo.png" alt="Logótipo LusoCódigo" />
-      <div class="etiqueta">Versão 0.2.0 · Pré-lançamento experimental · Licença MIT</div>
-      <h1>Programação do silício ao alto nível em Português Clássico</h1>
-      <p>
-        Compilador multinível pedagógico para falantes nativos de Português, com tabelas externas de arquiteturas,
-        seis processadores suportados e zero dependências externas em tempo de execução.
-      </p>
-      <div class="acoes">
-        <a class="btn btn-primario" href="https://github.com/lusocodigo">Explorar no GitHub</a>
-        <a class="btn btn-secundario" href="#niveis">Ver os 7 níveis</a>
-        <a class="btn btn-secundario" href="#sustentabilidade">Visão e Sustentabilidade</a>
-      </div>
-    </section>
-
-    <section id="missao">
-      <h2>Missão e Soberania Tecnológica Lusófona</h2>
-      <p class="subtitulo">
-        Mais de 260 milhões de pessoas falam Português, mas quem começa na computação enfrenta uma dupla barreira:
-        compreender a lógica da máquina e dominar primeiro o inglês técnico. O LusoCódigo remove essa barreira linguística
-        sem esconder como o computador realmente funciona.
-      </p>
-      <div class="grelha">
-        <div class="cartao">
-          <h3>100% Português Clássico</h3>
-          <p>Palavras-chave, diretivas, instruções, biblioteca padrão, diagnósticos e linha de comandos escritos em Português rigoroso e uniforme, sem abreviaturas opacas.</p>
+      <div class="container">
+        <div class="hero-brasao-wrap">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <img class="hero-logo" src="assets/logotipo_lusocodigo.png" alt="Logótipo LusoCódigo" />
         </div>
-        <div class="cartao">
-          <h3>Zero Dependências Externas</h3>
-          <p>O núcleo do compilador, os empacotadores nativos (Linux, Windows e macOS) e o servidor de editor utilizam apenas a biblioteca padrão do Python (&gt;= 3.12).</p>
+        <div>
+          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.2.0 · Pré-lançamento Experimental · Licença MIT</span>
         </div>
-        <div class="cartao">
-          <h3>Orientado a Dados</h3>
-          <p>Nenhum código de operação fixo no motor: toda a codificação binária e perfis de processador residem em tabelas JSON validadas por esquema.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="niveis">
-      <h2>Progressão Pedagógica em 7 Níveis</h2>
-      <p class="subtitulo">Uma única linguagem contínua — do binário visual e hexadecimal à programação estruturada e de alto nível.</p>
-      <div class="tabela-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nível</th>
-              <th>Designação</th>
-              <th>O que o aluno aprende</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>0.1</strong></td><td>Binário Direto e Visual</td><td>Dígitos binários literais (<code>0</code>/<code>1</code>) em octetos e visualização gráfica em texto (<code>█</code>/<code>░</code>)</td></tr>
-            <tr><td><strong>0.2</strong></td><td>Hexadecimal Direto</td><td>Representação octeto a octeto em hexadecimal literal</td></tr>
-            <tr><td><strong>0.3</strong></td><td>Montagem Clássica</td><td>Instruções reais 1-para-1 do processador, ordem nativa e vírgulas</td></tr>
-            <tr><td><strong>0.4</strong></td><td>Montagem Luso</td><td>Ordem uniforme <code>origem → destino</code> com preposições em Português</td></tr>
-            <tr><td><strong>1</strong></td><td>Montagem Portátil</td><td>Registos universais e síntese automática multi-arquitetura</td></tr>
-            <tr><td><strong>2</strong></td><td>Estruturado</td><td>Tipagem estática, funções, ciclos naturais e blocos <code>montador_início</code></td></tr>
-            <tr><td><strong>3</strong></td><td>Alto Nível</td><td>Estruturas, listas, dicionários, textos, contagem automática de referências e biblioteca padrão</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="exemplos-grid">
-        <div class="cartao">
-          <h3 style="margin-bottom:12px;">Nível 1 (Montagem Portátil)</h3>
-          <pre>.nível 1
-
-inicio:
-    mover_valor 0 para acumulador
-    mover_valor 10 para contador
-ciclo:
-    somar contador em acumulador
-    decrementar contador
-    comparar contador com 0
-    saltar_se_diferente ciclo
-    retornar</pre>
-        </div>
-        <div class="cartao">
-          <h3 style="margin-bottom:12px;">Nível 3 (Alto Nível)</h3>
-          <pre>.nível 3
-
-importar "padrão/matematica.luso"
-importar "padrão/formatacao.luso"
-
-função principal() -&gt; inteiro_64:
-    variável resultado = fatorial(5)
-    escrever_inteiro_linha(resultado)
-    devolver 0</pre>
-        </div>
-      </div>
-    </section>
-
-    <section id="arquiteturas">
-      <h2>Arquiteturas, Empacotamento e Editores</h2>
-      <div class="grelha">
-        <div class="cartao">
-          <h3>6 Arquiteturas Reais</h3>
-          <p><code>x86_64</code>, <code>arm64</code>, <code>riscv64</code>, <code>avr</code>, <code>z80</code> e <code>mos6502</code>, com perfis modulares de processador e validação cruzada contra desmontador externo.</p>
-        </div>
-        <div class="cartao">
-          <h3>Saídas Nativas</h3>
-          <p>Geração direta de executáveis e objetos para Linux, Windows e macOS, além de binário puro e hexadecimal Intel.</p>
-        </div>
-        <div class="cartao">
-          <h3>Ferramentas e Editores</h3>
-          <p>Simulador passo a passo, Raio-X Pedagógico, extensão oficial para VS Code e Antigravity IDE, e integrações prontas para Neovim, JetBrains, Helix, Zed e Sublime Text.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="transparencia">
-      <h2>Transparência sobre a Origem e Auditoria</h2>
-      <div class="nota-institucional">
-        <p style="margin-top:0;">
-          O LusoCódigo nasceu da iniciativa de um fundador autodidata em aprendizagem contínua de programação e arquitetura de computadores,
-          com a prototipagem inicial (<code>0.2.0</code> — pré-lançamento experimental) desenvolvida com apoio intensivo de ferramentas de Inteligência Artificial,
-          sob tipagem estrita (<code>mypy --strict</code>), testes automatizados multiplataforma e regras explícitas de governação.
+        <h1>Programação do silício ao alto nível em Português Clássico</h1>
+        <p class="hero-sub">
+          Um compilador multinível pedagógico para falantes nativos de Português, orientado por tabelas externas
+          de arquitetura, com seis processadores reais e zero dependências externas em tempo de execução.
         </p>
-        <p style="margin-bottom:0;">
-          Por estar em evolução aberta rumo à estabilidade, convidamos programadores experientes, professores, linguistas e estudantes
-          a auditar o código, testar os níveis pedagógicos e contribuir para o projeto através da organização no GitHub.
-        </p>
+        <div class="acoes">
+          <a class="btn btn-primario" href="https://github.com/lusocodigo">Explorar Organização no GitHub</a>
+          <a class="btn btn-secundario" href="#niveis">Experimentar os 7 Níveis</a>
+          <a class="btn btn-secundario" href="#sustentabilidade">Visão Institucional</a>
+        </div>
+
+        <div class="metricas">
+          <div class="metrica">
+            <span class="metrica-valor">7 Níveis</span>
+            <span class="metrica-rotulo">Do binário visual (0.1) ao alto nível (3)</span>
+          </div>
+          <div class="metrica">
+            <span class="metrica-valor">6 Processadores</span>
+            <span class="metrica-rotulo">x86_64, arm64, riscv64, avr, z80, mos6502</span>
+          </div>
+          <div class="metrica">
+            <span class="metrica-valor">0 Dependências</span>
+            <span class="metrica-rotulo">Apenas biblioteca padrão do Python (&gt;= 3.12)</span>
+          </div>
+          <div class="metrica">
+            <span class="metrica-valor">100% Português</span>
+            <span class="metrica-rotulo">Sintaxe, consola, diagnósticos e manuais</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="sustentabilidade">
-      <h2>Plano de Sustentabilidade</h2>
-      <p class="subtitulo">
-        O compilador e os manuais são e continuarão a ser <strong>gratuitos e abertos sob Licença MIT</strong>.
-        Para garantir manutenção contínua, infraestrutura e dedicação de tempo ao projeto, estão previstos quatro pilares de apoio:
-      </p>
-      <div class="grelha">
-        <div class="cartao">
-          <h3>Apoio Comunitário</h3>
-          <p>Doações voluntárias e patrocínios recorrentes (como futuro <em>GitHub Sponsors</em>) por parte da comunidade.</p>
+    <section id="missao" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Propósito e Soberania Digital</span>
+          <h2>Remover a barreira linguística sem esconder a máquina</h2>
+          <p class="subtitulo">
+            Mais de 260 milhões de pessoas falam Português em todo o mundo, mas quem entra na computação enfrenta uma dupla barreira:
+            compreender a lógica do computador e dominar primeiro o inglês técnico. O LusoCódigo elimina esse obstáculo de forma rigorosa.
+          </p>
         </div>
-        <div class="cartao">
-          <h3>Apoio Institucional</h3>
-          <p>Parcerias educativas e governamentais com escolas, universidades e programas públicos nos países lusófonos.</p>
-        </div>
-        <div class="cartao">
-          <h3>Artigos da Marca</h3>
-          <p>Disponibilização futura de artigos oficiais (camisolas, autocolantes e material de apoio) cuja receita reverta para o projeto.</p>
-        </div>
-        <div class="cartao">
-          <h3>Conteúdos Educativos</h3>
-          <p>Edições impressas, oficinas e formação para docentes, mantendo sempre o compilador aberto e gratuito.</p>
+
+        <div class="grelha-3">
+          <article class="cartao">
+            <div class="cartao-icone">Aa</div>
+            <h3>Português Clássico Uniforme</h3>
+            <p>Palavras-chave, diretivas, instruções, biblioteca padrão e mensagens de diagnóstico seguem um léxico rigoroso e inteiramente em minúsculas na linguagem <code>.luso</code>.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-icone">{}</div>
+            <h3>Arquitetura Orientada a Dados</h3>
+            <p>O motor binário e o desmontador não contêm códigos de operação fixos: toda a codificação reside em tabelas JSON externas validadas por esquema.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-icone">⚙</div>
+            <h3>Da Escola ao Hardware Real</h3>
+            <p>Gera executáveis e objetos nativos diretamente para Linux, Windows e macOS, além de binário puro e hexadecimal Intel para sistemas embebidos.</p>
+          </article>
         </div>
       </div>
-      <p style="margin-top:18px; color:var(--texto-suave); font-size:0.93rem;">
-        <em>Estado atual (0.2.0): ainda não existem contas ou plataformas de pagamento ativas — esta secção apresenta o plano institucional previsto.</em>
-      </p>
+    </section>
+
+    <section id="niveis" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Raio-X Pedagógico</span>
+          <h2>Explore a progressão contínua dos 7 Níveis</h2>
+          <p class="subtitulo">
+            Selecione qualquer nível abaixo para comparar como o LusoCódigo liga o código binário literal à programação moderna em Português.
+          </p>
+        </div>
+
+        <div class="explorador">
+          <div class="explorador-tabs" role="tablist" aria-label="Níveis pedagógicos do LusoCódigo">
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.1">0.1 · Binário</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.2">0.2 · Hexadecimal</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.3">0.3 · Montagem Clássica</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.4">0.4 · Montagem Luso</button>
+            <button class="tab-nivel ativo" type="button" role="tab" data-nivel="1" aria-selected="true">1 · Portátil</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="2">2 · Estruturado</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="3">3 · Alto Nível</button>
+          </div>
+
+          <div class="explorador-corpo">
+            <div class="editor-janela">
+              <div class="editor-barra">
+                <div class="editor-pontos">
+                  <span class="p1"></span><span class="p2"></span><span class="p3"></span>
+                  <code id="nivel-ficheiro" style="margin-left:8px;">nivel1_soma_portatil.luso</code>
+                </div>
+                <button id="btn-copiar-nivel" class="btn-copiar" type="button">Copiar código</button>
+              </div>
+              <pre id="nivel-codigo" class="editor-codigo"></pre>
+            </div>
+
+            <div class="nivel-ficha">
+              <div>
+                <h3 id="nivel-titulo">Nível 1 — Montagem Portátil Multi-Arquitetura</h3>
+                <p id="nivel-descricao"></p>
+                <ul id="nivel-pontos" class="nivel-pontos"></ul>
+              </div>
+              <div id="nivel-rodape" class="nivel-rodape-tag"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="consola" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Superfície Única em Português Controlado</span>
+          <h2>Uma linha de comandos sem opções crípticas</h2>
+          <p class="subtitulo">
+            Em vez de siglas ou opções com <code>--</code>, a consola utiliza verbos e complementos completos em Português claro.
+          </p>
+        </div>
+
+        <div class="terminal-grid">
+          <div class="cmd-cartao">
+            <div class="cmd-topo">
+              <span class="cmd-titulo">Compilar para executável nativo</span>
+              <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo compilar exemplos/nivel2_fatorial.luso arquitetura x86_64 modelo x86_64_generico formato executavel_linux saida fatorial">Copiar</button>
+            </div>
+            <code class="cmd-linha"><span class="prompt">$</span>lusocodigo compilar exemplos/nivel2_fatorial.luso arquitetura x86_64 modelo x86_64_generico formato executavel_linux saida fatorial</code>
+          </div>
+
+          <div class="cmd-cartao">
+            <div class="cmd-topo">
+              <span class="cmd-titulo">Traduzir entre níveis com preposições</span>
+              <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo traduzir exemplos/nivel03_soma_nativa_x86_64.luso para nivel 0.4 com preposicoes">Copiar</button>
+            </div>
+            <code class="cmd-linha"><span class="prompt">$</span>lusocodigo traduzir exemplos/nivel03_soma_nativa_x86_64.luso para nivel 0.4 com preposicoes</code>
+          </div>
+
+          <div class="cmd-cartao">
+            <div class="cmd-topo">
+              <span class="cmd-titulo">Inspecionar binário e Raio-X visual</span>
+              <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo inspecionar exemplos/nivel1_soma_portatil.luso com visual">Copiar</button>
+            </div>
+            <code class="cmd-linha"><span class="prompt">$</span>lusocodigo inspecionar exemplos/nivel1_soma_portatil.luso com visual</code>
+          </div>
+
+          <div class="cmd-cartao">
+            <div class="cmd-topo">
+              <span class="cmd-titulo">Corrigir ortografia e sintaxe</span>
+              <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo corrigir meu_programa.luso">Copiar</button>
+            </div>
+            <code class="cmd-linha"><span class="prompt">$</span>lusocodigo corrigir meu_programa.luso</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquiteturas" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Ecossistema Completo</span>
+          <h2>Arquiteturas, formatos e ferramentas de editor</h2>
+        </div>
+
+        <div class="grelha-3">
+          <article class="cartao">
+            <h3>6 Arquiteturas Reais</h3>
+            <p>Tabelas modulares com perfis por herança e validação cruzada contra desmontador externo.</p>
+            <div class="chips">
+              <code class="chip">x86_64</code>
+              <code class="chip">arm64</code>
+              <code class="chip">riscv64</code>
+              <code class="chip">avr</code>
+              <code class="chip">z80</code>
+              <code class="chip">mos6502</code>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <h3>Empacotadores Nativos</h3>
+            <p>Geração direta sem ligadores externos obrigatórios para os principais formatos de sistema.</p>
+            <div class="chips">
+              <code class="chip">executavel_linux</code>
+              <code class="chip">executavel_windows</code>
+              <code class="chip">executavel_macos</code>
+              <code class="chip">binario_puro</code>
+              <code class="chip">hexadecimal_intel</code>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <h3>Editores e Diagnóstico</h3>
+            <p>Extensão oficial empacotada em <code>.vsix</code>, servidor de editor e configurações prontas.</p>
+            <div class="chips">
+              <span class="chip">VS Code</span>
+              <span class="chip">Antigravity IDE</span>
+              <span class="chip">Neovim</span>
+              <span class="chip">JetBrains</span>
+              <span class="chip">Helix</span>
+              <span class="chip">Zed</span>
+              <span class="chip">Sublime</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="transparencia" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Integridade e Governação</span>
+          <h2>Transparência sobre a origem e convite à auditoria</h2>
+        </div>
+
+        <div class="nota-institucional">
+          <div>
+            <p>
+              O <strong>LusoCódigo</strong> nasceu da iniciativa de um fundador autodidata em aprendizagem contínua de programação
+              e arquitetura de computadores. A base inicial (<code>0.2.0</code> — pré-lançamento experimental) foi prototipada
+              com apoio intensivo de Inteligência Artificial, orientada pela visão pedagógica do projeto e validada por tipagem
+              estrita e integração contínua multiplataforma.
+            </p>
+            <p>
+              Por estar em evolução aberta rumo à versão estável <code>1.0.0</code>, convidamos programadores experientes,
+              professores, linguistas e estudantes de todo o espaço lusófono a auditar o código, testar os níveis pedagógicos
+              e colaborar na construção coletiva do compilador.
+            </p>
+          </div>
+          <div class="auditoria-lista">
+            <h3>Controlo de Qualidade</h3>
+            <ul>
+              <li>Tipagem estrita (<code>mypy --strict</code>)</li>
+              <li>Suíte automatizada em Ubuntu, Windows e macOS</li>
+              <li>Regras explícitas para IAs em <code>AGENTS.md</code></li>
+              <li>Revisão humana obrigatória em Pedidos de Integração</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sustentabilidade" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Modelo Aberto e Voluntário</span>
+          <h2>Plano de Sustentabilidade</h2>
+          <p class="subtitulo">
+            O código-fonte, os manuais e as ferramentas do LusoCódigo são e permanecerão <strong>gratuitos e abertos sob Licença MIT</strong>.
+            Estes quatro pilares destinam-se exclusivamente a manter o projeto vivo e financiar tempo dedicado de evolução.
+          </p>
+        </div>
+
+        <div class="grelha-4">
+          <article class="cartao">
+            <div class="cartao-icone">♥</div>
+            <h3>Apoio Comunitário</h3>
+            <p>Doações voluntárias e patrocínios recorrentes (como futuro <em>GitHub Sponsors</em>) por parte da comunidade.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-icone">🏛</div>
+            <h3>Apoio Institucional</h3>
+            <p>Parcerias educativas e governamentais com escolas, universidades e programas públicos nos países lusófonos.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-icone">🛡</div>
+            <h3>Artigos da Marca</h3>
+            <p>Disponibilização futura de artigos oficiais (camisolas, autocolantes e cadernos) revertendo para a manutenção.</p>
+          </article>
+          <article class="cartao">
+            <div class="cartao-icone">📘</div>
+            <h3>Conteúdos Educativos</h3>
+            <p>Guiões impressos, oficinas e formação para docentes, mantendo sempre o compilador aberto e gratuito.</p>
+          </article>
+        </div>
+
+        <div class="aviso-estado">
+          <strong>Estado atual (0.2.0):</strong> ainda não existem contas ou plataformas de pagamento ativas. Esta secção apresenta o plano institucional previsto para a fase de maturidade.
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    <div class="container rodape-flex">
-      <div>
-        <strong>LusoCódigo</strong> — Licença MIT · Python &gt;= 3.12<br />
-        Página oficial: <a href="https://lusocodigo.org">lusocodigo.org</a> · Organização: <a href="https://github.com/lusocodigo">github.com/lusocodigo</a>
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="marca" href="#" style="margin-bottom:10px;">
+            <img src="assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+            <span class="marca-texto">LusoCódigo</span>
+          </a>
+          <p style="margin:0; max-width:340px;">
+            Compilador multinível pedagógico em Português Clássico — do silício ao alto nível, sem dependências externas.
+          </p>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="rodape-links">
+            <li><a href="https://github.com/lusocodigo">Organização no GitHub</a></li>
+            <li><a href="#niveis">Explorador dos 7 Níveis</a></li>
+            <li><a href="#transparencia">Transparência e Auditoria</a></li>
+            <li><a href="#sustentabilidade">Plano de Sustentabilidade</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto Oficial</h4>
+          <ul class="rodape-links">
+            <li>Geral e parcerias: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a></li>
+            <li>Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a></li>
+            <li>Domínio principal: <a href="https://lusocodigo.org">lusocodigo.org</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        Contacto institucional: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a><br />
-        Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a>
+      <div class="rodape-base">
+        <span>Distribuído sob a <strong>Licença MIT</strong> · Python &gt;= 3.12</span>
+        <span>Comunidade Lusófona · Código Aberto</span>
       </div>
     </div>
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
