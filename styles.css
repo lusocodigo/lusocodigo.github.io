@@ -116,7 +116,8 @@ a:hover {
   white-space: nowrap;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.ativo {
   color: var(--ouro);
 }
 
@@ -719,6 +720,122 @@ footer {
   font-size: 0.85rem;
 }
 
+/* Páginas internas, passos para iniciantes e transferências */
+.cabecalho-pagina {
+  padding: 58px 0 42px;
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+.cabecalho-pagina h1 {
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+  margin: 0 0 14px;
+  line-height: 1.15;
+}
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.passo {
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda-suave);
+  border-radius: 14px;
+  padding: 24px 26px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.passo-num {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(229, 185, 78, 0.22), rgba(34, 197, 94, 0.16));
+  border: 1px solid var(--borda);
+  color: var(--ouro-brilho);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.passo h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+  color: var(--texto);
+}
+
+.passo p {
+  margin: 0 0 14px;
+  color: var(--texto-suave);
+  font-size: 0.96rem;
+}
+
+.passo p:last-child {
+  margin-bottom: 0;
+}
+
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dl-card {
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dl-card h3 {
+  margin: 0 0 8px;
+  color: var(--ouro);
+  font-size: 1.12rem;
+}
+
+.dl-card p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.faq-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--fundo-cartao);
+  border: 1px solid var(--borda-suave);
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--texto);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.02rem;
+}
+
+.faq-item p {
+  margin: 12px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.94rem;
+}
+
 /* Animação subtil */
 .revelar {
   opacity: 1;
@@ -746,6 +863,7 @@ footer {
   .nota-institucional,
   .grelha-3,
   .grelha-4,
+  .dl-grid,
   .terminal-grid,
   .rodape-grid {
     grid-template-columns: 1fr;
@@ -787,5 +905,8 @@ footer {
   .hero-halo {
     width: 240px;
     height: 240px;
+  }
+  .passo {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transferências e Versões — LusoCódigo (.luso)</title>
+  <meta name="description" content="Descarregue diretamente as versões oficiais do compilador LusoCódigo (.whl, .tar.gz) e a extensão de editor (.vsix) para VS Code e Antigravity IDE." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container nav">
+      <a class="marca" href="/">
+        <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+        <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="/">Início</a>
+        <a href="/comecar/">Começar do Zero</a>
+        <a class="ativo" href="/transferencias/">Transferências</a>
+        <a href="/niveis/">7 Níveis</a>
+        <a href="/institucional/">Institucional</a>
+        <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabecalho-pagina">
+      <div class="container">
+        <span class="kicker">Lançamentos Oficiais</span>
+        <h1>Transferências e Versões do LusoCódigo</h1>
+        <p class="subtitulo">
+          Descarregue diretamente o compilador em Python (<code>.whl</code> / <code>.tar.gz</code>) ou a extensão oficial do editor (<code>.vsix</code>).
+          Se é a primeira vez que instala ferramentas de programação, consulte primeiro o guia <a href="/comecar/">Começar do Zero</a>.
+        </p>
+      </div>
+    </div>
+
+    <section style="border-top:none;">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão Mais Recente · v0.2.0 (Pré-lançamento Experimental)</span>
+          <h2>Transferência direta da versão v0.2.0</h2>
+          <p class="subtitulo">Compatível com Python &gt;= 3.12 em Windows, Linux e macOS.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card">
+            <div>
+              <h3>Compilador (Pacote Wheel)</h3>
+              <p>Ficheiro recomendado para instalar rapidamente com o <code>pip</code>. Inclui o motor, as tabelas de arquiteturas, os perfis e a biblioteca padrão.</p>
+            </div>
+            <div>
+              <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-0.2.0-py3-none-any.whl</code>
+              <a class="btn btn-primario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.2.0/lusocodigo-0.2.0-py3-none-any.whl">Descarregar .whl (v0.2.0)</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <h3>Extensão de Editor (.vsix)</h3>
+              <p>Adiciona coloração de sintaxe <code>.luso</code>, diagnósticos em tempo real e correção automática no Visual Studio Code e Antigravity IDE.</p>
+            </div>
+            <div>
+              <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-editor-0.2.0.vsix</code>
+              <a class="btn btn-primario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.2.0/lusocodigo-editor-0.2.0.vsix">Descarregar .vsix (v0.2.0)</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <h3>Código-Fonte Empacotado</h3>
+              <p>Arquivo fonte completo (<code>sdist</code>) para compilação local, auditoria offline ou empacotamento em distribuições Linux.</p>
+            </div>
+            <div>
+              <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-0.2.0.tar.gz</code>
+              <a class="btn btn-secundario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.2.0/lusocodigo-0.2.0.tar.gz">Descarregar .tar.gz (v0.2.0)</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="aviso-estado">
+          <strong>Nota de acesso durante o pré-lançamento:</strong> enquanto o repositório principal <code>lusocodigo/lusocodigo</code> estiver em modo privado de preparação,
+          os links diretos de descarga acima exigem sessão iniciada com acesso autorizado no GitHub. Assim que o repositório for aberto ao público, todas as descargas ficarão livres para qualquer utilizador.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Histórico de Lançamentos</span>
+          <h2>Todas as versões publicadas</h2>
+          <p class="subtitulo">Consulte também a lista completa na página de lançamentos do GitHub: <a href="https://github.com/lusocodigo/lusocodigo/releases">github.com/lusocodigo/lusocodigo/releases</a>.</p>
+        </div>
+
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Versão</th>
+                <th>Estado</th>
+                <th>Principais Destaques</th>
+                <th>Ficheiros Diretos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>v0.2.0</strong></td>
+                <td>Pré-lançamento atual</td>
+                <td>Estrutura em <code>fonte/lusocodigo/</code>, Python &gt;= 3.12, 6 arquiteturas, extensão <code>.vsix</code> e integrações para 5 editores.</td>
+                <td>
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.2.0/lusocodigo-0.2.0-py3-none-any.whl">.whl</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.2.0/lusocodigo-editor-0.2.0.vsix">.vsix</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.2.0/lusocodigo-0.2.0.tar.gz">.tar.gz</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>v0.1.0</strong></td>
+                <td>Arquivo histórico (teste de fluxo)</td>
+                <td>Primeira etiqueta técnica para validação do fluxo de empacotamento e publicação.</td>
+                <td>
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/tag/v0.1.0">Ver lançamento v0.1.0</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Instalação Rápida</span>
+          <h2>Comandos após descarregar</h2>
+        </div>
+
+        <div class="terminal-grid">
+          <div class="cmd-cartao">
+            <div class="cmd-topo">
+              <span class="cmd-titulo">Instalar compilador a partir do .whl</span>
+              <button class="btn-copiar" type="button" data-copiar-cmd="python -m pip install lusocodigo-0.2.0-py3-none-any.whl">Copiar</button>
+            </div>
+            <code class="cmd-linha"><span class="prompt">$</span>python -m pip install lusocodigo-0.2.0-py3-none-any.whl</code>
+          </div>
+          <div class="cmd-cartao">
+            <div class="cmd-topo">
+              <span class="cmd-titulo">Instalar extensão no VS Code</span>
+              <button class="btn-copiar" type="button" data-copiar-cmd="code --install-extension lusocodigo-editor-0.2.0.vsix --force">Copiar</button>
+            </div>
+            <code class="cmd-linha"><span class="prompt">$</span>code --install-extension lusocodigo-editor-0.2.0.vsix --force</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="marca" href="/" style="margin-bottom:10px;">
+            <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+            <span class="marca-texto">LusoCódigo</span>
+          </a>
+          <p style="margin:0; max-width:340px;">Compilador multinível pedagógico em Português Clássico — do silício ao alto nível, sem dependências externas.</p>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="rodape-links">
+            <li><a href="/comecar/">Guia Começar do Zero</a></li>
+            <li><a href="/transferencias/">Transferências e Versões</a></li>
+            <li><a href="/niveis/">Os 7 Níveis e Arquiteturas</a></li>
+            <li><a href="/institucional/">Visão Institucional e Sustentabilidade</a></li>
+            <li><a href="https://github.com/lusocodigo">Organização no GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto Oficial</h4>
+          <ul class="rodape-links">
+            <li>Geral e parcerias: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a></li>
+            <li>Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a></li>
+            <li>Domínio principal: <a href="https://lusocodigo.org">lusocodigo.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">
+        <span>Distribuído sob a <strong>Licença MIT</strong> · Python &gt;= 3.12</span>
+        <span>Comunidade Lusófona · Código Aberto</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

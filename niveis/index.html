@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Os 7 Níveis e Arquiteturas — LusoCódigo (.luso)</title>
+  <meta name="description" content="Explore os 7 níveis pedagógicos do LusoCódigo (0.1 a 3), as 6 arquiteturas de processador e os formatos nativos gerados pelo compilador." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container nav">
+      <a class="marca" href="/">
+        <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+        <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="/">Início</a>
+        <a href="/comecar/">Começar do Zero</a>
+        <a href="/transferencias/">Transferências</a>
+        <a class="ativo" href="/niveis/">7 Níveis</a>
+        <a href="/institucional/">Institucional</a>
+        <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabecalho-pagina">
+      <div class="container">
+        <span class="kicker">Arquitetura Pedagógica</span>
+        <h1>Os 7 Níveis e as 6 Arquiteturas Reais</h1>
+        <p class="subtitulo">
+          O LusoCódigo permite viajar sem saltos bruscos desde os dígitos binários puros (<code>0.1</code>) até estruturas e contagem de referências (<code>3</code>),
+          mantendo sempre transparência total sobre o hardware.
+        </p>
+      </div>
+    </div>
+
+    <section style="border-top:none;">
+      <div class="container">
+        <div class="explorador">
+          <div class="explorador-tabs" role="tablist" aria-label="Níveis pedagógicos do LusoCódigo">
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.1">0.1 · Binário</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.2">0.2 · Hexadecimal</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.3">0.3 · Montagem Clássica</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="0.4">0.4 · Montagem Luso</button>
+            <button class="tab-nivel ativo" type="button" role="tab" data-nivel="1" aria-selected="true">1 · Portátil</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="2">2 · Estruturado</button>
+            <button class="tab-nivel" type="button" role="tab" data-nivel="3">3 · Alto Nível</button>
+          </div>
+
+          <div class="explorador-corpo">
+            <div class="editor-janela">
+              <div class="editor-barra">
+                <div class="editor-pontos">
+                  <span class="p1"></span><span class="p2"></span><span class="p3"></span>
+                  <code id="nivel-ficheiro" style="margin-left:8px;">nivel1_soma_portatil.luso</code>
+                </div>
+                <button id="btn-copiar-nivel" class="btn-copiar" type="button">Copiar código</button>
+              </div>
+              <pre id="nivel-codigo" class="editor-codigo"></pre>
+            </div>
+
+            <div class="nivel-ficha">
+              <div>
+                <h3 id="nivel-titulo">Nível 1 — Montagem Portátil Multi-Arquitetura</h3>
+                <p id="nivel-descricao"></p>
+                <ul id="nivel-pontos" class="nivel-pontos"></ul>
+              </div>
+              <div id="nivel-rodape" class="nivel-rodape-tag"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Mapa Completo</span>
+          <h2>Resumo comparativo dos 7 Níveis</h2>
+        </div>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nível</th>
+                <th>Designação</th>
+                <th>Registos e Ordem</th>
+                <th>Objetivo Pedagógico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>0.1</strong></td><td>Binário Direto e Visual</td><td>Octetos <code>0</code>/<code>1</code> + blocos <code>█</code>/<code>░</code></td><td>Compreender dígitos binários e instruções literais</td></tr>
+              <tr><td><strong>0.2</strong></td><td>Hexadecimal Direto</td><td>Octetos em base 16</td><td>Ler e escrever código de máquina compacto</td></tr>
+              <tr><td><strong>0.3</strong></td><td>Montagem Clássica</td><td>Nativos da máquina, vírgulas</td><td>Correspondência 1-para-1 com a arquitetura real</td></tr>
+              <tr><td><strong>0.4</strong></td><td>Montagem Luso</td><td>Nativos, <code>origem → destino</code></td><td>Leitura natural com preposições em Português</td></tr>
+              <tr><td><strong>1</strong></td><td>Montagem Portátil</td><td>Registos universais</td><td>Portabilidade entre processadores com síntese controlada</td></tr>
+              <tr><td><strong>2</strong></td><td>Estruturado</td><td>Tipagem estática e funções</td><td>Controlo de fluxo, pilha e otimização por blocos</td></tr>
+              <tr><td><strong>3</strong></td><td>Alto Nível</td><td>Estruturas, listas, textos</td><td>Abstração moderna com contagem de referências e biblioteca padrão</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Hardware Orientado a Dados</span>
+          <h2>Processadores, formatos e ferramentas</h2>
+        </div>
+        <div class="grelha-3">
+          <article class="cartao">
+            <h3>6 Arquiteturas Reais</h3>
+            <p>Tabelas modulares validadas por esquema JSON, sem códigos de operação fixos no motor Python.</p>
+            <div class="chips">
+              <code class="chip">x86_64</code>
+              <code class="chip">arm64</code>
+              <code class="chip">riscv64</code>
+              <code class="chip">avr</code>
+              <code class="chip">z80</code>
+              <code class="chip">mos6502</code>
+            </div>
+          </article>
+          <article class="cartao">
+            <h3>Formatos Nativos</h3>
+            <p>Empacotamento direto em Python puro para múltiplos sistemas operativos e sistemas embebidos.</p>
+            <div class="chips">
+              <code class="chip">executavel_linux</code>
+              <code class="chip">executavel_windows</code>
+              <code class="chip">executavel_macos</code>
+              <code class="chip">binario_puro</code>
+              <code class="chip">hexadecimal_intel</code>
+            </div>
+          </article>
+          <article class="cartao">
+            <h3>Ferramentas de Estudo</h3>
+            <p>Simulador passo a passo, desmontador bidirecional, Raio-X Pedagógico e tradução entre níveis.</p>
+            <div class="chips">
+              <code class="chip">simular</code>
+              <code class="chip">inspecionar</code>
+              <code class="chip">traduzir</code>
+              <code class="chip">desmontar</code>
+              <code class="chip">corrigir</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="marca" href="/" style="margin-bottom:10px;">
+            <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+            <span class="marca-texto">LusoCódigo</span>
+          </a>
+          <p style="margin:0; max-width:340px;">Compilador multinível pedagógico em Português Clássico — do silício ao alto nível, sem dependências externas.</p>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="rodape-links">
+            <li><a href="/comecar/">Guia Começar do Zero</a></li>
+            <li><a href="/transferencias/">Transferências e Versões</a></li>
+            <li><a href="/niveis/">Os 7 Níveis e Arquiteturas</a></li>
+            <li><a href="/institucional/">Visão Institucional e Sustentabilidade</a></li>
+            <li><a href="https://github.com/lusocodigo">Organização no GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto Oficial</h4>
+          <ul class="rodape-links">
+            <li>Geral e parcerias: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a></li>
+            <li>Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a></li>
+            <li>Domínio principal: <a href="https://lusocodigo.org">lusocodigo.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">
+        <span>Distribuído sob a <strong>Licença MIT</strong> · Python &gt;= 3.12</span>
+        <span>Comunidade Lusófona · Código Aberto</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

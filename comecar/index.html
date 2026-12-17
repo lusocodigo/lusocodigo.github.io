@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Começar do Zero — LusoCódigo (.luso)</title>
+  <meta name="description" content="Guia passo a passo para quem tem contacto pela primeira vez com programação: instalar o Python, o LusoCódigo, a extensão de editor e executar o primeiro programa." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container nav">
+      <a class="marca" href="/">
+        <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+        <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="/">Início</a>
+        <a class="ativo" href="/comecar/">Começar do Zero</a>
+        <a href="/transferencias/">Transferências</a>
+        <a href="/niveis/">7 Níveis</a>
+        <a href="/institucional/">Institucional</a>
+        <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="cabecalho-pagina">
+      <div class="container">
+        <span class="kicker">Guia para Principiantes</span>
+        <h1>Começar do Zero com o LusoCódigo</h1>
+        <p class="subtitulo">
+          Nunca programou antes? Não há problema. Um programa é apenas uma receita de passos escritos num ficheiro de texto
+          (<code>.luso</code>), e o <strong>compilador</strong> traduz essa receita em Português para que o computador a execute.
+        </p>
+      </div>
+    </div>
+
+    <section style="border-top:none;">
+      <div class="container">
+        <div class="passos">
+          <article class="passo">
+            <div class="passo-num">1</div>
+            <div>
+              <h3>Instalar o Python (versão 3.12 ou superior)</h3>
+              <p>
+                O compilador do LusoCódigo corre sobre o Python padrão (sem instalar bibliotecas pesadas).
+                No <strong>Windows</strong>, descarregue em <a href="https://www.python.org/downloads/">python.org/downloads</a>
+                e, no primeiro ecrã do instalador, marque obrigatoriamente a caixa <strong>«Add python.exe to PATH»</strong> antes de clicar em instalar.
+              </p>
+              <div class="cmd-cartao">
+                <div class="cmd-topo">
+                  <span class="cmd-titulo">Confirmar na consola (Terminal / PowerShell)</span>
+                  <button class="btn-copiar" type="button" data-copiar-cmd="python --version">Copiar</button>
+                </div>
+                <code class="cmd-linha"><span class="prompt">$</span>python --version</code>
+              </div>
+            </div>
+          </article>
+
+          <article class="passo">
+            <div class="passo-num">2</div>
+            <div>
+              <h3>Instalar o LusoCódigo</h3>
+              <p>
+                Descarregue o pacote <code>lusocodigo-0.2.0-py3-none-any.whl</code> na página de
+                <a href="/transferencias/">Transferências</a> e instale-o com um único comando na consola.
+                Depois, confirme que o comando responde em Português:
+              </p>
+              <div class="terminal-grid">
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">Instalar pacote descarregado</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="python -m pip install lusocodigo-0.2.0-py3-none-any.whl">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>python -m pip install lusocodigo-0.2.0-py3-none-any.whl</code>
+                </div>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">Testar o comando de ajuda</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo ajuda">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>lusocodigo ajuda</code>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="passo">
+            <div class="passo-num">3</div>
+            <div>
+              <h3>Instalar a extensão no editor (cores e correção automática)</h3>
+              <p>
+                Para escrever código <code>.luso</code> com cores, sugestões automáticas e deteção de erros ortográficos em tempo real,
+                descarregue o ficheiro <code>lusocodigo-editor-0.2.0.vsix</code> em <a href="/transferencias/">Transferências</a> e instale-o no
+                <strong>Visual Studio Code</strong> ou no <strong>Antigravity IDE</strong> (também existem configurações prontas no repositório para Neovim, JetBrains, Helix, Zed e Sublime Text):
+              </p>
+              <div class="terminal-grid">
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">Visual Studio Code</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="code --install-extension lusocodigo-editor-0.2.0.vsix --force">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>code --install-extension lusocodigo-editor-0.2.0.vsix --force</code>
+                </div>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">Antigravity IDE</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="antigravity-ide --install-extension lusocodigo-editor-0.2.0.vsix --force">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>antigravity-ide --install-extension lusocodigo-editor-0.2.0.vsix --force</code>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="passo">
+            <div class="passo-num">4</div>
+            <div>
+              <h3>Escrever e testar o seu primeiro programa (<code>ola.luso</code>)</h3>
+              <p>
+                Crie um ficheiro chamado <code>ola.luso</code> com o conteúdo abaixo (em Nível 3 — Alto Nível) e experimente verificar,
+                simular passo a passo ou compilar para um programa executável:
+              </p>
+              <div class="editor-janela" style="border:1px solid var(--borda-suave); border-radius:12px; margin-bottom:16px;">
+                <div class="editor-barra">
+                  <div class="editor-pontos">
+                    <span class="p1"></span><span class="p2"></span><span class="p3"></span>
+                    <code style="margin-left:8px;">ola.luso</code>
+                  </div>
+                  <button class="btn-copiar" type="button" data-copiar-cmd=".nível 3&#10;&#10;função principal devolve inteiro_64:&#10;    escrever_linha(&quot;Olá, Mundo em LusoCódigo!&quot;)&#10;    devolver 0">Copiar código</button>
+                </div>
+                <pre class="editor-codigo" style="min-height:auto;"><span class="tok-diretiva">.nível</span> <span class="tok-num">3</span>
+
+<span class="tok-palavra">função</span> principal <span class="tok-palavra">devolve</span> <span class="tok-palavra">inteiro_64</span>:
+    escrever_linha(<span class="tok-texto">"Olá, Mundo em LusoCódigo!"</span>)
+    <span class="tok-palavra">devolver</span> <span class="tok-num">0</span></pre>
+              </div>
+
+              <div class="terminal-grid">
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">1. Verificar sintaxe e ortografia</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo verificar ola.luso">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>lusocodigo verificar ola.luso</code>
+                </div>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">2. Compilar para Windows (.exe)</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo compilar ola.luso formato executavel_windows saida ola.exe">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>lusocodigo compilar ola.luso formato executavel_windows saida ola.exe</code>
+                </div>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">3. Compilar para Linux</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo compilar ola.luso formato executavel_linux saida ola">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>lusocodigo compilar ola.luso formato executavel_linux saida ola</code>
+                </div>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">4. Inspecionar por dentro (Raio-X)</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo inspecionar ola.luso com visual">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>lusocodigo inspecionar ola.luso com visual</code>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Dúvidas Comuns</span>
+          <h2>Perguntas frequentes de quem começa</h2>
+        </div>
+
+        <div class="faq-lista">
+          <details class="faq-item" open>
+            <summary>Por que nível devo começar se nunca programei?</summary>
+            <p>Pode começar pelo <strong>Nível 3</strong> (mais próximo da escrita humana, como o exemplo acima) para ganhar confiança com variáveis, textos e funções, e depois descer até ao <strong>Nível 1</strong>, <strong>0.4</strong> e <strong>0.1</strong> para descobrir o que o processador faz por dentro — ou fazer o caminho inverso, do binário para cima.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O comando «lusocodigo» escreve acentos sem erros no Windows?</summary>
+            <p>Sim. Logo no arranque, o compilador configura automaticamente a consola do Windows para codificação universal (UTF-8), para que palavras como <code>função</code>, <code>nível</code> e <code>devolver</code> apareçam corretamente.</p>
+          </details>
+          <details class="faq-item">
+            <summary>E se eu me esquecer de um acento ou usar uma palavra errada?</summary>
+            <p>O compilador deteta desvios ortográficos e explica em Português como corrigir. Pode até executar <code>lusocodigo corrigir meu_ficheiro.luso</code> para corrigir automaticamente.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="marca" href="/" style="margin-bottom:10px;">
+            <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+            <span class="marca-texto">LusoCódigo</span>
+          </a>
+          <p style="margin:0; max-width:340px;">Compilador multinível pedagógico em Português Clássico — do silício ao alto nível, sem dependências externas.</p>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="rodape-links">
+            <li><a href="/comecar/">Guia Começar do Zero</a></li>
+            <li><a href="/transferencias/">Transferências e Versões</a></li>
+            <li><a href="/niveis/">Os 7 Níveis e Arquiteturas</a></li>
+            <li><a href="/institucional/">Visão Institucional e Sustentabilidade</a></li>
+            <li><a href="https://github.com/lusocodigo">Organização no GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto Oficial</h4>
+          <ul class="rodape-links">
+            <li>Geral e parcerias: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a></li>
+            <li>Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a></li>
+            <li>Domínio principal: <a href="https://lusocodigo.org">lusocodigo.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">
+        <span>Distribuído sob a <strong>Licença MIT</strong> · Python &gt;= 3.12</span>
+        <span>Comunidade Lusófona · Código Aberto</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>
