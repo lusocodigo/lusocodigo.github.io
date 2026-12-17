@@ -76,7 +76,7 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 68px;
+  min-height: 76px;
   gap: 16px;
 }
 
@@ -92,8 +92,9 @@ a:hover {
 }
 
 .marca img {
-  width: 38px;
-  height: 38px;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
 }
 
 .marca-ext {
@@ -160,8 +161,8 @@ a:hover {
 
 .hero-halo {
   position: absolute;
-  width: 210px;
-  height: 210px;
+  width: 300px;
+  height: 300px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(34, 197, 94, 0.22) 0%, rgba(229, 185, 78, 0.14) 45%, transparent 72%);
   filter: blur(18px);
@@ -171,8 +172,8 @@ a:hover {
 .hero-logo {
   position: relative;
   z-index: 1;
-  width: 152px;
-  height: 152px;
+  width: 220px;
+  height: 220px;
   filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.55));
 }
 
@@ -775,5 +776,16 @@ footer {
   }
   .grelha-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-logo {
+    width: 180px;
+    height: 180px;
+  }
+  .hero-halo {
+    width: 240px;
+    height: 240px;
   }
 }
