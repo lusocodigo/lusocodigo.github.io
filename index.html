@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LusoCódigo (.luso) — Compilador Multinível em Português Clássico</title>
+  <meta name="description" content="Compilador multinível pedagógico (Níveis 0.1 a 3) em Português Clássico e rigoroso, orientado a dados, multi-arquitetura e sem dependências externas em tempo de execução." />
+  <meta property="og:title" content="LusoCódigo (.luso) — Compilador Multinível em Português Clássico" />
+  <meta property="og:description" content="Do binário visual ao alto nível em Português Clássico. Soberania tecnológica e ensino de computação sem barreira linguística para toda a lusofonia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lusocodigo.org" />
+  <meta property="og:image" content="https://lusocodigo.org/assets/logotipo_lusocodigo.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --fundo: #071220;
+      --fundo-cartao: #0d1d31;
+      --fundo-codigo: #050d17;
+      --borda: rgba(229, 185, 78, 0.22);
+      --borda-suave: rgba(148, 163, 184, 0.16);
+      --texto: #e6edf6;
+      --texto-suave: #9fb0c7;
+      --ouro: #e5b94e;
+      --esmeralda: #22c55e;
+      --esmeralda-escuro: #0f3d2e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #0e243d 0%, var(--fundo) 55%);
+      color: var(--texto);
+      line-height: 1.65;
+    }
+    a { color: var(--ouro); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--borda-suave);
+      background: rgba(7, 18, 32, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--texto);
+    }
+    .marca img { width: 36px; height: 36px; }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav-links a { color: var(--texto-suave); }
+    .nav-links a:hover { color: var(--ouro); text-decoration: none; }
+    .hero {
+      text-align: center;
+      padding: 68px 0 56px;
+    }
+    .hero-logo { width: 144px; height: 144px; margin-bottom: 20px; filter: drop-shadow(0 12px 28px rgba(0,0,0,0.45)); }
+    .etiqueta {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      max-width: 740px;
+      margin: 0 auto 30px;
+      font-size: 1.12rem;
+      color: var(--texto-suave);
+    }
+    .acoes { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; opacity: 0.94; }
+    .btn-primario { background: var(--ouro); color: #09131f; }
+    .btn-secundario { background: var(--fundo-cartao); color: var(--texto); border: 1px solid var(--borda); }
+    section { padding: 54px 0; border-top: 1px solid var(--borda-suave); }
+    h2 { font-size: 1.75rem; margin: 0 0 12px; color: var(--ouro); }
+    .subtitulo { color: var(--texto-suave); margin: 0 0 28px; max-width: 760px; }
+    .grelha {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .cartao {
+      background: var(--fundo-cartao);
+      border: 1px solid var(--borda-suave);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .cartao h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--texto); }
+    .cartao p { margin: 0; color: var(--texto-suave); font-size: 0.95rem; }
+    .tabela-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--fundo-cartao);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--borda-suave);
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--borda-suave);
+      font-size: 0.95rem;
+    }
+    th { background: rgba(229, 185, 78, 0.08); color: var(--ouro); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    pre {
+      background: var(--fundo-codigo);
+      border: 1px solid var(--borda-suave);
+      border-radius: 10px;
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #dbeafe;
+      margin: 0;
+    }
+    .exemplos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .nota-institucional {
+      background: linear-gradient(135deg, rgba(15, 61, 46, 0.45), rgba(13, 29, 49, 0.9));
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    footer {
+      border-top: 1px solid var(--borda-suave);
+      padding: 36px 0 48px;
+      color: var(--texto-suave);
+      font-size: 0.92rem;
+    }
+    .rodape-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="marca" href="#">
+        <img src="assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+        <span>LusoCódigo (<code>.luso</code>)</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#missao">Missão</a>
+        <a href="#niveis">7 Níveis</a>
+        <a href="#arquiteturas">Arquiteturas</a>
+        <a href="#transparencia">Transparência</a>
+        <a href="#sustentabilidade">Sustentabilidade</a>
+        <a href="https://github.com/lusocodigo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top:none;">
+      <img class="hero-logo" src="assets/logotipo_lusocodigo.png" alt="Logótipo LusoCódigo" />
+      <div class="etiqueta">Versão 0.2.0 · Pré-lançamento experimental · Licença MIT</div>
+      <h1>Programação do silício ao alto nível em Português Clássico</h1>
+      <p>
+        Compilador multinível pedagógico para falantes nativos de Português, com tabelas externas de arquiteturas,
+        seis processadores suportados e zero dependências externas em tempo de execução.
+      </p>
+      <div class="acoes">
+        <a class="btn btn-primario" href="https://github.com/lusocodigo">Explorar no GitHub</a>
+        <a class="btn btn-secundario" href="#niveis">Ver os 7 níveis</a>
+        <a class="btn btn-secundario" href="#sustentabilidade">Visão e Sustentabilidade</a>
+      </div>
+    </section>
+
+    <section id="missao">
+      <h2>Missão e Soberania Tecnológica Lusófona</h2>
+      <p class="subtitulo">
+        Mais de 260 milhões de pessoas falam Português, mas quem começa na computação enfrenta uma dupla barreira:
+        compreender a lógica da máquina e dominar primeiro o inglês técnico. O LusoCódigo remove essa barreira linguística
+        sem esconder como o computador realmente funciona.
+      </p>
+      <div class="grelha">
+        <div class="cartao">
+          <h3>100% Português Clássico</h3>
+          <p>Palavras-chave, diretivas, instruções, biblioteca padrão, diagnósticos e linha de comandos escritos em Português rigoroso e uniforme, sem abreviaturas opacas.</p>
+        </div>
+        <div class="cartao">
+          <h3>Zero Dependências Externas</h3>
+          <p>O núcleo do compilador, os empacotadores nativos (Linux, Windows e macOS) e o servidor de editor utilizam apenas a biblioteca padrão do Python (&gt;= 3.12).</p>
+        </div>
+        <div class="cartao">
+          <h3>Orientado a Dados</h3>
+          <p>Nenhum código de operação fixo no motor: toda a codificação binária e perfis de processador residem em tabelas JSON validadas por esquema.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="niveis">
+      <h2>Progressão Pedagógica em 7 Níveis</h2>
+      <p class="subtitulo">Uma única linguagem contínua — do binário visual e hexadecimal à programação estruturada e de alto nível.</p>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nível</th>
+              <th>Designação</th>
+              <th>O que o aluno aprende</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>0.1</strong></td><td>Binário Direto e Visual</td><td>Dígitos binários literais (<code>0</code>/<code>1</code>) em octetos e visualização gráfica em texto (<code>█</code>/<code>░</code>)</td></tr>
+            <tr><td><strong>0.2</strong></td><td>Hexadecimal Direto</td><td>Representação octeto a octeto em hexadecimal literal</td></tr>
+            <tr><td><strong>0.3</strong></td><td>Montagem Clássica</td><td>Instruções reais 1-para-1 do processador, ordem nativa e vírgulas</td></tr>
+            <tr><td><strong>0.4</strong></td><td>Montagem Luso</td><td>Ordem uniforme <code>origem → destino</code> com preposições em Português</td></tr>
+            <tr><td><strong>1</strong></td><td>Montagem Portátil</td><td>Registos universais e síntese automática multi-arquitetura</td></tr>
+            <tr><td><strong>2</strong></td><td>Estruturado</td><td>Tipagem estática, funções, ciclos naturais e blocos <code>montador_início</code></td></tr>
+            <tr><td><strong>3</strong></td><td>Alto Nível</td><td>Estruturas, listas, dicionários, textos, contagem automática de referências e biblioteca padrão</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exemplos-grid">
+        <div class="cartao">
+          <h3 style="margin-bottom:12px;">Nível 1 (Montagem Portátil)</h3>
+          <pre>.nível 1
+
+inicio:
+    mover_valor 0 para acumulador
+    mover_valor 10 para contador
+ciclo:
+    somar contador em acumulador
+    decrementar contador
+    comparar contador com 0
+    saltar_se_diferente ciclo
+    retornar</pre>
+        </div>
+        <div class="cartao">
+          <h3 style="margin-bottom:12px;">Nível 3 (Alto Nível)</h3>
+          <pre>.nível 3
+
+importar "padrão/matematica.luso"
+importar "padrão/formatacao.luso"
+
+função principal() -&gt; inteiro_64:
+    variável resultado = fatorial(5)
+    escrever_inteiro_linha(resultado)
+    devolver 0</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquiteturas">
+      <h2>Arquiteturas, Empacotamento e Editores</h2>
+      <div class="grelha">
+        <div class="cartao">
+          <h3>6 Arquiteturas Reais</h3>
+          <p><code>x86_64</code>, <code>arm64</code>, <code>riscv64</code>, <code>avr</code>, <code>z80</code> e <code>mos6502</code>, com perfis modulares de processador e validação cruzada contra desmontador externo.</p>
+        </div>
+        <div class="cartao">
+          <h3>Saídas Nativas</h3>
+          <p>Geração direta de executáveis e objetos para Linux, Windows e macOS, além de binário puro e hexadecimal Intel.</p>
+        </div>
+        <div class="cartao">
+          <h3>Ferramentas e Editores</h3>
+          <p>Simulador passo a passo, Raio-X Pedagógico, extensão oficial para VS Code e Antigravity IDE, e integrações prontas para Neovim, JetBrains, Helix, Zed e Sublime Text.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="transparencia">
+      <h2>Transparência sobre a Origem e Auditoria</h2>
+      <div class="nota-institucional">
+        <p style="margin-top:0;">
+          O LusoCódigo nasceu da iniciativa de um fundador autodidata em aprendizagem contínua de programação e arquitetura de computadores,
+          com a prototipagem inicial (<code>0.2.0</code> — pré-lançamento experimental) desenvolvida com apoio intensivo de ferramentas de Inteligência Artificial,
+          sob tipagem estrita (<code>mypy --strict</code>), testes automatizados multiplataforma e regras explícitas de governação.
+        </p>
+        <p style="margin-bottom:0;">
+          Por estar em evolução aberta rumo à estabilidade, convidamos programadores experientes, professores, linguistas e estudantes
+          a auditar o código, testar os níveis pedagógicos e contribuir para o projeto através da organização no GitHub.
+        </p>
+      </div>
+    </section>
+
+    <section id="sustentabilidade">
+      <h2>Plano de Sustentabilidade</h2>
+      <p class="subtitulo">
+        O compilador e os manuais são e continuarão a ser <strong>gratuitos e abertos sob Licença MIT</strong>.
+        Para garantir manutenção contínua, infraestrutura e dedicação de tempo ao projeto, estão previstos quatro pilares de apoio:
+      </p>
+      <div class="grelha">
+        <div class="cartao">
+          <h3>Apoio Comunitário</h3>
+          <p>Doações voluntárias e patrocínios recorrentes (como futuro <em>GitHub Sponsors</em>) por parte da comunidade.</p>
+        </div>
+        <div class="cartao">
+          <h3>Apoio Institucional</h3>
+          <p>Parcerias educativas e governamentais com escolas, universidades e programas públicos nos países lusófonos.</p>
+        </div>
+        <div class="cartao">
+          <h3>Artigos da Marca</h3>
+          <p>Disponibilização futura de artigos oficiais (camisolas, autocolantes e material de apoio) cuja receita reverta para o projeto.</p>
+        </div>
+        <div class="cartao">
+          <h3>Conteúdos Educativos</h3>
+          <p>Edições impressas, oficinas e formação para docentes, mantendo sempre o compilador aberto e gratuito.</p>
+        </div>
+      </div>
+      <p style="margin-top:18px; color:var(--texto-suave); font-size:0.93rem;">
+        <em>Estado atual (0.2.0): ainda não existem contas ou plataformas de pagamento ativas — esta secção apresenta o plano institucional previsto.</em>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container rodape-flex">
+      <div>
+        <strong>LusoCódigo</strong> — Licença MIT · Python &gt;= 3.12<br />
+        Página oficial: <a href="https://lusocodigo.org">lusocodigo.org</a> · Organização: <a href="https://github.com/lusocodigo">github.com/lusocodigo</a>
+      </div>
+      <div>
+        Contacto institucional: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a><br />
+        Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
