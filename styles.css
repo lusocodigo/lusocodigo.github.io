@@ -88,6 +88,7 @@ a:hover {
   font-weight: 700;
   font-size: 1.12rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
 .marca img {
@@ -111,6 +112,7 @@ a:hover {
   color: var(--texto-suave);
   font-size: 0.93rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -346,6 +348,7 @@ h2 {
 }
 
 .cartao {
+  min-width: 0;
   background: var(--fundo-cartao);
   border: 1px solid var(--borda-suave);
   border-radius: 14px;
@@ -434,6 +437,7 @@ h2 {
 }
 
 .editor-janela {
+  min-width: 0;
   background: var(--fundo-codigo);
   border-right: 1px solid var(--borda-suave);
   display: flex;
@@ -561,6 +565,7 @@ h2 {
 }
 
 .cmd-cartao {
+  min-width: 0;
   background: var(--fundo-codigo);
   border: 1px solid var(--borda-suave);
   border-radius: 12px;
@@ -721,8 +726,8 @@ footer {
 }
 
 .js-anim .revelar {
-  opacity: 0;
-  transform: translateY(14px);
+  opacity: 1;
+  transform: none;
 }
 
 .js-anim .revelar.visivel {
@@ -753,7 +758,7 @@ footer {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   .menu-btn {
     display: inline-flex;
   }
