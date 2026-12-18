@@ -1,6 +1,6 @@
 # LusoCódigo (`.luso`)
 
-> Compilador multinível pedagógico em Português Clássico e rigoroso — do binário visual (`0.1`) ao alto nível (`3`), com tabelas externas de arquiteturas e zero dependências externas em tempo de execução.
+> Aprende a programar em Português — do primeiro código ao coração do computador. Compilador multinível pedagógico em Português Clássico (Níveis 0.1 a 3), com tabelas externas de arquiteturas e zero dependências externas em tempo de execução.
 
 O LusoCódigo destina-se a falantes nativos de Português (em todo o espaço lusófono) que querem aprender como um computador funciona por dentro e programar em Português sem a barreira inicial do inglês técnico.
 
