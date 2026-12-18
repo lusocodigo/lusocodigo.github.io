@@ -1,0 +1,40 @@
+# LusoCódigo (`.luso`)
+
+> Compilador multinível pedagógico em Português Clássico e rigoroso — do binário visual (`0.1`) ao alto nível (`3`), com tabelas externas de arquiteturas e zero dependências externas em tempo de execução.
+
+O LusoCódigo destina-se a falantes nativos de Português (em todo o espaço lusófono) que querem aprender como um computador funciona por dentro e programar em Português sem a barreira inicial do inglês técnico.
+
+- **Estado atual:** versão `0.2.0` (pré-lançamento experimental público, à procura de utilizadores piloto, professores e revisores técnicos para auditoria e amadurecimento rumo à versão `1.0.0`).
+- **Licença:** MIT (código aberto e gratuito).
+- **Requisitos:** Python `>= 3.12` (zero dependências externas em tempo de execução).
+- **Instalação rápida:** `python -m pip install lusocodigo`
+
+## Níveis Pedagógicos e Arquiteturas
+
+- **7 Níveis contínuos:** `0.1` (Binário Direto e Visual `0`/`1` e `█`/`░`), `0.2` (Hexadecimal Direto), `0.3` (Montagem Clássica 1-para-1 nativa), `0.4` (Montagem Luso com ordem `origem → destino` e preposições), `1` (Montagem Portátil multi-arquitetura), `2` (Estruturado com tipagem estática) e `3` (Alto Nível com estruturas, listas, contagem automática de referências e biblioteca padrão).
+- **6 Arquiteturas orientadas a dados (JSON validado por esquema):** `x86_64`, `arm64`, `riscv64`, `avr`, `z80` e `mos6502`.
+- **Empacotadores nativos:** executáveis e objetos para Linux, Windows e macOS, binário puro e hexadecimal Intel.
+
+## Páginas Principais do Site
+
+- [Página Inicial](https://lusocodigo.org/): Visão geral do compilador, explorador interativo dos 7 níveis e comandos da consola em Português controlado.
+- [Começar do Zero](https://lusocodigo.org/comecar/): Guia passo a passo para iniciantes absolutos (instalar Python, `pip install lusocodigo`, extensão de editor e primeiro programa `ola.luso`).
+- [Transferências e Versões](https://lusocodigo.org/transferencias/): Descarga direta dos pacotes `.whl`, `.tar.gz` e da extensão `.vsix` para VS Code e Antigravity IDE.
+- [Os 7 Níveis e Arquiteturas](https://lusocodigo.org/niveis/): Tabela comparativa dos níveis `0.1` a `3`, arquiteturas, formatos e ferramentas (`simular`, `inspecionar`, `traduzir`, `desmontar`, `corrigir`).
+- [Visão Institucional e Sustentabilidade](https://lusocodigo.org/institucional/): Missão lusófona, transparência sobre a origem autodidata com apoio de Inteligência Artificial e plano de sustentabilidade.
+
+## Repositório, Pacote e Documentação Técnica
+
+- [Repositório Oficial no GitHub](https://github.com/lusocodigo/lusocodigo): Código-fonte, testes e fluxos de Integração Contínua.
+- [Pacote no PyPI](https://pypi.org/project/lusocodigo/): Distribuição oficial `lusocodigo`.
+- [Manual do Iniciante](https://github.com/lusocodigo/lusocodigo/blob/main/documentacao/MANUAL_INICIANTE.md): Guia completo com exercícios resolvidos.
+- [Especificação Formal](https://github.com/lusocodigo/lusocodigo/blob/main/documentacao/ESPECIFICACAO.md): Gramática formal, semântica e contrato das tabelas de arquitetura.
+- [Exemplos Oficiais](https://github.com/lusocodigo/lusocodigo/tree/main/exemplos): Programas reais nos níveis `0.1` a `3`.
+- [Guia de Contribuição](https://github.com/lusocodigo/lusocodigo/blob/main/CONTRIBUTING.md): Princípios de engenharia, estrutura em `fonte/lusocodigo/` e verificações obrigatórias (`mypy fonte/lusocodigo` e `pytest -q`).
+- [Regras para Agentes de IA (`AGENTS.md`)](https://github.com/lusocodigo/lusocodigo/blob/main/AGENTS.md): Normas obrigatórias para assistentes de Inteligência Artificial que contribuam no repositório.
+- [Política de Segurança](https://github.com/lusocodigo/lusocodigo/blob/main/SECURITY.md): Como comunicar vulnerabilidades (`seguranca@lusocodigo.org`).
+
+## Contactos Oficiais
+
+- Geral e parcerias: `geral@lusocodigo.org`
+- Segurança: `seguranca@lusocodigo.org`
