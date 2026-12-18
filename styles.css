@@ -21,10 +21,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--fundo);
   background-image:
@@ -150,6 +152,7 @@ a:hover {
   position: relative;
   text-align: center;
   padding: 76px 0 58px;
+  overflow: hidden;
 }
 
 .hero-brasao-wrap {
@@ -591,6 +594,8 @@ h2 {
 }
 
 .cmd-linha {
+  display: block;
+  max-width: 100%;
   font-size: 0.86rem;
   color: #cbd5e1;
   overflow-x: auto;
@@ -878,19 +883,36 @@ footer {
 }
 
 @media (max-width: 960px) {
+  .nav {
+    flex-wrap: wrap;
+    min-height: 74px;
+    padding: 10px 0;
+  }
   .menu-btn {
     display: inline-flex;
   }
   .nav-links {
     display: none;
+    flex-basis: 100%;
     width: 100%;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 8px 0 16px;
+    align-items: stretch;
+    gap: 6px;
+    padding: 12px 0 16px;
     border-top: 1px solid var(--borda-suave);
   }
   .nav-links.aberta {
     display: flex;
+  }
+  .nav-links a {
+    display: block;
+    width: 100%;
+    padding: 10px 10px;
+    border-radius: 8px;
+  }
+  .nav-links .nav-cta {
+    text-align: center;
+    margin-top: 6px;
   }
   .grelha-2 {
     grid-template-columns: 1fr;
@@ -898,6 +920,17 @@ footer {
 }
 
 @media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+  .marca {
+    font-size: 1rem;
+    gap: 10px;
+  }
+  .marca img {
+    width: 48px;
+    height: 48px;
+  }
   .hero-logo {
     width: 230px;
     height: 230px;
