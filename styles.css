@@ -841,6 +841,13 @@ th, td {
   font-size: 0.93rem;
 }
 
+th:first-child,
+td:first-child {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 th {
   background: rgba(229, 185, 78, 0.08);
   color: var(--ouro);
