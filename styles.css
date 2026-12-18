@@ -48,6 +48,19 @@ code, pre, .mono {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+p, li, td, th, .aviso-estado, .dl-card code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre, .editor-codigo {
+  max-width: 100%;
+}
+
+.etiqueta {
+  max-width: 100%;
+}
+
 a {
   color: var(--ouro);
   text-decoration: none;
@@ -395,6 +408,8 @@ h2 {
 
 /* Explorador Interativo dos 7 Níveis */
 .explorador {
+  min-width: 0;
+  max-width: 100%;
   background: var(--fundo-cartao);
   border: 1px solid var(--borda);
   border-radius: 16px;
@@ -453,6 +468,8 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   padding: 12px 18px;
   border-bottom: 1px solid var(--borda-suave);
   font-size: 0.82rem;
@@ -584,7 +601,8 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .cmd-titulo {
@@ -791,7 +809,50 @@ footer {
   gap: 18px;
 }
 
+.passo > div,
+.nota-institucional > div,
+.rodape-grid > div,
+.nivel-ficha,
+.metrica,
+.auditoria-lista {
+  min-width: 0;
+}
+
+.tabela-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  border: 1px solid var(--borda-suave);
+  background: var(--fundo-cartao);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+th, td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda-suave);
+  font-size: 0.93rem;
+}
+
+th {
+  background: rgba(229, 185, 78, 0.08);
+  color: var(--ouro);
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
 .dl-card {
+  min-width: 0;
   background: var(--fundo-cartao);
   border: 1px solid var(--borda);
   border-radius: 14px;
@@ -940,6 +1001,23 @@ footer {
     height: 300px;
   }
   .passo {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .cartao,
+  .nota-institucional,
+  .nivel-ficha,
+  .dl-card {
+    padding: 18px;
+  }
+  .editor-codigo {
+    padding: 16px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .metricas {
     grid-template-columns: 1fr;
   }
 }
