@@ -34,7 +34,11 @@ O LusoCódigo destina-se a falantes nativos de Português (em todo o espaço lus
 - [Regras para Agentes de IA (`AGENTS.md`)](https://github.com/lusocodigo/lusocodigo/blob/main/AGENTS.md): Normas obrigatórias para assistentes de Inteligência Artificial que contribuam no repositório.
 - [Política de Segurança](https://github.com/lusocodigo/lusocodigo/blob/main/SECURITY.md): Como comunicar vulnerabilidades (`seguranca@lusocodigo.org`).
 
-## Contactos Oficiais
+## Contactos e Redes Sociais Oficiais
 
 - Geral e parcerias: `geral@lusocodigo.org`
 - Segurança: `seguranca@lusocodigo.org`
+- Discord da comunidade: https://discord.gg/ZHUwz3UFt9
+- X: https://x.com/Lusocodigo
+- Bluesky: https://bsky.app/profile/lusocodigo.bsky.social
+- TikTok: https://www.tiktok.com/@lusocodigo

@@ -732,6 +732,41 @@ footer {
   gap: 8px;
 }
 
+.rodape-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rede-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--borda-suave);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--texto-suave);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rede-link:hover {
+  border-color: var(--destaque);
+  color: var(--texto);
+  transform: translateY(-1px);
+}
+
+.rede-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
 .rodape-base {
   margin-top: 32px;
   padding-top: 20px;
