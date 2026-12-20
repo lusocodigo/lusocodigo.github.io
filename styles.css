@@ -763,6 +763,9 @@ footer {
 .rede-link svg {
   width: 15px;
   height: 15px;
+  max-width: 15px;
+  max-height: 15px;
+  display: block;
   flex-shrink: 0;
   fill: currentColor;
 }
