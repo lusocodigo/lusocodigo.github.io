@@ -46,6 +46,8 @@
     button:hover { background: #14b8a6; }
     a.link-topo { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; }
     a.link-topo:hover { color: #e2e8f0; border-color: #64748b; }
+    button.btn-atualizar { background: #1e293b; border: 1px solid #475569; }
+    button.btn-atualizar:hover { background: #334155; }
     #tela {
       display: none;
       border: 2px solid #334155;
@@ -236,6 +238,7 @@
     <a class="link-topo" href="/programas/">← Programas Web</a>
     <h1>Super Mário Luso 2D</h1>
     <button id="btn-reiniciar" type="button">Reiniciar</button>
+    <button id="btn-atualizar" class="btn-atualizar" type="button" title="Versão instalada: 2026.12.25.1947">Atualizar</button>
     <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>
     <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>
   </header>
@@ -575,6 +578,30 @@
       });
 
       arrancar();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const versaoLocal = "2026.12.25.1947";
+      const btnAt = document.getElementById("btn-atualizar");
+      if (!btnAt) return;
+      btnAt.addEventListener("click", async function () {
+        btnAt.textContent = "A verificar...";
+        try {
+          const resp = await fetch("./downloads/versao.json?t=" + Date.now(), { cache: "no-store" });
+          if (resp.ok) {
+            const dados = await resp.json();
+            if (dados && dados.versao && dados.versao !== versaoLocal) {
+              window.location.href = window.location.pathname + "?v=" + encodeURIComponent(dados.versao);
+              return;
+            }
+          }
+          window.location.reload();
+        } catch (_) {
+          window.location.reload();
+        }
+      });
     })();
   </script>
 </body>

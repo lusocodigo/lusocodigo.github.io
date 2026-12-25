@@ -1,0 +1,26 @@
+{
+  "jogo": "Super Mário Luso 2D",
+  "versao": "2026.12.25.1947",
+  "publicado_em_utc": "2026-12-25T19:48:03Z",
+  "web_url": "https://lusocodigo.org/jogos/super-mario-luso/",
+  "plataformas": {
+    "windows": {
+      "ficheiro": "super_mario_luso_windows.exe",
+      "url": "https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe",
+      "tamanho": 431104,
+      "sha256": "31d1e4b96fadbc917a44f091c0051847f3a69d8f3d092371c5594c95b020d6fd"
+    },
+    "linux": {
+      "ficheiro": "super_mario_luso_linux",
+      "url": "https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_linux",
+      "tamanho": 428811,
+      "sha256": "8a833d8d838ebdce50240379cb553e89a1fbab0be339f41778e8c8e33a860df1"
+    },
+    "macos": {
+      "ficheiro": "super_mario_luso_macos",
+      "url": "https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_macos",
+      "tamanho": 429760,
+      "sha256": "f985bc7c569125b9972c4821802dbfd60971387609ec1f784f2eded20be0933e"
+    }
+  }
+}

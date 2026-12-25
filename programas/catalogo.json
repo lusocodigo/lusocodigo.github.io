@@ -5,10 +5,18 @@
     "categoria": "Jogo de Plataformas 2D",
     "nivel": "Nível 3 (WebAssembly)",
     "miniatura": "/assets/preview-super-mario-luso.png",
-    "etiquetas": ["100% .luso", "WebAssembly", "5 Níveis", "Mobile & PC"],
-    "descricao": "Jogo 2D em alta definição (960×576) com Mapa do Mundo, 5 níveis temáticos desbloqueáveis, inimigos variados, música chiptune completa a 2 vozes e módulo aberto para novos níveis.",
+    "etiquetas": ["100% .luso", "WebAssembly", "5 Níveis", "Win/Linux/Mac", "Auto-Atualização"],
+    "descricao": "Jogo 2D completo em LusoCódigo: 5 níveis com músicas originais, cascos Koopa, poderes, WebAssembly no navegador e instaladores para Windows, Linux e macOS com atualização automática.",
     "url_jogar": "/jogos/super-mario-luso/",
     "url_fonte": "https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso",
+    "downloads": {
+      "windows": "/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd",
+      "linux": "/jogos/super-mario-luso/downloads/instalar_atualizar_super_mario_luso.sh",
+      "macos": "/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.command",
+      "exe": "/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe",
+      "bin_linux": "/jogos/super-mario-luso/downloads/super_mario_luso_linux",
+      "bin_macos": "/jogos/super-mario-luso/downloads/super_mario_luso_macos"
+    },
     "destaque": true
   }
 ]

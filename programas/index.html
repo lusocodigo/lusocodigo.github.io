@@ -75,17 +75,28 @@
             </a>
             <div class="cartao-corpo">
               <h3>Super Mário Luso 2D</h3>
-              <p>Jogo de plataformas 2D completo em <code>.luso</code>: mapa de 100 blocos em 3 zonas, música <em>chiptune</em> 8-bit, efeitos sonoros e controlos tácteis mobile.</p>
+              <p>Jogo 2D completo em LusoCódigo: 5 níveis com músicas originais, cascos Koopa, poderes, WebAssembly no navegador e instaladores para Windows, Linux e macOS com atualização automática.</p>
               <div class="cartao-tags">
                 <span class="tag-pill">100% .luso</span>
                 <span class="tag-pill">WebAssembly</span>
-                <span class="tag-pill">Áudio 8-bit</span>
-                <span class="tag-pill">Mobile &amp; PC</span>
+                <span class="tag-pill">5 Níveis</span>
+                <span class="tag-pill">Win/Linux/Mac</span>
+                <span class="tag-pill">Auto-Atualização</span>
               </div>
               <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
-                <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Agora</a>
-                <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Código .luso</a>
+                <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar na Web</a>
+                <a class="btn btn-primario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar / Atualizar (Windows)</a>
+                <a class="btn btn-secundario" href="/jogos/super-mario-luso/downloads/instalar_atualizar_super_mario_luso.sh" download>⬇ Linux</a>
+                <a class="btn btn-secundario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.command" download>⬇ macOS</a>
               </div>
+              <p style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">
+                Sem Python: o instalador verifica e descarrega sempre a última versão ao abrir.
+                Download direto:
+                <a href="/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe" download>Windows (.exe)</a> ·
+                <a href="/jogos/super-mario-luso/downloads/super_mario_luso_linux" download>Linux</a> ·
+                <a href="/jogos/super-mario-luso/downloads/super_mario_luso_macos" download>macOS</a> ·
+                <a href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Código .luso</a>
+              </p>
             </div>
           </article>
           <article class="cartao">
@@ -137,6 +148,19 @@
               ? '<div class="cartao-tags">' + item.etiquetas.map(function (t) { return '<span class="tag-pill">' + t + '</span>'; }).join("") + '</div>'
               : "";
             if (item.miniatura) {
+              var dl = item.downloads || null;
+              var acoesDl = dl
+                ? '<a class="btn btn-primario" href="' + dl.windows + '" download>⬇ Instalar / Atualizar (Windows)</a>' +
+                  '<a class="btn btn-secundario" href="' + dl.linux + '" download>⬇ Linux</a>' +
+                  '<a class="btn btn-secundario" href="' + dl.macos + '" download>⬇ macOS</a>'
+                : '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>';
+              var notaDl = dl
+                ? '<p style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">Sem Python: o instalador verifica e descarrega sempre a última versão ao abrir. Download direto: ' +
+                  '<a href="' + dl.exe + '" download>Windows (.exe)</a> · ' +
+                  '<a href="' + dl.bin_linux + '" download>Linux</a> · ' +
+                  '<a href="' + dl.bin_macos + '" download>macOS</a> · ' +
+                  '<a href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a></p>'
+                : '';
               return (
                 '<article class="cartao cartao-programa">' +
                 '<a class="cartao-media" href="' + item.url_jogar + '">' +
@@ -148,9 +172,9 @@
                 '<p>' + item.descricao + '</p>' +
                 tags +
                 '<div class="acoes" style="margin-top:16px;justify-content:flex-start;">' +
-                '<a class="btn btn-destaque" href="' + item.url_jogar + '">▶ Jogar Agora</a>' +
-                '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>' +
-                '</div></div></article>'
+                '<a class="btn btn-destaque" href="' + item.url_jogar + '">▶ Jogar na Web</a>' +
+                acoesDl +
+                '</div>' + notaDl + '</div></article>'
               );
             }
             return (
