@@ -5,8 +5,8 @@
     "categoria": "Jogo de Plataformas 2D",
     "nivel": "Nível 3 (WebAssembly)",
     "miniatura": "/assets/preview-super-mario-luso.png",
-    "etiquetas": ["100% .luso", "WebAssembly", "Áudio 8-bit", "Mobile & PC"],
-    "descricao": "Jogo 2D completo inspirado no Mundo 1-1: mapa de 100 blocos em 3 zonas, blocos ?, cogumelo mágico, 10 inimigos patrulheiros, música chiptune 8-bit, efeitos sonoros e controlos tácteis mobile.",
+    "etiquetas": ["100% .luso", "WebAssembly", "5 Níveis", "Mobile & PC"],
+    "descricao": "Jogo 2D em alta definição (640×384) com Mapa do Mundo, 5 níveis temáticos desbloqueáveis, inimigos variados, música em canal dedicado e módulo aberto para novos níveis da comunidade.",
     "url_jogar": "/jogos/super-mario-luso/",
     "url_fonte": "https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso",
     "destaque": true
