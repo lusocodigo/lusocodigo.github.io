@@ -1,0 +1,61 @@
+name: Atualizar Jogos WebAssembly
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar-e-publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar site lusocodigo.github.io
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Clonar compilador LusoCódigo e exemplos
+        run: |
+          git clone --depth 1 https://github.com/lusocodigo/lusocodigo.git /tmp/lusocodigo
+          git clone --depth 1 https://github.com/lusocodigo/programas-exemplo.git /tmp/programas-exemplo
+          python -m pip install --no-deps /tmp/lusocodigo
+
+      - name: Compilar Super Mário Luso 2D para WebAssembly
+        run: |
+          lusocodigo compilar /tmp/programas-exemplo/jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_web saida jogos/super-mario-luso/index.html
+          python - << 'PY'
+          from pathlib import Path
+          p = Path("jogos/super-mario-luso/index.html")
+          txt = p.read_text(encoding="utf-8")
+          txt = txt.replace(
+              "<title>Super Mario Luso 2D</title>",
+              '<title>Super Mário Luso 2D — LusoCódigo (.luso)</title>\n  <link rel="icon" type="image/png" href="../../favicon.png" />',
+          )
+          txt = txt.replace(
+              "button:hover { background: #14b8a6; }",
+              "button:hover { background: #14b8a6; }\n    a.link-topo { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; }\n    a.link-topo:hover { color: #e2e8f0; border-color: #64748b; }",
+          )
+          txt = txt.replace(
+              '<header>\n    <h1>Super Mario Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n  </header>',
+              '<header>\n    <a class="link-topo" href="/">← lusocodigo.org</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
+          )
+          p.write_text(txt, encoding="utf-8")
+          PY
+
+      - name: Publicar alterações se houver diferenças
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jogos/super-mario-luso/index.html
+          if git diff --cached --quiet; then
+            echo "Sem alterações no jogo compilado."
+          else
+            git commit -m "Atualizar Super Mário Luso 2D (compilação automática)"
+            git push
+          fi
