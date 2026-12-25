@@ -17,8 +17,10 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 18px;
+      gap: 12px;
+      padding: 12px;
+      touch-action: manipulation;
+      overflow-x: hidden;
     }
     header {
       display: flex;
@@ -65,6 +67,93 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       max-width: 100%;
       height: auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .controlos-moveis {
+      display: none;
+      width: min(960px, 100%);
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .controlos-moveis.visivel {
+      display: flex;
+    }
+    .grupo-tactil {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-tactil {
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 2px solid #475569;
+      border-radius: 14px;
+      min-width: 58px;
+      height: 54px;
+      padding: 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .btn-tactil.ativo,
+    .btn-tactil:active {
+      background: #0d9488;
+      border-color: #2dd4bf;
+      transform: scale(0.96);
+    }
+    .btn-tactil.primario {
+      background: rgba(13, 148, 136, 0.88);
+      border-color: #2dd4bf;
+      min-width: 84px;
+    }
+    .btn-tactil.secundario {
+      min-width: 52px;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 900px), (pointer: coarse) {
+      body {
+        justify-content: flex-start;
+        padding: 10px;
+        gap: 10px;
+      }
+      header {
+        gap: 8px;
+      }
+      h1 {
+        font-size: 1rem;
+      }
+      .controlos-moveis.jogo-2d {
+        display: flex;
+      }
+    }
+    @media (max-width: 440px) {
+      .btn-tactil {
+        min-width: 48px;
+        height: 48px;
+        padding: 0 10px;
+        font-size: 0.95rem;
+      }
+      .btn-tactil.primario {
+        min-width: 72px;
+      }
+      .btn-tactil.secundario {
+        min-width: 44px;
+        font-size: 0.75rem;
+      }
     }
     #consola {
       display: none;
@@ -94,9 +183,21 @@
     <a class="link-topo" href="/">← lusocodigo.org</a>
     <h1>Super Mário Luso 2D</h1>
     <button id="btn-reiniciar" type="button">Reiniciar</button>
+    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>
     <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>
   </header>
   <canvas id="tela" width="320" height="192" tabindex="0"></canvas>
+  <div id="controlos-moveis" class="controlos-moveis" aria-label="Controlos tácteis">
+    <div class="grupo-tactil">
+      <button type="button" class="btn-tactil" data-tecla="37" aria-label="Esquerda">&#9664;</button>
+      <button type="button" class="btn-tactil" data-tecla="39" aria-label="Direita">&#9654;</button>
+    </div>
+    <div class="grupo-tactil">
+      <button type="button" class="btn-tactil secundario" data-tecla="77" aria-label="Música">&#9834;</button>
+      <button type="button" class="btn-tactil secundario" data-tecla="16" aria-label="Correr">CORRER</button>
+      <button type="button" class="btn-tactil primario" data-tecla="32" aria-label="Saltar">SALTAR</button>
+    </div>
+  </div>
   <pre id="consola"></pre>
   <div id="ajuda" class="ajuda">Compilado diretamente de LusoCódigo (.luso) para WebAssembly.</div>
 
@@ -114,10 +215,13 @@
       const consola = document.getElementById("consola");
       const ajuda = document.getElementById("ajuda");
       const btnReiniciar = document.getElementById("btn-reiniciar");
+      const btnControlos = document.getElementById("btn-controlos");
+      const controlosMoveis = document.getElementById("controlos-moveis");
       const decodificador = new TextDecoder("utf-8");
 
       let memoria = null;
       let teclas = new Uint8Array(256);
+      const ponteirosTeclas = new Map();
       let janelaAberta = false;
       let esperaMs = 33;
       let temporizador = null;
@@ -207,7 +311,9 @@
             canvas.style.width = (larg * esc) + "px";
             canvas.style.height = (alt * esc) + "px";
             canvas.style.display = "block";
-            ajuda.textContent = "Setas ou A/D: Mover | Shift: Correr | Espaço/W: Saltar | R: Reiniciar | Esc: Parar";
+            btnControlos.style.display = "inline-block";
+            controlosMoveis.classList.add("jogo-2d");
+            ajuda.textContent = "Setas/A/D: Mover | Shift: Correr | Espaço/W: Saltar | M: Música | R: Reiniciar";
             imageData = ctx.createImageData(larg, alt);
             janelaAberta = true;
             return 1n;
@@ -271,6 +377,42 @@
           consola.textContent += "\n[Terminado com código " + codigoSaida.toString() + "]";
         }
       }
+
+      function atualizarTeclaTactil(cod, premida, botao) {
+        teclas[cod] = premida ? 1 : 0;
+        if (botao) {
+          botao.classList.toggle("ativo", premida);
+        }
+      }
+
+      document.querySelectorAll(".btn-tactil[data-tecla]").forEach(function (btn) {
+        const cod = Number(btn.getAttribute("data-tecla"));
+        btn.addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          garantirAudio();
+          if (btn.setPointerCapture) {
+            try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
+          }
+          ponteirosTeclas.set(ev.pointerId, { cod: cod, btn: btn });
+          atualizarTeclaTactil(cod, true, btn);
+        });
+        function libertar(ev) {
+          const info = ponteirosTeclas.get(ev.pointerId);
+          if (info) {
+            ponteirosTeclas.delete(ev.pointerId);
+            atualizarTeclaTactil(info.cod, false, info.btn);
+          } else {
+            atualizarTeclaTactil(cod, false, btn);
+          }
+        }
+        btn.addEventListener("pointerup", libertar);
+        btn.addEventListener("pointercancel", libertar);
+        btn.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+      });
+
+      btnControlos.addEventListener("click", function () {
+        controlosMoveis.classList.toggle("visivel");
+      });
 
       btnReiniciar.addEventListener("click", function () {
         garantirAudio();
