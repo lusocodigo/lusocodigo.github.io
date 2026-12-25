@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programas Web (.luso → WebAssembly) — LusoCódigo</title>
+  <meta name="description" content="Galeria oficial de jogos e programas compilados diretamente de LusoCódigo (.luso) para WebAssembly, prontos a executar no navegador." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261220" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container nav">
+      <a class="marca" href="/">
+        <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+        <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="/">Início</a>
+        <a href="/comecar/">Começar do Zero</a>
+        <a href="/transferencias/">Transferências</a>
+        <a href="/niveis/">7 Níveis</a>
+        <a class="ativo" href="/programas/">Programas Web</a>
+        <a href="/institucional/">Institucional</a>
+        <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div>
+          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> WebAssembly Nativo · Sem Plugins</span>
+        </div>
+        <h1>Programas e Jogos em LusoCódigo direto no Navegador</h1>
+        <p class="hero-sub">
+          Todos os programas desta galeria foram escritos em Português Clássico (<code>.luso</code>) e compilados
+          diretamente para <strong>WebAssembly</strong> pelo LusoCódigo — prontos a abrir e experimentar em computador ou telemóvel.
+        </p>
+        <div class="acoes">
+          <a class="btn btn-primario" href="/jogos/super-mario-luso/">Jogar Super Mário Luso 2D</a>
+          <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Repositório programas-exemplo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Galeria Interativa</span>
+          <h2>Catálogo de Programas Compilados</h2>
+          <p class="subtitulo">
+            Para publicar novos programas no futuro, basta compilá-los com <code>formato executavel_web</code> e registá-los em <code>programas/catalogo.json</code>.
+          </p>
+        </div>
+
+        <div id="grelha-programas" class="grelha-3">
+          <article class="cartao">
+            <div class="cartao-icone">2D</div>
+            <h3>Super Mário Luso 2D</h3>
+            <p>Jogo de plataformas 2D completo em <code>.luso</code>: mapa de 100 blocos em 3 zonas, música <em>chiptune</em> 8-bit, efeitos sonoros e controlos tácteis mobile.</p>
+            <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
+              <a class="btn btn-primario" href="/jogos/super-mario-luso/">Abrir no Navegador</a>
+              <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Código .luso</a>
+            </div>
+          </article>
+          <article class="cartao">
+            <div class="cartao-icone">+</div>
+            <h3>Próximos Exemplos</h3>
+            <p>Espaço reservado para novos jogos, simuladores educativos e ferramentas em LusoCódigo compilados para WebAssembly.</p>
+            <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
+              <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Propor Exemplo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Como Compilar para a Web</span>
+          <h2>Um comando gera o ficheiro HTML autónomo</h2>
+          <p class="subtitulo">
+            O compilador embute o módulo WebAssembly (<code>.wasm</code>), o ecrã 2D, o áudio e os controlos num único ficheiro portátil.
+          </p>
+        </div>
+        <pre class="codigo"><code>lusocodigo compilar o_teu_programa.luso formato executavel_web saida index.html</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-base">
+        <span>Distribuído sob a <strong>Licença MIT</strong> · <a href="/">lusocodigo.org</a></span>
+        <span>Comunidade Lusófona · Código Aberto</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+  <script>
+    (function () {
+      fetch("./catalogo.json")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (itens) {
+          if (!Array.isArray(itens) || itens.length === 0) return;
+          var grelha = document.getElementById("grelha-programas");
+          if (!grelha) return;
+          var html = itens.map(function (item) {
+            return (
+              '<article class="cartao">' +
+              '<div class="cartao-icone">' + (item.categoria ? item.categoria.slice(0, 2).toUpperCase() : "LC") + '</div>' +
+              '<h3>' + item.titulo + '</h3>' +
+              '<p>' + item.descricao + '</p>' +
+              '<div class="acoes" style="margin-top:16px;justify-content:flex-start;">' +
+              '<a class="btn btn-primario" href="' + item.url_jogar + '">Abrir no Navegador</a>' +
+              '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>' +
+              '</div></article>'
+            );
+          }).join("");
+          html += '<article class="cartao"><div class="cartao-icone">+</div><h3>Próximos Exemplos</h3><p>Espaço reservado para novos jogos, simuladores educativos e ferramentas em LusoCódigo compilados para WebAssembly.</p><div class="acoes" style="margin-top:16px;justify-content:flex-start;"><a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Propor Exemplo</a></div></article>';
+          grelha.innerHTML = html;
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

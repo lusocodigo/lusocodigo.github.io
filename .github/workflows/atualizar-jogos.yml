@@ -42,8 +42,8 @@ jobs:
               "button:hover { background: #14b8a6; }\n    a.link-topo { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; }\n    a.link-topo:hover { color: #e2e8f0; border-color: #64748b; }",
           )
           txt = txt.replace(
-              '<header>\n    <h1>Super Mario Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n  </header>',
-              '<header>\n    <a class="link-topo" href="/">← lusocodigo.org</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
+              '<header>\n    <h1>Super Mario Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n  </header>',
+              '<header>\n    <a class="link-topo" href="/programas/">← Programas Web</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
           )
           p.write_text(txt, encoding="utf-8")
           PY

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "super-mario-luso-2d",
+    "titulo": "Super Mário Luso 2D",
+    "categoria": "Jogo de Plataformas",
+    "nivel": "Nível 3 (WebAssembly)",
+    "descricao": "Jogo 2D completo inspirado no Mundo 1-1: mapa de 100 blocos em 3 zonas, blocos ?, cogumelo mágico, 10 inimigos patrulheiros, música chiptune 8-bit, efeitos sonoros e controlos tácteis mobile.",
+    "url_jogar": "/jogos/super-mario-luso/",
+    "url_fonte": "https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso",
+    "destaque": true
+  }
+]
