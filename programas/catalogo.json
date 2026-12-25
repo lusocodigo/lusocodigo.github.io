@@ -6,7 +6,7 @@
     "nivel": "Nível 3 (WebAssembly)",
     "miniatura": "/assets/preview-super-mario-luso.png",
     "etiquetas": ["100% .luso", "WebAssembly", "5 Níveis", "Mobile & PC"],
-    "descricao": "Jogo 2D em alta definição (640×384) com Mapa do Mundo, 5 níveis temáticos desbloqueáveis, inimigos variados, música em canal dedicado e módulo aberto para novos níveis da comunidade.",
+    "descricao": "Jogo 2D em alta definição (960×576) com Mapa do Mundo, 5 níveis temáticos desbloqueáveis, inimigos variados, música chiptune completa a 2 vozes e módulo aberto para novos níveis.",
     "url_jogar": "/jogos/super-mario-luso/",
     "url_fonte": "https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso",
     "destaque": true
