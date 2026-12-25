@@ -20,10 +20,10 @@ if not exist "%PASTA%" mkdir "%PASTA%"
 
 echo A instalar mario-luso (compilacao universal sem Python)...
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$ErrorActionPreference='Stop';" ^
+  "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';" ^
   "$pasta='%PASTA%'; $comp='%COMP%'; $exe='%EXE%'; $ico='%ICO%'; $shaTxt='%SHA_TXT%'; $fdir='%FONTE_DIR%';" ^
   "try { Invoke-WebRequest -Uri '%URL_ICO%' -OutFile $ico -TimeoutSec 15 } catch {};" ^
-  "if (-not (Test-Path $comp)) { try { Write-Host 'A descarregar compilador LusoCodigo...'; Invoke-WebRequest -Uri '%URL_COMP%' -OutFile ($comp + '.tmp') -TimeoutSec 45; Move-Item -Force ($comp + '.tmp') $comp } catch { Remove-Item -Force ($comp + '.tmp') -ErrorAction SilentlyContinue } };" ^
+  "if (-not (Test-Path $comp)) { try { Write-Host 'A descarregar compilador LusoCodigo...'; Invoke-WebRequest -Uri '%URL_COMP%' -OutFile ($comp + '.tmp') -TimeoutSec 120; Move-Item -Force ($comp + '.tmp') $comp } catch { Remove-Item -Force ($comp + '.tmp') -ErrorAction SilentlyContinue } };" ^
   "$compilado = $false;" ^
   "if (Test-Path $comp) {" ^
   "  try {" ^
@@ -49,6 +49,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
 
 > "%LANCAR_PS1%" (
   echo $ErrorActionPreference = 'SilentlyContinue'
+  echo $ProgressPreference = 'SilentlyContinue'
   echo $pasta = '%PASTA%'
   echo $comp = '%COMP%'
   echo $exe = '%EXE%'
@@ -56,7 +57,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   echo $fdir = '%FONTE_DIR%'
   echo try {
   echo   if ^(-not ^(Test-Path $comp^)^) {
-  echo     Invoke-WebRequest -Uri '%URL_COMP%' -OutFile ^($comp + '.tmp'^) -TimeoutSec 20
+  echo     Invoke-WebRequest -Uri '%URL_COMP%' -OutFile ^($comp + '.tmp'^) -TimeoutSec 120
   echo     if ^(Test-Path ^($comp + '.tmp'^)^) { Move-Item -Force ^($comp + '.tmp'^) $comp }
   echo   }
   echo   if ^(Test-Path $comp^) {
