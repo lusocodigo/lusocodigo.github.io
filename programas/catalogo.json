@@ -4,7 +4,7 @@
     "titulo": "Super Mário Luso 2D",
     "categoria": "Jogo de Plataformas 2D",
     "nivel": "Nível 3 (WebAssembly)",
-    "miniatura": "/assets/preview-super-mario-luso.png",
+    "miniatura": "/assets/preview-super-mario-luso.png?v=20261225b",
     "etiquetas": ["100% .luso", "WebAssembly", "5 Níveis", "Win/Linux/Mac", "Auto-Atualização"],
     "descricao": "Jogo 2D completo em LusoCódigo: 5 níveis com músicas originais, cascos Koopa, poderes, WebAssembly no navegador e instaladores para Windows, Linux e macOS com atualização automática.",
     "url_jogar": "/jogos/super-mario-luso/",

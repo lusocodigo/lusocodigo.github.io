@@ -99,23 +99,24 @@
 
         <div class="vitrine-web">
           <a class="vitrine-media" href="/jogos/super-mario-luso/" aria-label="Abrir Super Mário Luso 2D no navegador">
-            <span class="vitrine-selo"><span class="ponto-vivo" aria-hidden="true"></span> WebAssembly Nativo · 60 FPS</span>
-            <img src="assets/preview-super-mario-luso.png" alt="Captura de ecrã do Super Mário Luso 2D a correr no navegador" loading="lazy" />
+            <span class="vitrine-selo"><span class="ponto-vivo" aria-hidden="true"></span> WebAssembly · Win / Linux / macOS</span>
+            <img src="assets/preview-super-mario-luso.png?v=20261225b" alt="Captura de ecrã do Super Mário Luso 2D a correr no navegador" loading="lazy" />
           </a>
           <div class="vitrine-info">
             <h3>Super Mário Luso 2D</h3>
             <p>
-              Mapa do Mundo com 5 níveis temáticos desbloqueáveis, gráficos HD (960×576), física sub-píxel, música <em>chiptune</em> completa a 2 vozes e módulo de níveis aberto a contribuições — 100% em LusoCódigo (Nível 3).
+              Mapa do Mundo com 5 níveis temáticos desbloqueáveis, músicas completas por nível e Estrela, cascos Koopa (agarrar, chutar e reviver), gráficos HD (960×576) e instaladores sem Python com atualização automática para Windows, Linux e macOS.
             </p>
-            <pre class="vitrine-codigo"><code>inteiro_64 j = janela_criar("Super Mário Luso 2D", 800, 480)
-enquanto janela_ativa(j):
-    se tecla_premida(j, 32):
-        som_tocar(j, 520, 90, 1)
-    janela_retângulo(j, px, py, 24, 30, 0xE52521)
-    janela_apresentar(j)</code></pre>
+            <pre class="vitrine-codigo"><code>ponteiro jan = janela_criar("Super Mário Luso 2D", 960, 576, 1)
+enquanto janela_ativa(jan):
+    se tecla_premida(32):
+        som_tocar(440, 70)
+    janela_retângulo(jan, px, py, 24, 30, 0xE52521)
+    janela_apresentar(jan)</code></pre>
             <div class="acoes" style="justify-content:flex-start; margin-top:0;">
-              <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Agora</a>
-              <a class="btn btn-secundario" href="/programas/">Ver Galeria Web</a>
+              <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar na Web</a>
+              <a class="btn btn-primario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar / Atualizar (Windows)</a>
+              <a class="btn btn-secundario" href="/programas/#instalar">Ver Downloads e Instruções</a>
             </div>
           </div>
         </div>

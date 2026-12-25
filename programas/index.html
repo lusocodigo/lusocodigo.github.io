@@ -3,21 +3,49 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Programas Web (.luso → WebAssembly) — LusoCódigo</title>
-  <meta name="description" content="Galeria oficial de jogos e programas compilados diretamente de LusoCódigo (.luso) para WebAssembly, prontos a executar no navegador." />
-  <meta property="og:title" content="Programas Web (.luso → WebAssembly) — LusoCódigo" />
-  <meta property="og:description" content="Experimenta jogos 2D e programas escritos em LusoCódigo (linguagem 100% Português) diretamente no navegador em WebAssembly." />
+  <title>Programas e Jogos (.luso → Web &amp; Nativo) — LusoCódigo</title>
+  <meta name="description" content="Joga no navegador em WebAssembly ou instala nativamente em Windows, Linux e macOS com atualização automática — programas 100% em LusoCódigo." />
+  <meta property="og:title" content="Programas e Jogos em LusoCódigo (.luso)" />
+  <meta property="og:description" content="Super Mário Luso 2D e programas escritos em LusoCódigo (linguagem 100% Português) para Web, Windows, Linux e macOS." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lusocodigo.org/programas/" />
-  <meta property="og:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png" />
+  <meta property="og:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png?v=20261225b" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Lusocodigo" />
-  <meta name="twitter:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png" />
+  <meta name="twitter:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png?v=20261225b" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261225" />
+  <style>
+    .atalhos-seccao { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .atalho-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
+      border-radius: 999px; border: 1px solid #334155; background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1; text-decoration: none; font-size: 0.86rem; font-weight: 500;
+    }
+    .atalho-pill:hover { border-color: #2dd4bf; color: #ffffff; }
+    .galeria-dupla {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px; margin-bottom: 20px;
+    }
+    .galeria-item {
+      border: 1px solid #1e293b; border-radius: 12px; overflow: hidden;
+      background: #020617; text-decoration: none; color: inherit; display: block;
+    }
+    .galeria-item img { width: 100%; height: auto; display: block; }
+    .galeria-legenda {
+      padding: 10px 14px; font-size: 0.85rem; color: #94a3b8;
+      border-top: 1px solid #1e293b;
+    }
+    .passos-lista {
+      margin: 12px 0 16px; padding-left: 18px; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55;
+    }
+    .passos-lista li { margin-bottom: 6px; }
+    .link-discreto { font-size: 0.82rem; color: #94a3b8; margin-top: 10px; }
+    .link-discreto a { color: #38bdf8; }
+  </style>
 </head>
 <body>
   <header class="topo">
@@ -43,35 +71,171 @@
     <section class="hero" style="border-top:none;">
       <div class="container">
         <div>
-          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> WebAssembly Nativo · Sem Plugins</span>
+          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> WebAssembly + Binários Nativos · Sem Python</span>
         </div>
-        <h1>Programas e Jogos em LusoCódigo direto no Navegador</h1>
+        <h1>Programas e Jogos em LusoCódigo</h1>
         <p class="hero-sub">
-          Todos os programas desta galeria foram escritos em <strong>LusoCódigo</strong> (linguagem 100% Português, <code>.luso</code>) e compilados
-          diretamente para <strong>WebAssembly</strong> pelo LusoCódigo — prontos a abrir e experimentar em computador ou telemóvel.
+          Escritos em <strong>LusoCódigo</strong> (linguagem 100% Português, <code>.luso</code>) e compilados diretamente para
+          <strong>WebAssembly</strong>, <strong>Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong> — prontos a jogar no navegador ou a instalar no computador com atualização automática.
         </p>
         <div class="acoes">
-          <a class="btn btn-primario" href="/jogos/super-mario-luso/">Jogar Super Mário Luso 2D</a>
+          <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Super Mário Luso 2D</a>
+          <a class="btn btn-primario" href="#instalar">⬇ Instalar no Computador</a>
           <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Repositório programas-exemplo</a>
+        </div>
+        <nav class="atalhos-seccao" aria-label="Secções da página">
+          <a class="atalho-pill" href="#destaque-mario">1. Destaque e Imagens</a>
+          <a class="atalho-pill" href="#instalar">2. Instalar / Atualizar</a>
+          <a class="atalho-pill" href="#controlos">3. Controlos e 5 Níveis</a>
+          <a class="atalho-pill" href="#catalogo">4. Catálogo</a>
+          <a class="atalho-pill" href="#contribuir">5. Compilar e Contribuir</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="destaque-mario" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">1 · Destaque Principal</span>
+          <h2>Super Mário Luso 2D (960×576 HD)</h2>
+          <p class="subtitulo">
+            5 níveis temáticos com músicas originais completas, música da Estrela, cascos Koopa (agarrar, atirar, chutar e reviver), poderes e brasão oficial das 5 Quinas.
+          </p>
+        </div>
+
+        <div class="galeria-dupla">
+          <a class="galeria-item" href="/jogos/super-mario-luso/">
+            <img src="../assets/preview-super-mario-luso.png?v=20261225b" alt="Super Mário Luso 2D — Nível 1 com brasão oficial das 5 Quinas" loading="lazy" />
+            <div class="galeria-legenda">Nível 1 (Planície Lusitana) — Bandeira com brasão das 5 Quinas, moedas brasão e sprites HD.</div>
+          </a>
+          <a class="galeria-item" href="/jogos/super-mario-luso/">
+            <img src="../assets/preview-super-mario-mapa.png?v=20261225b" alt="Super Mário Luso 2D — Mapa do Mundo com 5 níveis" loading="lazy" />
+            <div class="galeria-legenda">Mapa do Mundo — 5 níveis temáticos desbloqueáveis com músicas próprias em loop completo.</div>
+          </a>
+        </div>
+
+        <div class="acoes" style="justify-content:flex-start;">
+          <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Agora no Navegador</a>
+          <a class="btn btn-primario" href="#instalar">⬇ Instalar no PC / Mac</a>
+          <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Ver Código .luso</a>
         </div>
       </div>
     </section>
 
-    <section class="revelar">
+    <section id="instalar" class="revelar">
       <div class="container">
         <div class="cabecalho-seccao">
-          <span class="kicker">Galeria Interativa</span>
+          <span class="kicker">2 · Instalação Local e Auto-Atualização</span>
+          <h2>Instalar no Computador (Sem Python · Sempre Atualizado)</h2>
+          <p class="subtitulo">
+            O instalador guarda o jogo numa pasta local, cria o atalho <strong>Mario</strong> com o ícone do LusoCódigo (sem consola aberta no fundo) e verifica automaticamente se existe uma versão mais recente sempre que abres o jogo.
+          </p>
+        </div>
+
+        <div class="grelha-3">
+          <article class="cartao">
+            <div class="cartao-icone">WIN</div>
+            <h3>Windows (64-bit)</h3>
+            <ol class="passos-lista">
+              <li>Descarrega e executa o instalador abaixo.</li>
+              <li>Instala em <code>%LOCALAPPDATA%\SuperMarioLuso\</code> sem janela de consola.</li>
+              <li>Cria no Ambiente de Trabalho os atalhos <strong>Mario</strong> (com auto-atualização) e <strong>Atualizar Mario</strong> com o brasão LusoCódigo.</li>
+            </ol>
+            <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar / Atualizar (Windows)</a>
+            <p class="link-discreto">
+              Download direto (sem atalho): <a href="/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe" download>super_mario_luso_windows.exe</a>
+            </p>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-icone">LIN</div>
+            <h3>Linux (x86_64)</h3>
+            <ol class="passos-lista">
+              <li>Descarrega o script e dá permissão: <code>chmod +x instalar_atualizar_super_mario_luso.sh</code>.</li>
+              <li>Executa <code>./instalar_atualizar_super_mario_luso.sh</code>.</li>
+              <li>Instala em <code>~/.local/share/super-mario-luso/</code> e cria os lançadores <strong>Mario</strong> e <strong>Atualizar Mario</strong> com ícone oficial.</li>
+            </ol>
+            <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/instalar_atualizar_super_mario_luso.sh" download>⬇ Instalar / Atualizar (Linux)</a>
+            <p class="link-discreto">
+              Download direto: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_linux" download>super_mario_luso_linux</a>
+            </p>
+          </article>
+
+          <article class="cartao">
+            <div class="cartao-icone">MAC</div>
+            <h3>macOS (Intel / Apple Silicon)</h3>
+            <ol class="passos-lista">
+              <li>Descarrega o instalador e executa (ou faz <code>chmod +x</code> e abre).</li>
+              <li>Instala em <code>~/Library/Application Support/SuperMarioLuso/</code>.</li>
+              <li>Cria <strong>Mario.app</strong> (com ícone LusoCódigo e auto-atualização sem Terminal) e <strong>Atualizar Mario.command</strong> no Ambiente de Trabalho.</li>
+            </ol>
+            <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.command" download>⬇ Instalar / Atualizar (macOS)</a>
+            <p class="link-discreto">
+              Download direto: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_macos" download>super_mario_luso_macos</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="controlos" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">3 · Guia de Jogo</span>
+          <h2>Controlos e os 5 Níveis</h2>
+        </div>
+
+        <div class="grelha-3">
+          <article class="cartao">
+            <h3>Teclado (PC / Mac)</h3>
+            <ul class="passos-lista">
+              <li><strong>Andar:</strong> <code>←</code> / <code>→</code> ou <code>A</code> / <code>D</code></li>
+              <li><strong>Olhar cima / Agachar e Túnel:</strong> <code>↑</code>/<code>W</code> e <code>↓</code>/<code>S</code></li>
+              <li><strong>Saltar (1 clique por salto):</strong> <code>Espaço</code></li>
+              <li><strong>Correr / Segurar e atirar casco:</strong> <code>1</code> ou <code>,</code></li>
+              <li><strong>Disparar Fogo:</strong> <code>2</code> ou <code>.</code></li>
+              <li><strong>Música / Reiniciar / Mapa:</strong> <code>M</code> · <code>R</code> · <code>Esc</code></li>
+            </ul>
+          </article>
+
+          <article class="cartao">
+            <h3>Telemóvel e Tablet (Web)</h3>
+            <ul class="passos-lista">
+              <li><strong>Cruzeta tátil à esquerda:</strong> mover, olhar cima, agachar/entrar em túnel secreto.</li>
+              <li><strong>Centro:</strong> botão <code>♪</code> (música) e <strong>MAPA</strong> (voltar ao mapa).</li>
+              <li><strong>Direita:</strong> <strong>CORRER</strong> (fixo para correr e segurar cascos), <strong>FOGO</strong> e <strong>SALTAR</strong>.</li>
+            </ul>
+          </article>
+
+          <article class="cartao">
+            <h3>5 Níveis com Música Própria</h3>
+            <ul class="passos-lista">
+              <li><strong>1 · Planície Lusitana:</strong> Tema Overworld completo.</li>
+              <li><strong>2 · Colinas do Sol:</strong> Tema Athletic alegre.</li>
+              <li><strong>3 · Gruta Subterrânea:</strong> Tema Underground clássico.</li>
+              <li><strong>4 · Ponte das Nuvens:</strong> Valsa clássica 3/4.</li>
+              <li><strong>5 · Fortaleza Final:</strong> Tema do Castelo + tema da Estrela.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">4 · Galeria</span>
           <h2>Catálogo de Programas Compilados</h2>
           <p class="subtitulo">
-            Para publicar novos programas no futuro, basta compilá-los com <code>formato executavel_web</code> e registá-los em <code>programas/catalogo.json</code>.
+            Para publicar novos programas, basta compilá-los para Web/Nativo e registá-los em <code>programas/catalogo.json</code>.
           </p>
         </div>
 
         <div id="grelha-programas" class="grelha-3">
           <article class="cartao cartao-programa">
             <a class="cartao-media" href="/jogos/super-mario-luso/">
-              <img src="../assets/preview-super-mario-luso.png" alt="Captura de ecrã do Super Mário Luso 2D" loading="lazy" />
-              <span class="cartao-selo">WebAssembly · Jogável</span>
+              <img src="../assets/preview-super-mario-luso.png?v=20261225b" alt="Captura de ecrã do Super Mário Luso 2D" loading="lazy" />
+              <span class="cartao-selo">WebAssembly · Win/Linux/Mac</span>
             </a>
             <div class="cartao-corpo">
               <h3>Super Mário Luso 2D</h3>
@@ -80,29 +244,18 @@
                 <span class="tag-pill">100% .luso</span>
                 <span class="tag-pill">WebAssembly</span>
                 <span class="tag-pill">5 Níveis</span>
-                <span class="tag-pill">Win/Linux/Mac</span>
                 <span class="tag-pill">Auto-Atualização</span>
               </div>
               <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
                 <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar na Web</a>
-                <a class="btn btn-primario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar / Atualizar (Windows)</a>
-                <a class="btn btn-secundario" href="/jogos/super-mario-luso/downloads/instalar_atualizar_super_mario_luso.sh" download>⬇ Linux</a>
-                <a class="btn btn-secundario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.command" download>⬇ macOS</a>
+                <a class="btn btn-primario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar (Win)</a>
               </div>
-              <p style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">
-                Sem Python: o instalador verifica e descarrega sempre a última versão ao abrir.
-                Download direto:
-                <a href="/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe" download>Windows (.exe)</a> ·
-                <a href="/jogos/super-mario-luso/downloads/super_mario_luso_linux" download>Linux</a> ·
-                <a href="/jogos/super-mario-luso/downloads/super_mario_luso_macos" download>macOS</a> ·
-                <a href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Código .luso</a>
-              </p>
             </div>
           </article>
           <article class="cartao">
             <div class="cartao-icone">+</div>
             <h3>Próximos Exemplos</h3>
-            <p>Espaço reservado para novos jogos, simuladores educativos e ferramentas em LusoCódigo compilados para WebAssembly.</p>
+            <p>Espaço reservado para novos jogos, simuladores educativos e ferramentas em LusoCódigo.</p>
             <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
               <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Propor Exemplo</a>
             </div>
@@ -111,16 +264,17 @@
       </div>
     </section>
 
-    <section class="revelar">
+    <section id="contribuir" class="revelar">
       <div class="container">
         <div class="cabecalho-seccao">
-          <span class="kicker">Como Compilar para a Web</span>
-          <h2>Um comando gera o ficheiro HTML autónomo</h2>
+          <span class="kicker">5 · Código Aberto e Contribuições</span>
+          <h2>Compilar e criar novos níveis em LusoCódigo</h2>
           <p class="subtitulo">
-            O compilador embute o módulo WebAssembly (<code>.wasm</code>), o ecrã 2D, o áudio e os controlos num único ficheiro portátil.
+            O mesmo código <code>.luso</code> gera a versão Web (WebAssembly) e os executáveis nativos. Podes adicionar novos níveis em <code>jogos/super_mario_luso/niveis/</code> e abrir um <em>Pull Request</em>.
           </p>
         </div>
-        <pre class="codigo"><code>lusocodigo compilar o_teu_programa.luso formato executavel_web saida index.html</code></pre>
+        <pre class="codigo"><code>lusocodigo compilar super_mario_luso_2d.luso formato executavel_web saida index.html
+lusocodigo compilar super_mario_luso_2d.luso formato executavel_windows saida mario.exe</code></pre>
       </div>
     </section>
   </main>
@@ -150,17 +304,9 @@
             if (item.miniatura) {
               var dl = item.downloads || null;
               var acoesDl = dl
-                ? '<a class="btn btn-primario" href="' + dl.windows + '" download>⬇ Instalar / Atualizar (Windows)</a>' +
-                  '<a class="btn btn-secundario" href="' + dl.linux + '" download>⬇ Linux</a>' +
-                  '<a class="btn btn-secundario" href="' + dl.macos + '" download>⬇ macOS</a>'
+                ? '<a class="btn btn-primario" href="' + dl.windows + '" download>⬇ Instalar (Win)</a>' +
+                  '<a class="btn btn-secundario" href="#instalar">Linux / Mac</a>'
                 : '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>';
-              var notaDl = dl
-                ? '<p style="font-size:0.8rem;color:#94a3b8;margin-top:10px;">Sem Python: o instalador verifica e descarrega sempre a última versão ao abrir. Download direto: ' +
-                  '<a href="' + dl.exe + '" download>Windows (.exe)</a> · ' +
-                  '<a href="' + dl.bin_linux + '" download>Linux</a> · ' +
-                  '<a href="' + dl.bin_macos + '" download>macOS</a> · ' +
-                  '<a href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a></p>'
-                : '';
               return (
                 '<article class="cartao cartao-programa">' +
                 '<a class="cartao-media" href="' + item.url_jogar + '">' +
@@ -174,7 +320,7 @@
                 '<div class="acoes" style="margin-top:16px;justify-content:flex-start;">' +
                 '<a class="btn btn-destaque" href="' + item.url_jogar + '">▶ Jogar na Web</a>' +
                 acoesDl +
-                '</div>' + notaDl + '</div></article>'
+                '</div></div></article>'
               );
             }
             return (
@@ -189,7 +335,7 @@
               '</div></article>'
             );
           }).join("");
-          html += '<article class="cartao"><div class="cartao-icone">+</div><h3>Próximos Exemplos</h3><p>Espaço reservado para novos jogos, simuladores educativos e ferramentas em LusoCódigo compilados para WebAssembly.</p><div class="acoes" style="margin-top:16px;justify-content:flex-start;"><a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Propor Exemplo</a></div></article>';
+          html += '<article class="cartao"><div class="cartao-icone">+</div><h3>Próximos Exemplos</h3><p>Espaço reservado para novos jogos, simuladores educativos e ferramentas em LusoCódigo.</p><div class="acoes" style="margin-top:16px;justify-content:flex-start;"><a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Propor Exemplo</a></div></article>';
           grelha.innerHTML = html;
         })
         .catch(function () {});
