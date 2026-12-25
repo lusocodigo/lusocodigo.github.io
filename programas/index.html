@@ -126,7 +126,7 @@
   <script src="../app.js"></script>
   <script>
     (function () {
-      fetch("./catalogo.json")
+      fetch("./catalogo.json", { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (itens) {
           if (!Array.isArray(itens) || itens.length === 0) return;
