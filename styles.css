@@ -1066,3 +1066,164 @@ tr:last-child td {
     grid-template-columns: 1fr;
   }
 }
+
+/* Botão de destaque para demonstrações interativas */
+.btn-destaque {
+  background: linear-gradient(135deg, #22c55e, #0d9488);
+  color: #03150e;
+  font-weight: 700;
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+}
+
+.btn-destaque:hover {
+  color: #02120c;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(16, 185, 129, 0.42);
+}
+
+/* Vitrine Web / Demo 2D na Página Inicial */
+.vitrine-web {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+  background: linear-gradient(145deg, rgba(13, 27, 46, 0.92), rgba(7, 17, 31, 0.96));
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--sombra);
+}
+
+.vitrine-media {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 185, 78, 0.3);
+  background: #040912;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+.vitrine-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+
+.vitrine-media:hover img {
+  transform: scale(1.02);
+}
+
+.vitrine-selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(5, 12, 23, 0.86);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #86efac;
+  font-size: 0.76rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.vitrine-info h3 {
+  margin: 0 0 10px;
+  font-size: 1.48rem;
+  line-height: 1.25;
+}
+
+.vitrine-info p {
+  margin: 0 0 14px;
+  color: var(--texto-suave);
+  font-size: 0.96rem;
+}
+
+.vitrine-codigo {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--fundo-codigo);
+  border: 1px solid var(--borda-suave);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: #dbeafe;
+}
+
+/* Cartões visuais na galeria de Programas Web */
+.cartao-programa {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cartao-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #040912;
+  overflow: hidden;
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+.cartao-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.cartao-programa:hover .cartao-media img {
+  transform: scale(1.04);
+}
+
+.cartao-selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(5, 12, 23, 0.86);
+  border: 1px solid rgba(229, 185, 78, 0.4);
+  color: var(--ouro-brilho);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.cartao-corpo {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cartao-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tag-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #bae6fd;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .vitrine-web {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}

@@ -9,12 +9,18 @@
   <meta property="og:description" content="Do teu primeiro programa em Português até ao código binário da máquina. Aberto, gratuito (Licença MIT) e pensado para iniciantes, docentes e engenheiros." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lusocodigo.org" />
-  <meta property="og:image" content="https://lusocodigo.org/assets/logotipo_lusocodigo.png" />
+  <meta property="og:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png" />
+  <meta property="og:image:alt" content="Super Mário Luso 2D escrito em LusoCódigo a correr em WebAssembly no navegador" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Lusocodigo" />
+  <meta name="twitter:title" content="LusoCódigo (.luso) — Aprende a programar em Português" />
+  <meta name="twitter:description" content="Linguagem 100% Português e compilador multinível (0.1 a 3). Experimenta jogos 2D compilados diretamente para WebAssembly no navegador." />
+  <meta name="twitter:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261220" />
+  <link rel="stylesheet" href="styles.css?v=20261225" />
 </head>
 <body>
   <header class="topo">
@@ -53,10 +59,11 @@
           (Níveis 0.1 a 3), 6 arquiteturas em tabelas externas JSON e zero dependências externas.
         </p>
         <div class="acoes">
+          <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Demo 2D no Navegador</a>
           <a class="btn btn-primario" href="/comecar/">Começar do Zero</a>
           <a class="btn btn-secundario" href="/transferencias/">Transferências (v0.3.0)</a>
           <a class="btn btn-secundario" href="/niveis/">Explorar os 7 Níveis</a>
-          <a class="btn btn-secundario" href="/programas/">Programas Web (Demo 2D)</a>
+          <a class="btn btn-secundario" href="/programas/">Programas Web</a>
         </div>
 
         <div class="metricas">
@@ -75,6 +82,41 @@
           <div class="metrica">
             <span class="metrica-valor">100% Português</span>
             <span class="metrica-rotulo">Sintaxe, consola, diagnósticos e manuais</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo-web" class="revelar">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Prova Real no Navegador</span>
+          <h2>Um jogo 2D inteiro escrito em Português e compilado para WebAssembly</h2>
+          <p class="subtitulo">
+            Sem JavaScript escrito à mão, sem motores externos e sem plugins: o mesmo ficheiro <code>.luso</code> compila para executável nativo (Windows, Linux, macOS) e para a Web.
+          </p>
+        </div>
+
+        <div class="vitrine-web">
+          <a class="vitrine-media" href="/jogos/super-mario-luso/" aria-label="Abrir Super Mário Luso 2D no navegador">
+            <span class="vitrine-selo"><span class="ponto-vivo" aria-hidden="true"></span> WebAssembly Nativo · 60 FPS</span>
+            <img src="assets/preview-super-mario-luso.png" alt="Captura de ecrã do Super Mário Luso 2D a correr no navegador" loading="lazy" />
+          </a>
+          <div class="vitrine-info">
+            <h3>Super Mário Luso 2D</h3>
+            <p>
+              Mapa contínuo de 100 blocos em 3 zonas, física sub-píxel, inimigos patrulheiros, cogumelo mágico, música <em>chiptune</em> 8-bit e controlos tácteis para telemóvel — 100% em LusoCódigo (Nível 3).
+            </p>
+            <pre class="vitrine-codigo"><code>inteiro_64 j = janela_criar("Super Mário Luso 2D", 800, 480)
+enquanto janela_ativa(j):
+    se tecla_premida(j, 32):
+        som_tocar(j, 520, 90, 1)
+    janela_retângulo(j, px, py, 24, 30, 0xE52521)
+    janela_apresentar(j)</code></pre>
+            <div class="acoes" style="justify-content:flex-start; margin-top:0;">
+              <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Agora</a>
+              <a class="btn btn-secundario" href="/programas/">Ver Galeria Web</a>
+            </div>
           </div>
         </div>
       </div>

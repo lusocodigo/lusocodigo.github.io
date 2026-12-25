@@ -5,11 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Programas Web (.luso → WebAssembly) — LusoCódigo</title>
   <meta name="description" content="Galeria oficial de jogos e programas compilados diretamente de LusoCódigo (.luso) para WebAssembly, prontos a executar no navegador." />
+  <meta property="og:title" content="Programas Web (.luso → WebAssembly) — LusoCódigo" />
+  <meta property="og:description" content="Experimenta jogos 2D e programas escritos em LusoCódigo (linguagem 100% Português) diretamente no navegador em WebAssembly." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lusocodigo.org/programas/" />
+  <meta property="og:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Lusocodigo" />
+  <meta name="twitter:image" content="https://lusocodigo.org/assets/preview-super-mario-luso.png" />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=20261220" />
+  <link rel="stylesheet" href="../styles.css?v=20261225" />
 </head>
 <body>
   <header class="topo">
@@ -60,13 +68,24 @@
         </div>
 
         <div id="grelha-programas" class="grelha-3">
-          <article class="cartao">
-            <div class="cartao-icone">2D</div>
-            <h3>Super Mário Luso 2D</h3>
-            <p>Jogo de plataformas 2D completo em <code>.luso</code>: mapa de 100 blocos em 3 zonas, música <em>chiptune</em> 8-bit, efeitos sonoros e controlos tácteis mobile.</p>
-            <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
-              <a class="btn btn-primario" href="/jogos/super-mario-luso/">Abrir no Navegador</a>
-              <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Código .luso</a>
+          <article class="cartao cartao-programa">
+            <a class="cartao-media" href="/jogos/super-mario-luso/">
+              <img src="../assets/preview-super-mario-luso.png" alt="Captura de ecrã do Super Mário Luso 2D" loading="lazy" />
+              <span class="cartao-selo">WebAssembly · Jogável</span>
+            </a>
+            <div class="cartao-corpo">
+              <h3>Super Mário Luso 2D</h3>
+              <p>Jogo de plataformas 2D completo em <code>.luso</code>: mapa de 100 blocos em 3 zonas, música <em>chiptune</em> 8-bit, efeitos sonoros e controlos tácteis mobile.</p>
+              <div class="cartao-tags">
+                <span class="tag-pill">100% .luso</span>
+                <span class="tag-pill">WebAssembly</span>
+                <span class="tag-pill">Áudio 8-bit</span>
+                <span class="tag-pill">Mobile &amp; PC</span>
+              </div>
+              <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
+                <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Agora</a>
+                <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener noreferrer">Código .luso</a>
+              </div>
             </div>
           </article>
           <article class="cartao">
@@ -114,11 +133,32 @@
           var grelha = document.getElementById("grelha-programas");
           if (!grelha) return;
           var html = itens.map(function (item) {
+            var tags = Array.isArray(item.etiquetas)
+              ? '<div class="cartao-tags">' + item.etiquetas.map(function (t) { return '<span class="tag-pill">' + t + '</span>'; }).join("") + '</div>'
+              : "";
+            if (item.miniatura) {
+              return (
+                '<article class="cartao cartao-programa">' +
+                '<a class="cartao-media" href="' + item.url_jogar + '">' +
+                '<img src="' + item.miniatura + '" alt="' + item.titulo + '" loading="lazy" />' +
+                '<span class="cartao-selo">' + (item.nivel || item.categoria || "WebAssembly") + '</span>' +
+                '</a>' +
+                '<div class="cartao-corpo">' +
+                '<h3>' + item.titulo + '</h3>' +
+                '<p>' + item.descricao + '</p>' +
+                tags +
+                '<div class="acoes" style="margin-top:16px;justify-content:flex-start;">' +
+                '<a class="btn btn-destaque" href="' + item.url_jogar + '">▶ Jogar Agora</a>' +
+                '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>' +
+                '</div></div></article>'
+              );
+            }
             return (
               '<article class="cartao">' +
               '<div class="cartao-icone">' + (item.categoria ? item.categoria.slice(0, 2).toUpperCase() : "LC") + '</div>' +
               '<h3>' + item.titulo + '</h3>' +
               '<p>' + item.descricao + '</p>' +
+              tags +
               '<div class="acoes" style="margin-top:16px;justify-content:flex-start;">' +
               '<a class="btn btn-primario" href="' + item.url_jogar + '">Abrir no Navegador</a>' +
               '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>' +
