@@ -2,12 +2,8 @@
 set -euo pipefail
 
 PASTA="$HOME/Library/Application Support/SuperMarioLuso"
-JOGO_HTML="$PASTA/super_mario_luso.html"
 ICONE_PNG="$PASTA/mario_luso.png"
-VER_TXT="$PASTA/versao.txt"
 APP_DIR="$HOME/Desktop/mario-luso.app"
-URL_VERSAO="https://lusocodigo.org/jogos/super-mario-luso/downloads/versao.json"
-URL_HTML="https://lusocodigo.org/jogos/super-mario-luso/index.html"
 URL_ICO="https://lusocodigo.org/jogos/super-mario-luso/downloads/mario_luso.png"
 
 rm -rf "$HOME/Desktop/Mario.app" "$HOME/Desktop/Atualizar Mario.command" 2>/dev/null || true
@@ -39,25 +35,52 @@ EOF
 cat > "$APP_DIR/Contents/MacOS/mario-luso" << 'EOF'
 #!/usr/bin/env bash
 PASTA="$HOME/Library/Application Support/SuperMarioLuso"
+COMP="$PASTA/lusocodigo"
+FONTE_DIR="$PASTA/fonte"
 JOGO_HTML="$PASTA/super_mario_luso.html"
-VER_TXT="$PASTA/versao.txt"
-URL_VERSAO="https://lusocodigo.org/jogos/super-mario-luso/downloads/versao.json"
+SHA_TXT="$PASTA/commit.txt"
+URL_COMP="https://github.com/lusocodigo/lusocodigo/releases/latest/download/lusocodigo-macos"
+URL_API="https://api.github.com/repos/lusocodigo/programas-exemplo/commits/main"
+URL_TAR="https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main.tar.gz"
 URL_HTML="https://lusocodigo.org/jogos/super-mario-luso/index.html"
 
-JSON="$(curl -fsSL --max-time 4 "${URL_VERSAO}?t=$(date +%s)" 2>/dev/null || true)"
-REMOTA="$(printf '%s' "$JSON" | sed -n 's/.*"versao"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
-LOCAL=""
-[ -f "$VER_TXT" ] && LOCAL="$(tr -d '[:space:]' < "$VER_TXT")"
-
-if [ ! -s "$JOGO_HTML" ] || { [ -n "$REMOTA" ] && [ "$REMOTA" != "$LOCAL" ]; }; then
-  if curl -fsSL --max-time 30 "$URL_HTML" -o "$JOGO_HTML.tmp"; then
-    mv -f "$JOGO_HTML.tmp" "$JOGO_HTML"
-    [ -n "$REMOTA" ] && printf '%s' "$REMOTA" > "$VER_TXT"
+if [ ! -x "$COMP" ]; then
+  if curl -fsSL --max-time 30 "$URL_COMP" -o "$COMP.tmp"; then
+    mv -f "$COMP.tmp" "$COMP"
+    chmod +x "$COMP"
+    xattr -d com.apple.quarantine "$COMP" 2>/dev/null || true
   else
-    rm -f "$JOGO_HTML.tmp"
+    rm -f "$COMP.tmp"
   fi
 fi
 
+if [ -x "$COMP" ]; then
+  SHA="$(curl -fsSL --max-time 4 -H "User-Agent: LusoCodigo" "$URL_API" 2>/dev/null | sed -n 's/.*"sha"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)"
+  LOC=""
+  [ -f "$SHA_TXT" ] && LOC="$(tr -d '[:space:]' < "$SHA_TXT")"
+  if [ ! -s "$JOGO_HTML" ] || { [ -n "$SHA" ] && [ "$SHA" != "$LOC" ]; }; then
+    TMP_EX="$PASTA/tmp_ext"
+    rm -rf "$TMP_EX"
+    mkdir -p "$TMP_EX"
+    if curl -fsSL --max-time 30 "$URL_TAR" | tar -xz -C "$TMP_EX" 2>/dev/null; then
+      rm -rf "$FONTE_DIR"
+      mv "$TMP_EX/programas-exemplo-main/jogos/super_mario_luso" "$FONTE_DIR"
+      rm -rf "$TMP_EX"
+      if "$COMP" compilar "$FONTE_DIR/super_mario_luso_2d.luso" formato executavel_web saida "$JOGO_HTML.tmp" >/dev/null 2>&1; then
+        mv -f "$JOGO_HTML.tmp" "$JOGO_HTML"
+        [ -n "$SHA" ] && printf '%s' "$SHA" > "$SHA_TXT"
+      else
+        rm -f "$JOGO_HTML.tmp"
+      fi
+    else
+      rm -rf "$TMP_EX"
+    fi
+  fi
+fi
+
+if [ ! -s "$JOGO_HTML" ]; then
+  curl -fsSL --max-time 30 "$URL_HTML" -o "$JOGO_HTML" 2>/dev/null || true
+fi
 if [ -s "$JOGO_HTML" ]; then
   URL_LOCAL="file://$JOGO_HTML"
   for app_nav in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"; do
