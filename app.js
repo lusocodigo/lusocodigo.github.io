@@ -153,7 +153,7 @@ função principal devolve inteiro_64:
       ficheiro: "nivel3_ola_mundo.luso",
       titulo: "Nível 3 — Alto Nível e Biblioteca Padrão",
       descricao:
-        "Estruturas compostas, listas dinâmicas, textos, dicionários, gestão automática de memória por contagem de referências e biblioteca padrão em Português Clássico.",
+        "Estruturas compostas, listas dinâmicas, textos, dicionários, gestão automática de memória por contagem de referências e biblioteca padrão em LusoCódigo (linguagem 100% Português).",
       pontos: [
         "Gestão automática de memória com referências fracas opcionais.",
         "Biblioteca padrão incluída (matemática, coleções, texto e formatação).",
