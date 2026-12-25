@@ -46,45 +46,86 @@
     <section style="border-top:none;">
       <div class="container">
         <div class="cabecalho-seccao">
-          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão Mais Recente · v0.3.0 (Pré-lançamento Experimental)</span>
-          <h2>Transferência direta da versão v0.3.0</h2>
-          <p class="subtitulo">Compatível com Python &gt;= 3.12 em Windows, Linux e macOS.</p>
-        </div>
+        <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão Mais Recente · v0.4.1 (Pré-lançamento Experimental)</span>
+        <h2>Compilador Autónomo — Download Direto pelo Navegador (Sem Python)</h2>
+        <p class="subtitulo">Descarrega o compilador autónomo diretamente para o teu sistema operativo — não precisas de instalar Python nem bibliotecas.</p>
+      </div>
 
-        <div class="dl-grid">
-          <article class="dl-card">
-            <div>
-              <h3>Compilador (Pacote Wheel)</h3>
-              <p>Ficheiro recomendado para instalar rapidamente com o <code>pip</code>. Inclui o motor, as tabelas de arquiteturas, os perfis e a biblioteca padrão.</p>
-            </div>
-            <div>
-              <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-0.3.0-py3-none-any.whl</code>
-              <a class="btn btn-primario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.3.0/lusocodigo-0.3.0-py3-none-any.whl">Descarregar .whl (v0.3.0)</a>
-            </div>
-          </article>
+      <div class="dl-grid" style="margin-bottom:28px;">
+        <article class="dl-card">
+          <div>
+            <h3>Windows (64-bit)</h3>
+            <p>Executável autónomo pronto a correr na consola ou em scripts sem Python instalado.</p>
+          </div>
+          <div>
+            <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-windows.exe (v0.4.1)</code>
+            <a class="btn btn-destaque" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-windows.exe">Descarregar para Windows</a>
+          </div>
+        </article>
 
-          <article class="dl-card">
-            <div>
-              <h3>Extensão de Editor (.vsix)</h3>
-              <p>Adiciona coloração de sintaxe <code>.luso</code>, diagnósticos em tempo real e correção automática no Visual Studio Code e Antigravity IDE.</p>
-            </div>
-            <div>
-              <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-editor-0.3.0.vsix</code>
-              <a class="btn btn-primario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.3.0/lusocodigo-editor-0.3.0.vsix">Descarregar .vsix (v0.3.0)</a>
-            </div>
-          </article>
+        <article class="dl-card">
+          <div>
+            <h3>Linux (x86_64)</h3>
+            <p>Binário autónomo para Linux. Depois de descarregar: <code>chmod +x lusocodigo-linux</code>.</p>
+          </div>
+          <div>
+            <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-linux (v0.4.1)</code>
+            <a class="btn btn-destaque" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-linux">Descarregar para Linux</a>
+          </div>
+        </article>
 
-          <article class="dl-card">
-            <div>
-              <h3>Código-Fonte Empacotado</h3>
-              <p>Arquivo fonte completo (<code>sdist</code>) para compilação local, auditoria offline ou empacotamento em distribuições Linux.</p>
-            </div>
-            <div>
-              <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-0.3.0.tar.gz</code>
-              <a class="btn btn-secundario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.3.0/lusocodigo-0.3.0.tar.gz">Descarregar .tar.gz (v0.3.0)</a>
-            </div>
-          </article>
-        </div>
+        <article class="dl-card">
+          <div>
+            <h3>macOS (Intel / Apple Silicon)</h3>
+            <p>Binário autónomo para macOS. Depois de descarregar: <code>chmod +x lusocodigo-macos</code>.</p>
+          </div>
+          <div>
+            <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-macos (v0.4.1)</code>
+            <a class="btn btn-destaque" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-macos">Descarregar para macOS</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="cabecalho-seccao">
+        <span class="kicker">Pacotes Python e Extensão de Editor</span>
+        <h2>Pacotes distribuíveis da versão v0.4.1</h2>
+        <p class="subtitulo">Compatível com Python &gt;= 3.12 em Windows, Linux e macOS (ou via <code>pip install lusocodigo</code> pelo PyPI).</p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card">
+          <div>
+            <h3>Compilador (Pacote Wheel)</h3>
+            <p>Ficheiro recomendado para instalar rapidamente com o <code>pip</code>. Inclui o motor, as tabelas de arquiteturas, os perfis e a biblioteca padrão.</p>
+          </div>
+          <div>
+            <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-0.4.1-py3-none-any.whl</code>
+            <a class="btn btn-primario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-0.4.1-py3-none-any.whl">Descarregar .whl (v0.4.1)</a>
+          </div>
+        </article>
+
+        <article class="dl-card">
+          <div>
+            <h3>Extensão de Editor (.vsix)</h3>
+            <p>Adiciona coloração de sintaxe <code>.luso</code>, diagnósticos em tempo real e correção automática no Visual Studio Code e Antigravity IDE.</p>
+          </div>
+          <div>
+            <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-editor-0.4.1.vsix</code>
+            <a class="btn btn-primario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-editor-0.4.1.vsix">Descarregar .vsix (v0.4.1)</a>
+          </div>
+        </article>
+
+        <article class="dl-card">
+          <div>
+            <h3>Código-Fonte Empacotado</h3>
+            <p>Arquivo fonte completo (<code>sdist</code>) para compilação local, auditoria offline ou empacotamento em distribuições Linux.</p>
+          </div>
+          <div>
+            <code style="display:block; margin-bottom:12px; font-size:0.82rem; color:var(--texto-suave);">lusocodigo-0.4.1.tar.gz</code>
+            <a class="btn btn-secundario" style="width:100%; justify-content:center;" href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-0.4.1.tar.gz">Descarregar .tar.gz (v0.4.1)</a>
+          </div>
+        </article>
+      </div>
 
         <div class="aviso-estado">
           <strong>Disponível no PyPI (<code>pip install lusocodigo</code>):</strong> podes instalar diretamente na consola com
@@ -114,8 +155,31 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>v0.3.0</strong></td>
+                <td><strong>v0.4.1</strong></td>
                 <td>Pré-lançamento atual</td>
+                <td>Publicação oficial no PyPI (`0.4.1`), compiladores autónomos sem Python (Windows, Linux, macOS), chamadas <code>sistema_*</code> modulares, gráficos 2D acelerados e áudio polifónico + WebAssembly (<code>executavel_web</code>).</td>
+                <td>
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-windows.exe">Win</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-linux">Linux</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-macos">macOS</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-0.4.1-py3-none-any.whl">.whl</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.1/lusocodigo-editor-0.4.1.vsix">.vsix</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>v0.4.0</strong></td>
+                <td>Versão anterior</td>
+                <td>Arquitetura modular <code>sistema_*</code> por plataforma, áudio multiplataforma, aceleração 64-bit na janela 2D e primeiros binários autónomos sem Python no GitHub Releases.</td>
+                <td>
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.0/lusocodigo-windows.exe">Win</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.0/lusocodigo-linux">Linux</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.0/lusocodigo-macos">macOS</a> ·
+                  <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.4.0/lusocodigo-editor-0.4.0.vsix">.vsix</a>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>v0.3.0</strong></td>
+                <td>Versão anterior</td>
                 <td>Referências <code>fraco</code> seguras, listas genéricas tipadas (<code>lista[Tipo]</code>), auditoria profunda ao <em>ARC</em>, testes de robustez e execução validada nas 6 arquiteturas.</td>
                 <td>
                   <a href="https://github.com/lusocodigo/lusocodigo/releases/download/v0.3.0/lusocodigo-0.3.0-py3-none-any.whl">.whl</a> ·
@@ -165,9 +229,9 @@
           <div class="cmd-cartao">
             <div class="cmd-topo">
               <span class="cmd-titulo">Instalar extensão no VS Code (.vsix)</span>
-              <button class="btn-copiar" type="button" data-copiar-cmd="code --install-extension lusocodigo-editor-0.3.0.vsix --force">Copiar</button>
+              <button class="btn-copiar" type="button" data-copiar-cmd="code --install-extension lusocodigo-editor-0.4.1.vsix --force">Copiar</button>
             </div>
-            <code class="cmd-linha"><span class="prompt">$</span>code --install-extension lusocodigo-editor-0.3.0.vsix --force</code>
+            <code class="cmd-linha"><span class="prompt">$</span>code --install-extension lusocodigo-editor-0.4.1.vsix --force</code>
           </div>
         </div>
       </div>

@@ -49,18 +49,27 @@
           <article class="passo">
             <div class="passo-num">1</div>
             <div>
-              <h3>Instalar o Python (versão 3.12 ou superior)</h3>
+              <h3>Opção A — Download direto pelo navegador (Sem Python)</h3>
               <p>
-                O compilador do LusoCódigo corre sobre o Python padrão (sem instalar bibliotecas pesadas).
-                No <strong>Windows</strong>, descarrega em <a href="https://www.python.org/downloads/">python.org/downloads</a>
-                e, no primeiro ecrã do instalador, marca obrigatoriamente a caixa <strong>«Add python.exe to PATH»</strong> antes de clicar em instalar.
+                A forma mais rápida de começar sem instalar Python: vai a <a href="/transferencias/">Transferências</a> e descarrega o
+                compilador autónomo para o teu sistema (<code>lusocodigo-windows.exe</code>, <code>lusocodigo-linux</code> ou <code>lusocodigo-macos</code>).
+                Depois, abre a consola na pasta onde o guardaste e testa:
               </p>
-              <div class="cmd-cartao">
-                <div class="cmd-topo">
-                  <span class="cmd-titulo">Confirmar na consola (Terminal / PowerShell)</span>
-                  <button class="btn-copiar" type="button" data-copiar-cmd="python --version">Copiar</button>
+              <div class="terminal-grid">
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">Windows (PowerShell / CMD)</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd=".\lusocodigo-windows.exe ajuda">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">&gt;</span>.\lusocodigo-windows.exe ajuda</code>
                 </div>
-                <code class="cmd-linha"><span class="prompt">$</span>python --version</code>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">Linux / macOS</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="chmod +x lusocodigo-linux && ./lusocodigo-linux ajuda">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>chmod +x lusocodigo-linux &amp;&amp; ./lusocodigo-linux ajuda</code>
+                </div>
               </div>
             </div>
           </article>
@@ -68,16 +77,16 @@
           <article class="passo">
             <div class="passo-num">2</div>
             <div>
-              <h3>Instalar o LusoCódigo diretamente pelo PyPI</h3>
+              <h3>Opção B — Instalar diretamente pelo PyPI (com Python &gt;= 3.12)</h3>
               <p>
-                Com o Python instalado, basta abrir a consola e executar um único comando para instalar o LusoCódigo diretamente a partir do
-                <a href="https://pypi.org/project/lusocodigo/">PyPI</a> (sem precisar de descarregar ficheiros à mão).
-                Depois, confirma que o comando responde em Português:
+                Se já tens Python 3.12+ (ou queres o comando <code>lusocodigo</code> disponível em qualquer pasta e o servidor de editor <code>lusocodigo-editor</code>),
+                instala diretamente a partir do <a href="https://pypi.org/project/lusocodigo/">PyPI</a>. No Windows, se instalares o Python via
+                <a href="https://www.python.org/downloads/">python.org/downloads</a>, marca <strong>«Add python.exe to PATH»</strong>.
               </p>
               <div class="terminal-grid">
                 <div class="cmd-cartao">
                   <div class="cmd-topo">
-                    <span class="cmd-titulo">Instalar LusoCódigo (recomendado)</span>
+                    <span class="cmd-titulo">Instalar LusoCódigo (PyPI)</span>
                     <button class="btn-copiar" type="button" data-copiar-cmd="python -m pip install lusocodigo">Copiar</button>
                   </div>
                   <code class="cmd-linha"><span class="prompt">$</span>python -m pip install lusocodigo</code>
@@ -99,23 +108,23 @@
               <h3>Instalar a extensão no editor (cores e correção automática)</h3>
               <p>
                 Para escrever código <code>.luso</code> com cores, sugestões automáticas e deteção de erros ortográficos em tempo real,
-                descarrega o ficheiro <code>lusocodigo-editor-0.3.0.vsix</code> em <a href="/transferencias/">Transferências</a> e instala-o no
+                descarrega o ficheiro <code>lusocodigo-editor-0.4.1.vsix</code> em <a href="/transferencias/">Transferências</a> e instala-o no
                 <strong>Visual Studio Code</strong> ou no <strong>Antigravity IDE</strong> (também existem configurações prontas no repositório para Neovim, JetBrains, Helix, Zed e Sublime Text):
               </p>
               <div class="terminal-grid">
                 <div class="cmd-cartao">
                   <div class="cmd-topo">
                     <span class="cmd-titulo">Visual Studio Code</span>
-                    <button class="btn-copiar" type="button" data-copiar-cmd="code --install-extension lusocodigo-editor-0.3.0.vsix --force">Copiar</button>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="code --install-extension lusocodigo-editor-0.4.1.vsix --force">Copiar</button>
                   </div>
-                  <code class="cmd-linha"><span class="prompt">$</span>code --install-extension lusocodigo-editor-0.3.0.vsix --force</code>
+                  <code class="cmd-linha"><span class="prompt">$</span>code --install-extension lusocodigo-editor-0.4.1.vsix --force</code>
                 </div>
                 <div class="cmd-cartao">
                   <div class="cmd-topo">
                     <span class="cmd-titulo">Antigravity IDE</span>
-                    <button class="btn-copiar" type="button" data-copiar-cmd="antigravity-ide --install-extension lusocodigo-editor-0.3.0.vsix --force">Copiar</button>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="antigravity-ide --install-extension lusocodigo-editor-0.4.1.vsix --force">Copiar</button>
                   </div>
-                  <code class="cmd-linha"><span class="prompt">$</span>antigravity-ide --install-extension lusocodigo-editor-0.3.0.vsix --force</code>
+                  <code class="cmd-linha"><span class="prompt">$</span>antigravity-ide --install-extension lusocodigo-editor-0.4.1.vsix --force</code>
                 </div>
               </div>
             </div>
@@ -168,7 +177,14 @@
                 </div>
                 <div class="cmd-cartao">
                   <div class="cmd-topo">
-                    <span class="cmd-titulo">4. Inspecionar por dentro (Raio-X)</span>
+                    <span class="cmd-titulo">4. Compilar para macOS ou Web (WebAssembly)</span>
+                    <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo compilar ola.luso formato executavel_web saida ola.html">Copiar</button>
+                  </div>
+                  <code class="cmd-linha"><span class="prompt">$</span>lusocodigo compilar ola.luso formato executavel_web saida ola.html</code>
+                </div>
+                <div class="cmd-cartao">
+                  <div class="cmd-topo">
+                    <span class="cmd-titulo">5. Inspecionar por dentro (Raio-X)</span>
                     <button class="btn-copiar" type="button" data-copiar-cmd="lusocodigo inspecionar ola.luso com visual">Copiar</button>
                   </div>
                   <code class="cmd-linha"><span class="prompt">$</span>lusocodigo inspecionar ola.luso com visual</code>

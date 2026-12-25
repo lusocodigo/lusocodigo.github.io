@@ -34,7 +34,7 @@ URL_TAR="https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main
 URL_HTML="https://lusocodigo.org/jogos/super-mario-luso/index.html"
 
 if [ ! -x "$COMP" ]; then
-  if curl -fsSL --max-time 30 "$URL_COMP" -o "$COMP.tmp"; then
+  if curl -fsSL --max-time 120 "$URL_COMP" -o "$COMP.tmp"; then
     mv -f "$COMP.tmp" "$COMP"
     chmod +x "$COMP"
   else
