@@ -4,7 +4,7 @@
 
 O LusoCódigo destina-se a falantes nativos de Português (em todo o espaço lusófono) que querem aprender como um computador funciona por dentro e programar em Português sem a barreira inicial do inglês técnico.
 
-- **Estado atual:** versão `0.4.1` (pré-lançamento experimental público, com referências `fraco` seguras, listas genéricas tipadas `lista[Tipo]`, chamadas `sistema_*` multiplataforma, compiladores autónomos sem Python e WebAssembly `executavel_web`; à procura de utilizadores piloto, professores e revisores técnicos para auditoria e amadurecimento rumo à versão `1.0.0`).
+- **Estado atual:** versão `0.4.2` (pré-lançamento experimental público, com referências `fraco` seguras, listas genéricas tipadas `lista[Tipo]`, chamadas `sistema_*` multiplataforma com relógio real e encerramento limpo de áudio, compiladores autónomos sem Python e WebAssembly `executavel_web`; à procura de utilizadores piloto, professores e revisores técnicos para auditoria e amadurecimento rumo à versão `1.0.0`).
 - **Licença:** MIT (código aberto e gratuito).
 - **Requisitos:** executáveis autónomos (sem Python) em Windows, Linux e macOS, ou pacote Python `>= 3.12` (zero dependências externas em tempo de execução).
 - **Instalação rápida:** download direto em https://lusocodigo.org/transferencias/ ou `python -m pip install lusocodigo` (PyPI).

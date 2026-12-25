@@ -12,12 +12,14 @@ $exe = Join-Path $pasta 'mario-luso.exe'
 $exeTmp = $exe + '.tmp'
 $ico = Join-Path $pasta 'mario_luso.ico'
 $shaTxt = Join-Path $pasta 'commit.txt'
+$compVerTxt = Join-Path $pasta 'comp_ver.txt'
 $lancarPs1 = Join-Path $pasta 'Lancar_Mario.ps1'
 $lancarVbs = Join-Path $pasta 'Lancar_Mario.vbs'
 $logOut = Join-Path $pasta 'compilacao_saida.log'
 $logErr = Join-Path $pasta 'compilacao_erro.log'
 
 $urlComp = 'https://github.com/lusocodigo/lusocodigo/releases/latest/download/lusocodigo-windows.exe'
+$urlCompApi = 'https://api.github.com/repos/lusocodigo/lusocodigo/releases/latest'
 $urlApi = 'https://api.github.com/repos/lusocodigo/programas-exemplo/commits/main'
 $urlZip = 'https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main.zip'
 $urlExeRes = 'https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe'
@@ -60,12 +62,21 @@ try {
 } catch {}
 
 Write-Host '[2/4] A verificar compilador autónomo LusoCódigo (sem Python)...'
-if (-not (Test-Path $comp)) {
+$tagRemota = ''
+try {
+    $rel = Invoke-RestMethod -Uri $urlCompApi -Headers @{ 'User-Agent' = 'LusoCodigo' } -TimeoutSec 8
+    $tagRemota = [string]$rel.tag_name
+} catch {}
+$tagLocal = if (Test-Path $compVerTxt) { ("" + (Get-Content $compVerTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
+$compAtualizado = $false
+if (-not (Test-Path $comp) -or ($tagRemota -and $tagRemota -ne $tagLocal)) {
     try {
-        Write-Host '       A descarregar compilador LusoCódigo...'
+        Write-Host '       A descarregar compilador LusoCódigo mais recente...'
         Invoke-WebRequest -Uri $urlComp -OutFile ($comp + '.tmp') -TimeoutSec 120 -UseBasicParsing
         if (Mover-ComRetentativa -Origem ($comp + '.tmp') -Destino $comp) {
             Unblock-File -Path $comp -ErrorAction SilentlyContinue
+            if ($tagRemota) { Set-Content -Path $compVerTxt -Value $tagRemota -NoNewline -Encoding UTF8 }
+            $compAtualizado = $true
         }
     } catch {
         Write-Host ("       Aviso ao descarregar compilador: " + $_.Exception.Message)
@@ -83,7 +94,7 @@ if (Test-Path $comp) {
         $sha = [string]$r.sha
         $loc = if (Test-Path $shaTxt) { ("" + (Get-Content $shaTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
 
-        if (-not (Test-Path $exe) -or ($sha -and $sha -ne $loc)) {
+        if (-not (Test-Path $exe) -or $compAtualizado -or ($sha -and $sha -ne $loc)) {
             $zip = Join-Path $pasta 'fonte.zip'
             $tmpEx = Join-Path $pasta 'tmp_ext'
             Invoke-WebRequest -Uri $urlZip -OutFile $zip -TimeoutSec 45 -UseBasicParsing
@@ -178,7 +189,7 @@ try {
         $r = Invoke-RestMethod -Uri $urlApi -Headers @{ 'User-Agent' = 'LusoCodigo' } -TimeoutSec 4
         $sha = [string]$r.sha
         $loc = if (Test-Path $shaTxt) { ("" + (Get-Content $shaTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
-        if (-not (Test-Path $exe) -or ($sha -and $sha -ne $loc)) {
+        if (-not (Test-Path $exe) -or $compAtualizado -or ($sha -and $sha -ne $loc)) {
             $zip = Join-Path $pasta 'fonte.zip'
             $tmpEx = Join-Path $pasta 'tmp_ext'
             Invoke-WebRequest -Uri $urlZip -OutFile $zip -TimeoutSec 30 -UseBasicParsing
