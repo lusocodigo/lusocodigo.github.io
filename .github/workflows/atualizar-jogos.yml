@@ -30,26 +30,22 @@ jobs:
         run: |
           python - << 'PY'
           from pathlib import Path
-          import hashlib, json, zipfile
+          import hashlib, json, re, zipfile
           from lusocodigo.nucleo.nivel3.tradutor_n3 import traduzir_nivel3_para_nivel2
           from lusocodigo.nucleo.nivel2.sintatico_n2 import analisar_nivel2
           from lusocodigo.nucleo.nivel2.gerador_wasm import compilar_programa_n2_para_wasm
           from lusocodigo.empacotadores.executavel_web import empacotar_html_web, gravar_modulo_web
-          from lusocodigo.empacotadores.executavel_android import gravar_executavel_android
+          from lusocodigo.empacotadores.executavel_android import gravar_executavel_android, verificar_assinatura_apk_v2
 
           url_atualizacao = "https://lusocodigo.org/jogos/super-mario-luso/"
           fonte = Path("/tmp/programas-exemplo/jogos/super_mario_luso/super_mario_luso_2d.luso")
           cod_n2 = traduzir_nivel3_para_nivel2(fonte.read_text(encoding="utf-8"), alvo_so="web", diretorio_base=fonte.parent)
           wasm = compilar_programa_n2_para_wasm(analisar_nivel2(cod_n2))
 
-          base_html = empacotar_html_web(wasm, titulo="Super Mario Luso 2D", url_atualizacao=url_atualizacao, versao_wasm="tmp")
-          base_html = base_html.replace(
-              "button:hover { background: #14b8a6; }",
-              "button:hover { background: #14b8a6; }\n    a.link-topo { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; }\n    a.link-topo:hover { color: #e2e8f0; border-color: #64748b; }",
-          )
-          ini_css = base_html.index('<style id="estilo-principal">') + len('<style id="estilo-principal">')
-          fim_css = base_html.index("</style>", ini_css)
-          css_texto = base_html[ini_css:fim_css].strip() + "\n"
+          base_html = empacotar_html_web(wasm, titulo="Super Mário Luso 2D", url_atualizacao=url_atualizacao, versao_wasm="tmp")
+          m_css = re.search(r'<style id="estilo-principal">(.*?)</style>', base_html, re.DOTALL)
+          assert m_css is not None, "Tag estilo-principal não encontrada"
+          css_texto = m_css.group(1).strip() + "\n"
           versao = hashlib.sha256(wasm + css_texto.encode("utf-8")).hexdigest()[:16]
 
           gravar_modulo_web(wasm, Path("jogos/super-mario-luso/super_mario_luso.wasm"))
@@ -60,55 +56,79 @@ jobs:
           )
 
           p = Path("jogos/super-mario-luso/index.html")
-          txt = empacotar_html_web(wasm, titulo="Super Mario Luso 2D", url_atualizacao=url_atualizacao, versao_wasm=versao)
-          txt = txt.replace(
-              "<title>Super Mario Luso 2D</title>",
-              '<title>Super Mário Luso 2D — LusoCódigo (.luso)</title>\n  <link rel="icon" type="image/png" href="../../favicon.png" />\n  <link rel="manifest" href="./manifest.json" />\n  <meta name="theme-color" content="#0f172a" />\n  <link rel="apple-touch-icon" href="./icon-192.png" />',
-          )
-          txt = txt.replace(
-              "button:hover { background: #14b8a6; }",
-              "button:hover { background: #14b8a6; }\n    a.link-topo { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; }\n    a.link-topo:hover { color: #e2e8f0; border-color: #64748b; }",
-          )
-          txt = txt.replace(
-              '<header>\n    <h1>Super Mario Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>\n  </header>',
-              '<header>\n    <a class="link-topo" href="/programas/">← Programas</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>\n    <button id="btn-atualizar" type="button" style="display:none;background:#0284c7;">Atualizar</button>\n    <button id="btn-instalar-pwa" type="button" style="display:none;background:#2563eb;">Instalar App</button>\n    <a class="link-topo" href="/programas/#instalar">Instalar / APK</a>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
-          )
-          pwa_js = """      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(function () {});
-      }
-      var eventoInstalacaoPwa = null;
-      var btnInstalarPwa = document.getElementById("btn-instalar-pwa");
-      window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();
-        eventoInstalacaoPwa = e;
-        if (btnInstalarPwa) {
-          btnInstalarPwa.style.display = "inline-block";
-        }
-      });
-      if (btnInstalarPwa) {
-        btnInstalarPwa.addEventListener("click", function () {
-          if (!eventoInstalacaoPwa) return;
-          eventoInstalacaoPwa.prompt();
-          eventoInstalacaoPwa.userChoice.then(function () {
-            eventoInstalacaoPwa = null;
-            btnInstalarPwa.style.display = "none";
-          });
-        });
-      }
-    })();"""
-          txt = txt.replace("    })();", pwa_js)
+          txt = empacotar_html_web(wasm, titulo="Super Mário Luso 2D", url_atualizacao=url_atualizacao, versao_wasm=versao)
+          head_extra = "\n".join([
+              "<title>Super Mário Luso 2D — LusoCódigo (.luso)</title>",
+              '  <link rel="icon" type="image/png" href="../../favicon.png" />',
+              '  <link rel="manifest" href="./manifest.json" />',
+              '  <meta name="theme-color" content="#0f172a" />',
+              '  <link rel="apple-touch-icon" href="./icon-192.png" />',
+          ])
+          txt = txt.replace("<title>Super Mário Luso 2D</title>", head_extra, 1)
+
+          header_old = "\n".join([
+              "  <header>",
+              "    <h1>Super Mário Luso 2D</h1>",
+              '    <button id="btn-reiniciar" type="button">Reiniciar</button>',
+              '    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>',
+              '    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>',
+              '    <button id="btn-atualizar" type="button" style="display:none;background:#0284c7;">Atualizar</button>',
+              "  </header>",
+          ])
+          header_new = "\n".join([
+              "  <header>",
+              '    <a class="link-topo" href="/">← lusocodigo.org</a>',
+              '    <a class="link-topo" href="/programas/">Programas</a>',
+              "    <h1>Super Mário Luso 2D</h1>",
+              '    <button id="btn-reiniciar" type="button">Reiniciar</button>',
+              '    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>',
+              '    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>',
+              '    <button id="btn-atualizar" type="button" style="display:none;background:#0284c7;">Atualizar</button>',
+              '    <button id="btn-instalar-pwa" type="button" style="display:none;background:#2563eb;">Instalar App</button>',
+              '    <a class="link-topo" href="/programas/#instalar">Instalar / APK</a>',
+              '    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código no GitHub</a>',
+              "  </header>",
+          ])
+          assert header_old in txt, "Cabeçalho original não encontrado"
+          txt = txt.replace(header_old, header_new, 1)
+
+          pwa_js = "\n".join([
+              '      if ("serviceWorker" in navigator && !document.documentElement.classList.contains("modo-app-android")) {',
+              '        navigator.serviceWorker.register("./sw.js").catch(function () {});',
+              "      }",
+              "      var eventoInstalacaoPwa = null;",
+              '      var btnInstalarPwa = document.getElementById("btn-instalar-pwa");',
+              '      window.addEventListener("beforeinstallprompt", function (e) {',
+              "        e.preventDefault();",
+              "        eventoInstalacaoPwa = e;",
+              "        if (btnInstalarPwa) {",
+              '          btnInstalarPwa.style.display = "inline-block";',
+              "        }",
+              "      });",
+              "      if (btnInstalarPwa) {",
+              '        btnInstalarPwa.addEventListener("click", function () {',
+              "          if (!eventoInstalacaoPwa) return;",
+              "          eventoInstalacaoPwa.prompt();",
+              "          eventoInstalacaoPwa = null;",
+              '          btnInstalarPwa.style.display = "none";',
+              "        });",
+              "      }",
+              "    })();",
+          ])
+          txt = txt.replace("    })();", pwa_js, 1)
           p.write_text(txt, encoding="utf-8")
 
+          apk_path = Path("jogos/super-mario-luso/downloads/super_mario_luso_android.apk")
           gravar_executavel_android(
               wasm,
-              Path("jogos/super-mario-luso/downloads/super_mario_luso_android.apk"),
+              apk_path,
               titulo="Mário Luso",
-              pacote="org.lusocodigo.app.super_mario_luso",
               caminho_icone=Path("jogos/super-mario-luso/downloads/mario_luso.png"),
               caminho_icone_fundo=Path("jogos/super-mario-luso/downloads/mario_luso_bg.png"),
               caminho_icone_frente=Path("jogos/super-mario-luso/downloads/mario_luso_fg.png"),
               url_atualizacao=url_atualizacao,
           )
+          assert verificar_assinatura_apk_v2(apk_path.read_bytes()), "Assinatura APK v2 inválida"
 
           src = Path("/tmp/lusocodigo/fonte/lusocodigo")
           dest_zip = Path("editor/lusocodigo_runtime.zip")
