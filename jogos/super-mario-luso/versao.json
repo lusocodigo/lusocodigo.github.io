@@ -1,4 +1,5 @@
 {
-  "versao": "bcaa46fbedb0b131",
-  "wasm": "super_mario_luso.wasm"
+  "versao": "e7806d7a45a1bcd9",
+  "wasm": "super_mario_luso.wasm",
+  "css": "estilo.css"
 }

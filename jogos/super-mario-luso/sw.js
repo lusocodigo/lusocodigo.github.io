@@ -1,11 +1,12 @@
-const CACHE_NOME = "mario-luso-v2";
+const CACHE_NOME = "mario-luso-v3";
 const FICHEIROS_ESSENCIAIS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./super_mario_luso.wasm"
+  "./super_mario_luso.wasm",
+  "./estilo.css"
 ];
 
 self.addEventListener("install", (evento) => {
