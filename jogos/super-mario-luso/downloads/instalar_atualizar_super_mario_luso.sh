@@ -31,6 +31,7 @@ SHA_TXT="$PASTA/commit.txt"
 URL_COMP="https://github.com/lusocodigo/lusocodigo/releases/latest/download/lusocodigo-linux"
 URL_API="https://api.github.com/repos/lusocodigo/programas-exemplo/commits/main"
 URL_TAR="https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main.tar.gz"
+URL_BIN_RES="https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_linux"
 URL_HTML="https://lusocodigo.org/jogos/super-mario-luso/index.html"
 
 if [ ! -x "$COMP" ]; then
@@ -42,11 +43,13 @@ if [ ! -x "$COMP" ]; then
   fi
 fi
 
-if [ -x "$COMP" ]; then
-  SHA="$(curl -fsSL --max-time 4 -H "User-Agent: LusoCodigo" "$URL_API" 2>/dev/null | sed -n 's/.*"sha"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)"
-  LOC=""
-  [ -f "$SHA_TXT" ] && LOC="$(tr -d '[:space:]' < "$SHA_TXT")"
-  if [ ! -x "$JOGO_BIN" ] || { [ -n "$SHA" ] && [ "$SHA" != "$LOC" ]; }; then
+SHA="$(curl -fsSL --max-time 4 -H "User-Agent: LusoCodigo" "$URL_API" 2>/dev/null | sed -n 's/.*"sha"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)"
+LOC=""
+[ -f "$SHA_TXT" ] && LOC="$(tr -d '[:space:]' < "$SHA_TXT")"
+
+if [ ! -x "$JOGO_BIN" ] || { [ -n "$SHA" ] && [ "$SHA" != "$LOC" ]; }; then
+  ATUALIZADO=0
+  if [ -x "$COMP" ]; then
     TMP_EX="$PASTA/tmp_ext"
     rm -rf "$TMP_EX"
     mkdir -p "$TMP_EX"
@@ -58,11 +61,26 @@ if [ -x "$COMP" ]; then
         mv -f "$JOGO_BIN.tmp" "$JOGO_BIN"
         chmod +x "$JOGO_BIN"
         [ -n "$SHA" ] && printf '%s' "$SHA" > "$SHA_TXT"
+        ATUALIZADO=1
       else
         rm -f "$JOGO_BIN.tmp"
       fi
     else
       rm -rf "$TMP_EX"
+    fi
+  fi
+  if [ "$ATUALIZADO" -eq 0 ]; then
+    if curl -fsSL --max-time 45 "$URL_BIN_RES?t=$(date +%s)" -o "$JOGO_BIN.tmp"; then
+      mv -f "$JOGO_BIN.tmp" "$JOGO_BIN"
+      chmod +x "$JOGO_BIN"
+      [ -n "$SHA" ] && printf '%s' "$SHA" > "$SHA_TXT"
+    else
+      rm -f "$JOGO_BIN.tmp"
+    fi
+    if curl -fsSL --max-time 30 "$URL_HTML?t=$(date +%s)" -o "$JOGO_HTML.tmp"; then
+      mv -f "$JOGO_HTML.tmp" "$JOGO_HTML"
+    else
+      rm -f "$JOGO_HTML.tmp"
     fi
   fi
 fi

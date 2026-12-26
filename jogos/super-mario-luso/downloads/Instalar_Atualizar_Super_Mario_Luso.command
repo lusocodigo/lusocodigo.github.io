@@ -54,11 +54,13 @@ if [ ! -x "$COMP" ]; then
   fi
 fi
 
-if [ -x "$COMP" ]; then
-  SHA="$(curl -fsSL --max-time 4 -H "User-Agent: LusoCodigo" "$URL_API" 2>/dev/null | sed -n 's/.*"sha"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)"
-  LOC=""
-  [ -f "$SHA_TXT" ] && LOC="$(tr -d '[:space:]' < "$SHA_TXT")"
-  if [ ! -s "$JOGO_HTML" ] || { [ -n "$SHA" ] && [ "$SHA" != "$LOC" ]; }; then
+SHA="$(curl -fsSL --max-time 4 -H "User-Agent: LusoCodigo" "$URL_API" 2>/dev/null | sed -n 's/.*"sha"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)"
+LOC=""
+[ -f "$SHA_TXT" ] && LOC="$(tr -d '[:space:]' < "$SHA_TXT")"
+
+if [ ! -s "$JOGO_HTML" ] || { [ -n "$SHA" ] && [ "$SHA" != "$LOC" ]; }; then
+  ATUALIZADO=0
+  if [ -x "$COMP" ]; then
     TMP_EX="$PASTA/tmp_ext"
     rm -rf "$TMP_EX"
     mkdir -p "$TMP_EX"
@@ -69,11 +71,20 @@ if [ -x "$COMP" ]; then
       if "$COMP" compilar "$FONTE_DIR/super_mario_luso_2d.luso" formato executavel_web saida "$JOGO_HTML.tmp" >/dev/null 2>&1; then
         mv -f "$JOGO_HTML.tmp" "$JOGO_HTML"
         [ -n "$SHA" ] && printf '%s' "$SHA" > "$SHA_TXT"
+        ATUALIZADO=1
       else
         rm -f "$JOGO_HTML.tmp"
       fi
     else
       rm -rf "$TMP_EX"
+    fi
+  fi
+  if [ "$ATUALIZADO" -eq 0 ]; then
+    if curl -fsSL --max-time 30 "$URL_HTML?t=$(date +%s)" -o "$JOGO_HTML.tmp"; then
+      mv -f "$JOGO_HTML.tmp" "$JOGO_HTML"
+      [ -n "$SHA" ] && printf '%s' "$SHA" > "$SHA_TXT"
+    else
+      rm -f "$JOGO_HTML.tmp"
     fi
   fi
 fi
