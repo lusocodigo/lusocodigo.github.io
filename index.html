@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261226b" />
+  <link rel="stylesheet" href="styles.css?v=20261226c" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Saltar para o conteúdo</a>
@@ -50,59 +50,31 @@
         <div class="hero-split">
           <div>
             <div>
-              <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Licença MIT · Sem instalação</span>
+              <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Código aberto (MIT) · Sem instalação</span>
             </div>
-            <h1>Programa em Português — do texto ao processador real</h1>
+            <h1>Programa em Português, sem saber inglês</h1>
             <p class="hero-sub">
-              Escreve o teu primeiro programa sem saber inglês nem decorar siglas curtas.
-              Um compilador real em 7 níveis (do binário ao alto nível), 6 arquiteturas em JSON e zero dependências externas.
+              O LusoCódigo é uma linguagem e um compilador 100% em Português, sem precisar de decorar siglas curtas. Mesmo com a IA a escrever código, ter tudo em Português facilita aprender lógica e depurar programas.
             </p>
             <div class="acoes">
-              <a class="btn btn-destaque" href="/editor/">▶ Escrever no Navegador</a>
+              <a class="btn btn-destaque" href="/editor/">▶ Experimentar no Editor Online</a>
               <a class="btn btn-secundario" href="/transferencias/">Descarregar v0.4.2</a>
             </div>
             <p class="hero-link-inline">
-              Ou experimenta o <a href="/jogos/super-mario-luso/">Super Mário Luso 2D no navegador →</a>
+              Ou joga o <a href="/jogos/super-mario-luso/">Super Mário Luso 2D no navegador →</a>
             </p>
           </div>
 
-          <div class="palco-3d-cartao">
-            <div class="palco-3d-topo">
-              <span class="palco-3d-titulo">Camadas do Compilador (3 → 0.1)</span>
-              <span id="estado-3d" class="palco-3d-estado">A preparar vista...</span>
+          <div class="hero-emblema-cartao">
+            <div class="hero-emblema-wrap">
+              <img src="assets/logotipo_lusocodigo.png" width="210" height="210" alt="Brasão LusoCódigo" fetchpriority="high" />
             </div>
-
-            <div id="palco-3d-wrap" class="palco-3d-wrap">
-              <div class="palco-2d-poster">
-                <img src="assets/logotipo_lusocodigo.png" width="168" height="168" alt="Brasão LusoCódigo" fetchpriority="high" />
-                <span>Vista 2D imediata · Seleciona um nível abaixo</span>
-              </div>
-              <canvas id="canvas-niveis-3d" aria-label="Modelo 3D interativo dos 7 níveis do LusoCódigo"></canvas>
-            </div>
-
-            <div class="palco-3d-controlos">
-              <div class="palco-3d-camadas" role="group" aria-label="Selecionar camada de nível">
-                <button class="palco-3d-btn ativo" type="button" data-camada="3">Nível 3</button>
-                <button class="palco-3d-btn" type="button" data-camada="2">Nível 2</button>
-                <button class="palco-3d-btn" type="button" data-camada="1">Nível 1</button>
-                <button class="palco-3d-btn" type="button" data-camada="0.4">Nível 0.4</button>
-                <button class="palco-3d-btn" type="button" data-camada="0.1">Nível 0.1</button>
-              </div>
-              <div class="palco-3d-acoes" role="group" aria-label="Controlos do palco 3D">
-                <button id="btn-3d-explodir" class="palco-3d-btn" type="button">Separar</button>
-                <button id="btn-3d-zoom-in" class="palco-3d-btn" type="button" aria-label="Aproximar">+</button>
-                <button id="btn-3d-zoom-out" class="palco-3d-btn" type="button" aria-label="Afastar">−</button>
-                <button id="btn-3d-reset" class="palco-3d-btn" type="button">Repor</button>
-                <button id="btn-3d-alternar" class="palco-3d-btn" type="button">Vista 2D</button>
-              </div>
-            </div>
-
-            <div class="palco-3d-legenda" aria-live="polite">
-              <div class="palco-3d-legenda-topo">
-                <strong id="legenda-3d-titulo">Nível 3 — Alto Nível</strong>
-                <span id="legenda-3d-desc">Escrita legível com listas, textos e funções.</span>
-              </div>
-              <code id="legenda-3d-codigo">escrever_linha("Olá, Mundo em LusoCódigo!")</code>
+            <pre class="hero-amostra-codigo"><code><span class="tok-palavra">função</span> principal <span class="tok-palavra">devolve</span> <span class="tok-palavra">inteiro_64</span>:
+    escrever_linha(<span class="tok-texto">"Olá, Mundo!"</span>)
+    <span class="tok-palavra">devolver</span> <span class="tok-num">0</span></code></pre>
+            <div class="hero-emblema-rodape">
+              <span>LusoCódigo (linguagem 100% Português)</span>
+              <a href="/editor/">Abrir e executar no navegador →</a>
             </div>
           </div>
         </div>
@@ -156,8 +128,7 @@ enquanto sistema_janela_ativa(jan):
     sistema_mostrar_janela(jan)</code></pre>
             <div class="acoes" style="justify-content:flex-start; margin-top:0;">
               <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar no Navegador</a>
-              <a class="btn btn-primario" href="/programas/#instalar">Instalar no PC / Mac</a>
-              <a class="btn btn-secundario" href="/programas/">Ver Programas</a>
+              <a class="btn btn-secundario" href="/programas/#instalar">Instalar no PC / Mac</a>
             </div>
           </div>
         </div>
@@ -177,7 +148,7 @@ enquanto sistema_janela_ativa(jan):
             <h3>7 Níveis e 6 Arquiteturas</h3>
             <p>Compara o mesmo código do binário (<code>0.1</code>) ao alto nível (<code>3</code>), as arquiteturas em JSON e os formatos de saída.</p>
             <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
-              <a class="btn btn-primario" href="/niveis/">Ver Níveis</a>
+              <a class="btn btn-primario" href="/niveis/">Ver os 7 Níveis</a>
             </div>
           </article>
 
@@ -186,17 +157,16 @@ enquanto sistema_janela_ativa(jan):
             <h3>Instalar e Começar</h3>
             <p>Guia passo a passo para o teu primeiro programa <code>.luso</code> e downloads diretos sem Python ou via PyPI.</p>
             <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
-              <a class="btn btn-primario" href="/comecar/">Começar</a>
-              <a class="btn btn-secundario" href="/transferencias/">Transferências</a>
+              <a class="btn btn-primario" href="/comecar/">Ver Guia de Início</a>
             </div>
           </article>
 
           <article class="cartao">
             <div class="cartao-icone">Aa</div>
             <h3>Sobre o Projeto</h3>
-            <p>Nascido para programar em Português sem saber inglês ou decorar siglas curtas, facilitando aprender lógica e depurar código (Licença MIT).</p>
+            <p>Linguagem 100% em Português para aprender lógica e depurar código com facilidade, em código aberto (Licença MIT).</p>
             <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
-              <a class="btn btn-secundario" href="/institucional/">Saber Mais</a>
+              <a class="btn btn-secundario" href="/institucional/">Ler Sobre o Projeto</a>
             </div>
           </article>
         </div>
@@ -313,7 +283,6 @@ enquanto sistema_janela_ativa(jan):
   </footer>
 
   <script src="app.js"></script>
-  <script src="hero3d.js?v=20261226" defer></script>
   <script data-goatcounter="https://lusocodigo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
