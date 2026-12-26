@@ -77,7 +77,7 @@
         <h1>Programas e Jogos em LusoCódigo</h1>
         <p class="hero-sub">
           Escritos em <strong>LusoCódigo</strong> (linguagem 100% Português, <code>.luso</code>) e compilados diretamente para
-          <strong>WebAssembly</strong>, <strong>Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong> — prontos a jogar no navegador ou a instalar no computador com atualização automática.
+          <strong>WebAssembly</strong>, <strong>Android (.apk)</strong>, <strong>Windows</strong>, <strong>Linux</strong> e <strong>macOS</strong> — prontos a jogar no navegador ou a instalar localmente.
         </p>
         <div class="acoes">
           <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Super Mário Luso 2D</a>
@@ -93,7 +93,7 @@
           <span class="kicker">1 · Destaque Principal</span>
           <h2>Super Mário Luso 2D (960×576 HD)</h2>
           <p class="subtitulo">
-            5 níveis temáticos com músicas originais completas, música da Estrela, cascos Koopa (agarrar, atirar, chutar e reviver), poderes e brasão oficial das 5 Quinas.
+            7 níveis temáticos com músicas originais completas, música da Estrela, passagens secretas, cascos Koopa (agarrar, atirar, chutar e reviver), poderes e brasão oficial das 5 Quinas.
           </p>
         </div>
 
@@ -103,8 +103,8 @@
             <div class="galeria-legenda">Nível 1 (Planície Lusitana) — Bandeira com brasão das 5 Quinas, moedas brasão e sprites HD.</div>
           </a>
           <a class="galeria-item" href="/jogos/super-mario-luso/">
-            <img src="../assets/preview-super-mario-mapa.png?v=20261225b" alt="Super Mário Luso 2D — Mapa do Mundo com 5 níveis" loading="lazy" />
-            <div class="galeria-legenda">Mapa do Mundo — 5 níveis temáticos desbloqueáveis com músicas próprias em loop completo.</div>
+            <img src="../assets/preview-super-mario-mapa.png?v=20261225b" alt="Super Mário Luso 2D — Mapa do Mundo com 7 níveis" loading="lazy" />
+            <div class="galeria-legenda">Mapa do Mundo — 7 níveis temáticos desbloqueáveis com músicas próprias em loop completo.</div>
           </a>
         </div>
 
@@ -126,7 +126,7 @@
           </p>
         </div>
 
-        <div class="grelha-3">
+        <div class="grelha-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
           <article class="cartao">
             <div class="cartao-icone">WIN</div>
             <h3>Windows (64-bit)</h3>
@@ -175,6 +175,22 @@
               Download direto: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_macos" download>super_mario_luso_macos</a>
             </p>
           </article>
+
+          <article class="cartao">
+            <div class="cartao-icone">APK</div>
+            <h3>Android (APK e App Offline)</h3>
+            <ol class="passos-lista">
+              <li><strong>APK nativo (.apk):</strong> compilado diretamente pelo LusoCódigo (<code>formato executavel_android</code>) a partir do mesmo ficheiro <code>.luso</code>.</li>
+              <li><strong>App Offline (PWA):</strong> abre o jogo no Chrome ou Safari móvel e escolhe <strong>Instalar App / Adicionar ao ecrã inicial</strong> (funciona offline sem avisos).</li>
+            </ol>
+            <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/super_mario_luso_android.apk" download>⬇ Descarregar APK (Android)</a>
+            <div style="margin-top:10px;">
+              <a class="btn btn-secundario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/">📱 Abrir e Instalar como App Offline (PWA)</a>
+            </div>
+            <p class="link-discreto">
+              Como o <code>.apk</code> é distribuído fora da Play Store, o Android pede confirmação para instalar aplicações desconhecidas.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -183,10 +199,10 @@
       <div class="container">
         <div class="cabecalho-seccao">
           <span class="kicker">3 · Guia de Jogo</span>
-          <h2>Controlos e os 5 Níveis</h2>
+          <h2>Controlos e os 7 Níveis</h2>
         </div>
 
-        <div class="grelha-3">
+        <div class="grelha-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
           <article class="cartao">
             <h3>Teclado (PC / Mac)</h3>
             <ul class="passos-lista">
@@ -209,13 +225,15 @@
           </article>
 
           <article class="cartao">
-            <h3>5 Níveis com Música Própria</h3>
+            <h3>7 Níveis com Música Própria</h3>
             <ul class="passos-lista">
               <li><strong>1 · Planície Lusitana:</strong> Tema Overworld completo.</li>
               <li><strong>2 · Colinas do Sol:</strong> Tema Athletic alegre.</li>
               <li><strong>3 · Gruta Subterrânea:</strong> Tema Underground clássico.</li>
               <li><strong>4 · Ponte das Nuvens:</strong> Valsa clássica 3/4.</li>
               <li><strong>5 · Fortaleza Final:</strong> Tema do Castelo + tema da Estrela.</li>
+              <li><strong>6 · Terras de Gelo:</strong> Neve, plataformas e passagens secretas.</li>
+              <li><strong>7 · Cidadela do Dragão:</strong> Desafio final com lava e dragão.</li>
             </ul>
           </article>
         </div>
@@ -244,6 +262,7 @@
         </div>
 
         <pre class="codigo" style="margin-top:20px;"><code>lusocodigo compilar super_mario_luso_2d.luso formato executavel_web saida index.html
+lusocodigo compilar super_mario_luso_2d.luso formato executavel_android saida mario.apk
 lusocodigo compilar super_mario_luso_2d.luso formato executavel_windows saida mario.exe</code></pre>
       </div>
     </section>

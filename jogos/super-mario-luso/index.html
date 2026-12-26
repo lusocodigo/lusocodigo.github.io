@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Super Mário Luso 2D — LusoCódigo (.luso)</title>
   <link rel="icon" type="image/png" href="../../favicon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -237,7 +240,8 @@
     <h1>Super Mário Luso 2D</h1>
     <button id="btn-reiniciar" type="button">Reiniciar</button>
     <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>
-    <a class="link-topo" href="/programas/#instalar">Instalar no PC</a>
+    <button id="btn-instalar-pwa" type="button" style="display:none;background:#2563eb;">Instalar App</button>
+    <a class="link-topo" href="/programas/#instalar">Instalar / APK</a>
     <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>
   </header>
   <canvas id="tela" width="320" height="192" tabindex="0"></canvas>
@@ -590,6 +594,29 @@
       });
 
       arrancar();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      }
+      var eventoInstalacaoPwa = null;
+      var btnInstalarPwa = document.getElementById("btn-instalar-pwa");
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        eventoInstalacaoPwa = e;
+        if (btnInstalarPwa) {
+          btnInstalarPwa.style.display = "inline-block";
+        }
+      });
+      if (btnInstalarPwa) {
+        btnInstalarPwa.addEventListener("click", function () {
+          if (!eventoInstalacaoPwa) return;
+          eventoInstalacaoPwa.prompt();
+          eventoInstalacaoPwa.userChoice.then(function () {
+            eventoInstalacaoPwa = null;
+            btnInstalarPwa.style.display = "none";
+          });
+        });
+      }
     })();
   </script>
 </body>
