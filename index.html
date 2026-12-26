@@ -25,18 +25,18 @@
 <body>
   <header class="topo">
     <div class="container nav">
-      <a class="marca" href="#">
+      <a class="marca" href="/">
         <img src="assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
         <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
       </a>
       <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
       <nav id="nav-links" class="nav-links">
         <a class="ativo" href="/">Início</a>
-        <a href="/comecar/">Começar do Zero</a>
+        <a href="/comecar/">Começar</a>
         <a href="/transferencias/">Transferências</a>
-        <a href="/niveis/">7 Níveis</a>
-        <a href="/programas/">Programas Web</a>
-        <a href="/institucional/">Institucional</a>
+        <a href="/niveis/">Níveis</a>
+        <a href="/programas/">Programas</a>
+        <a href="/institucional/">Sobre</a>
         <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
       </nav>
     </div>
@@ -50,7 +50,7 @@
           <img class="hero-logo" src="assets/logotipo_lusocodigo.png" alt="Logótipo LusoCódigo" />
         </div>
         <div>
-          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Pré-lançamento Experimental · Licença MIT</span>
+          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Licença MIT</span>
         </div>
         <h1>Aprende a programar em Português — do código simples ao computador real</h1>
         <p class="hero-sub">
@@ -59,11 +59,9 @@
           (Níveis 0.1 a 3), 6 arquiteturas em ficheiros JSON e zero dependências externas.
         </p>
         <div class="acoes">
-          <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Demo 2D no Navegador</a>
-          <a class="btn btn-primario" href="/comecar/">Começar do Zero</a>
-          <a class="btn btn-secundario" href="/transferencias/">Transferências (v0.4.2)</a>
-          <a class="btn btn-secundario" href="/niveis/">Explorar os 7 Níveis</a>
-          <a class="btn btn-secundario" href="/programas/">Programas Web</a>
+          <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar Demo 2D</a>
+          <a class="btn btn-primario" href="/comecar/">Começar</a>
+          <a class="btn btn-secundario" href="/transferencias/">Descarregar v0.4.2</a>
         </div>
 
         <div class="metricas">
@@ -105,7 +103,7 @@
           <div class="vitrine-info">
             <h3>Super Mário Luso 2D</h3>
             <p>
-              Mapa do Mundo com 5 níveis temáticos desbloqueáveis, músicas completas por nível e Estrela, cascos Koopa (agarrar, chutar e reviver), gráficos HD (960×576) e instaladores sem Python com atualização automática para Windows, Linux e macOS.
+              Mapa do Mundo com 5 níveis temáticos desbloqueáveis, músicas completas por nível e Estrela, cascos Koopa, gráficos HD (960×576) e instaladores sem Python com atualização automática para Windows, Linux e macOS.
             </p>
             <pre class="vitrine-codigo"><code>ponteiro jan = sistema_criar_janela("Super Mário Luso 2D", 960, 576, 1)
 enquanto sistema_janela_ativa(jan):
@@ -114,87 +112,50 @@ enquanto sistema_janela_ativa(jan):
     sistema_desenhar_retângulo(jan, px, py, 24, 30, 0xE52521)
     sistema_mostrar_janela(jan)</code></pre>
             <div class="acoes" style="justify-content:flex-start; margin-top:0;">
-              <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar na Web</a>
-              <a class="btn btn-primario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar / Atualizar (Windows)</a>
-              <a class="btn btn-secundario" href="/programas/#instalar">Ver Downloads e Instruções</a>
+              <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar no Navegador</a>
+              <a class="btn btn-primario" href="/programas/#instalar">Instalar no PC / Mac</a>
+              <a class="btn btn-secundario" href="/programas/">Ver Programas</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="missao" class="revelar">
+    <section id="explorar" class="revelar">
       <div class="container">
         <div class="cabecalho-seccao">
-          <span class="kicker">Objetivo do Projeto</span>
-          <h2>Tirar a barreira do inglês sem esconder como a máquina funciona</h2>
-          <p class="subtitulo">
-            Quem começa a programar em Português enfrenta logo dois desafios: perceber a lógica do computador e ter de saber inglês antes de escrever a primeira linha. O LusoCódigo resolve isso com uma linguagem 100% em Português.
-          </p>
+          <span class="kicker">Explorar o LusoCódigo</span>
+          <h2>Tudo organizado por secções</h2>
         </div>
 
         <div class="grelha-3">
           <article class="cartao">
-            <div class="cartao-icone">Aa</div>
-            <h3>Linguagem 100% Português</h3>
-            <p>Palavras-chave, diretivas, instruções, biblioteca padrão e mensagens de erro estão todas em Português e em minúsculas na linguagem <code>.luso</code>.</p>
+            <div class="cartao-icone">7</div>
+            <h3>7 Níveis e 6 Arquiteturas</h3>
+            <p>Compara o mesmo código do binário (<code>0.1</code>) ao alto nível (<code>3</code>), as arquiteturas em JSON e os formatos de saída.</p>
+            <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
+              <a class="btn btn-primario" href="/niveis/">Ver Níveis</a>
+            </div>
           </article>
-          <article class="cartao">
-            <div class="cartao-icone">{}</div>
-            <h3>Tabelas Externas em JSON</h3>
-            <p>O motor binário e o desmontador não têm códigos fixos: toda a codificação dos processadores fica em ficheiros JSON fáceis de ler e validar.</p>
-          </article>
+
           <article class="cartao">
             <div class="cartao-icone">⚙</div>
-            <h3>Compila para Qualquer Plataforma</h3>
-            <p>Gera executáveis para Windows, Linux e macOS, páginas WebAssembly para o navegador, binário puro e hexadecimal Intel.</p>
+            <h3>Instalar e Começar</h3>
+            <p>Guia passo a passo para o teu primeiro programa <code>.luso</code> e downloads diretos sem Python ou via PyPI.</p>
+            <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
+              <a class="btn btn-primario" href="/comecar/">Começar</a>
+              <a class="btn btn-secundario" href="/transferencias/">Transferências</a>
+            </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <section id="niveis" class="revelar">
-      <div class="container">
-        <div class="cabecalho-seccao">
-          <span class="kicker">Raio-X Pedagógico</span>
-          <h2>Explora a progressão contínua dos 7 Níveis</h2>
-          <p class="subtitulo">
-            Seleciona qualquer nível abaixo para comparar como o LusoCódigo liga o código binário literal à programação moderna em Português.
-          </p>
-        </div>
-
-        <div class="explorador">
-          <div class="explorador-tabs" role="tablist" aria-label="Níveis pedagógicos do LusoCódigo">
-            <button class="tab-nivel" type="button" role="tab" data-nivel="0.1">0.1 · Binário</button>
-            <button class="tab-nivel" type="button" role="tab" data-nivel="0.2">0.2 · Hexadecimal</button>
-            <button class="tab-nivel" type="button" role="tab" data-nivel="0.3">0.3 · Montagem Clássica</button>
-            <button class="tab-nivel" type="button" role="tab" data-nivel="0.4">0.4 · Montagem Luso</button>
-            <button class="tab-nivel ativo" type="button" role="tab" data-nivel="1" aria-selected="true">1 · Portátil</button>
-            <button class="tab-nivel" type="button" role="tab" data-nivel="2">2 · Estruturado</button>
-            <button class="tab-nivel" type="button" role="tab" data-nivel="3">3 · Alto Nível</button>
-          </div>
-
-          <div class="explorador-corpo">
-            <div class="editor-janela">
-              <div class="editor-barra">
-                <div class="editor-pontos">
-                  <span class="p1"></span><span class="p2"></span><span class="p3"></span>
-                  <code id="nivel-ficheiro" style="margin-left:8px;">nivel1_soma_portatil.luso</code>
-                </div>
-                <button id="btn-copiar-nivel" class="btn-copiar" type="button">Copiar código</button>
-              </div>
-              <pre id="nivel-codigo" class="editor-codigo"></pre>
+          <article class="cartao">
+            <div class="cartao-icone">Aa</div>
+            <h3>Sobre o Projeto</h3>
+            <p>Nascido para programar em Português sem saber inglês ou decorar siglas curtas, facilitando aprender lógica e depurar código (Licença MIT).</p>
+            <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
+              <a class="btn btn-secundario" href="/institucional/">Saber Mais</a>
             </div>
-
-            <div class="nivel-ficha">
-              <div>
-                <h3 id="nivel-titulo">Nível 1 — Montagem Portátil Multi-Arquitetura</h3>
-                <p id="nivel-descricao"></p>
-                <ul id="nivel-pontos" class="nivel-pontos"></ul>
-              </div>
-              <div id="nivel-rodape" class="nivel-rodape-tag"></div>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -244,137 +205,13 @@ enquanto sistema_janela_ativa(jan):
         </div>
       </div>
     </section>
-
-    <section id="arquiteturas" class="revelar">
-      <div class="container">
-        <div class="cabecalho-seccao">
-          <span class="kicker">Suporte Técnico</span>
-          <h2>Arquiteturas, formatos e editores</h2>
-        </div>
-
-        <div class="grelha-3">
-          <article class="cartao">
-            <h3>6 Arquiteturas Reais</h3>
-            <p>Tabelas modulares com perfis por herança e validação cruzada contra desmontador externo.</p>
-            <div class="chips">
-              <code class="chip">x86_64</code>
-              <code class="chip">arm64</code>
-              <code class="chip">riscv64</code>
-              <code class="chip">avr</code>
-              <code class="chip">z80</code>
-              <code class="chip">mos6502</code>
-            </div>
-          </article>
-
-          <article class="cartao">
-            <h3>Formatos de Saída</h3>
-            <p>Compilação direta para computador, navegador Web e sistemas embebidos, sem dependências externas.</p>
-            <div class="chips">
-              <code class="chip">executavel_windows</code>
-              <code class="chip">executavel_linux</code>
-              <code class="chip">executavel_macos</code>
-              <code class="chip">executavel_web</code>
-              <code class="chip">modulo_web</code>
-              <code class="chip">binario_puro</code>
-              <code class="chip">hexadecimal_intel</code>
-            </div>
-          </article>
-
-          <article class="cartao">
-            <h3>Editores e Diagnóstico</h3>
-            <p>Extensão oficial empacotada em <code>.vsix</code>, servidor de editor e configurações prontas.</p>
-            <div class="chips">
-              <span class="chip">VS Code</span>
-              <span class="chip">Antigravity IDE</span>
-              <span class="chip">Neovim</span>
-              <span class="chip">JetBrains</span>
-              <span class="chip">Helix</span>
-              <span class="chip">Zed</span>
-              <span class="chip">Sublime</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="transparencia" class="revelar">
-      <div class="container">
-        <div class="cabecalho-seccao">
-          <span class="kicker">Origem e uso de Inteligência Artificial</span>
-          <h2>Como o projeto surgiu e como podes participar</h2>
-        </div>
-
-        <div class="nota-institucional">
-          <div>
-            <p>
-              O <strong>LusoCódigo</strong> nasceu da ideia de ter uma linguagem totalmente em Português, sem necessidade de saber inglês ou decorar siglas curtas.
-              Não pretende reinventar a roda, mas sim criar uma comunidade mais forte em língua portuguesa com apoio da Inteligência Artificial —
-              mesmo com a IA a assumir cada vez mais a escrita de código, ter tudo em Português facilita aprender lógica e depurar código.
-            </p>
-            <p>
-              Toda a base de código (<code>0.4.2</code>) é validada com testes automáticos e está aberta a programadores, professores e estudantes
-              que queiram rever, testar os exemplos, apontar erros e ajudar a melhorar o compilador.
-            </p>
-          </div>
-          <div class="auditoria-lista">
-            <h3>Controlo de Qualidade</h3>
-            <ul>
-              <li>Tipagem estrita (<code>mypy --strict</code>)</li>
-              <li>Suíte automatizada em Ubuntu, Windows e macOS</li>
-              <li>Regras explícitas para IAs em <code>AGENTS.md</code></li>
-              <li>Revisão humana obrigatória em Pedidos de Integração</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sustentabilidade" class="revelar">
-      <div class="container">
-        <div class="cabecalho-seccao">
-          <span class="kicker">Modelo Aberto e Voluntário</span>
-          <h2>Plano de Sustentabilidade</h2>
-          <p class="subtitulo">
-            O código-fonte, os manuais e as ferramentas do LusoCódigo são e permanecerão <strong>gratuitos e abertos sob Licença MIT</strong>.
-            Estes quatro pilares destinam-se exclusivamente a manter o projeto vivo e financiar tempo dedicado de evolução.
-          </p>
-        </div>
-
-        <div class="grelha-4">
-          <article class="cartao">
-            <div class="cartao-icone">♥</div>
-            <h3>Apoio Comunitário</h3>
-            <p>Doações voluntárias e patrocínios recorrentes (como futuro <em>GitHub Sponsors</em>) por parte da comunidade.</p>
-          </article>
-          <article class="cartao">
-            <div class="cartao-icone">🏛</div>
-            <h3>Apoio Institucional</h3>
-            <p>Parcerias educativas e governamentais com escolas, universidades e programas educativos.</p>
-          </article>
-          <article class="cartao">
-            <div class="cartao-icone">🛡</div>
-            <h3>Artigos da Marca</h3>
-            <p>Disponibilização futura de artigos oficiais (camisolas, autocolantes e cadernos) revertendo para a manutenção.</p>
-          </article>
-          <article class="cartao">
-            <div class="cartao-icone">📘</div>
-            <h3>Conteúdos Educativos</h3>
-            <p>Guiões impressos, oficinas e formação para docentes, mantendo sempre o compilador aberto e gratuito.</p>
-          </article>
-        </div>
-
-        <div class="aviso-estado">
-          <strong>Estado atual (0.4.2):</strong> ainda não existem contas ou plataformas de pagamento ativas. Esta secção apresenta apenas o plano previsto para o futuro.
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="container">
       <div class="rodape-grid">
         <div>
-          <a class="marca" href="#" style="margin-bottom:10px;">
+          <a class="marca" href="/" style="margin-bottom:10px;">
             <img src="assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
             <span class="marca-texto">LusoCódigo</span>
           </a>
@@ -407,11 +244,12 @@ enquanto sistema_janela_ativa(jan):
         <div>
           <h4>Projeto</h4>
           <ul class="rodape-links">
-            <li><a href="/comecar/">Guia Começar do Zero</a></li>
-            <li><a href="/transferencias/">Transferências e Versões</a></li>
-            <li><a href="/niveis/">Os 7 Níveis e Arquiteturas</a></li>
-            <li><a href="/institucional/">Visão Institucional e Sustentabilidade</a></li>
-            <li><a href="https://github.com/lusocodigo">Organização no GitHub</a></li>
+            <li><a href="/comecar/">Começar</a></li>
+            <li><a href="/transferencias/">Transferências</a></li>
+            <li><a href="/niveis/">Níveis e Arquiteturas</a></li>
+            <li><a href="/programas/">Programas</a></li>
+            <li><a href="/institucional/">Sobre o Projeto</a></li>
+            <li><a href="https://github.com/lusocodigo">GitHub</a></li>
           </ul>
         </div>
         <div>

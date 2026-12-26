@@ -57,11 +57,11 @@
       <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
       <nav id="nav-links" class="nav-links">
         <a href="/">Início</a>
-        <a href="/comecar/">Começar do Zero</a>
+        <a href="/comecar/">Começar</a>
         <a href="/transferencias/">Transferências</a>
-        <a href="/niveis/">7 Níveis</a>
-        <a class="ativo" href="/programas/">Programas Web</a>
-        <a href="/institucional/">Institucional</a>
+        <a href="/niveis/">Níveis</a>
+        <a class="ativo" href="/programas/">Programas</a>
+        <a href="/institucional/">Sobre</a>
         <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
       </nav>
     </div>
@@ -83,13 +83,6 @@
           <a class="btn btn-primario" href="#instalar">⬇ Instalar no Computador</a>
           <a class="btn btn-secundario" href="https://github.com/lusocodigo/programas-exemplo" target="_blank" rel="noopener noreferrer">Repositório programas-exemplo</a>
         </div>
-        <nav class="atalhos-seccao" aria-label="Secções da página">
-          <a class="atalho-pill" href="#destaque-mario">1. Destaque e Imagens</a>
-          <a class="atalho-pill" href="#instalar">2. Instalar / Atualizar</a>
-          <a class="atalho-pill" href="#controlos">3. Controlos e 5 Níveis</a>
-          <a class="atalho-pill" href="#catalogo">4. Catálogo</a>
-          <a class="atalho-pill" href="#contribuir">5. Compilar e Contribuir</a>
-        </nav>
       </div>
     </section>
 
@@ -231,34 +224,14 @@
     <section id="catalogo" class="revelar">
       <div class="container">
         <div class="cabecalho-seccao">
-          <span class="kicker">4 · Galeria</span>
-          <h2>Catálogo de Programas Compilados</h2>
+          <span class="kicker">4 · Mais Programas e Contribuições</span>
+          <h2>Outros programas e como compilar</h2>
           <p class="subtitulo">
-            Para publicar novos programas, basta compilá-los para Web/Nativo e registá-los em <code>programas/catalogo.json</code>.
+            O mesmo código <code>.luso</code> gera a versão Web (WebAssembly) e os executáveis nativos. Podes propor novos exemplos ou novos níveis em <code>jogos/super_mario_luso/niveis/</code>.
           </p>
         </div>
 
         <div id="grelha-programas" class="grelha-3">
-          <article class="cartao cartao-programa">
-            <a class="cartao-media" href="/jogos/super-mario-luso/">
-              <img src="../assets/preview-super-mario-luso.png?v=20261225b" alt="Captura de ecrã do Super Mário Luso 2D" loading="lazy" />
-              <span class="cartao-selo">WebAssembly · Win/Linux/Mac</span>
-            </a>
-            <div class="cartao-corpo">
-              <h3>Super Mário Luso 2D</h3>
-              <p>Jogo 2D completo em LusoCódigo: 5 níveis com músicas originais, cascos Koopa, poderes, WebAssembly no navegador e instaladores para Windows, Linux e macOS com atualização automática.</p>
-              <div class="cartao-tags">
-                <span class="tag-pill">100% .luso</span>
-                <span class="tag-pill">WebAssembly</span>
-                <span class="tag-pill">5 Níveis</span>
-                <span class="tag-pill">Auto-Atualização</span>
-              </div>
-              <div class="acoes" style="margin-top:16px;justify-content:flex-start;">
-                <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar na Web</a>
-                <a class="btn btn-primario" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar (Win)</a>
-              </div>
-            </div>
-          </article>
           <article class="cartao">
             <div class="cartao-icone">+</div>
             <h3>Próximos Exemplos</h3>
@@ -268,28 +241,67 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section id="contribuir" class="revelar">
-      <div class="container">
-        <div class="cabecalho-seccao">
-          <span class="kicker">5 · Código Aberto e Contribuições</span>
-          <h2>Compilar e criar novos níveis em LusoCódigo</h2>
-          <p class="subtitulo">
-            O mesmo código <code>.luso</code> gera a versão Web (WebAssembly) e os executáveis nativos. Podes adicionar novos níveis em <code>jogos/super_mario_luso/niveis/</code> e abrir um Pedido de Integração (<em>Pull Request</em>).
-          </p>
-        </div>
-        <pre class="codigo"><code>lusocodigo compilar super_mario_luso_2d.luso formato executavel_web saida index.html
+        <pre class="codigo" style="margin-top:20px;"><code>lusocodigo compilar super_mario_luso_2d.luso formato executavel_web saida index.html
 lusocodigo compilar super_mario_luso_2d.luso formato executavel_windows saida mario.exe</code></pre>
       </div>
     </section>
   </main>
 
-  <footer class="rodape">
+  <footer>
     <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="marca" href="/" style="margin-bottom:10px;">
+            <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+            <span class="marca-texto">LusoCódigo</span>
+          </a>
+          <p style="margin:0; max-width:340px;">Aprende a programar em Português — do teu primeiro «Olá, Mundo!» à arquitetura real do processador, em código aberto.</p>
+          <div class="rodape-redes" aria-label="Redes sociais oficiais">
+            <a class="rede-link" href="https://github.com/lusocodigo/lusocodigo" target="_blank" rel="noopener noreferrer" aria-label="GitHub oficial do LusoCódigo">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="rede-link" href="https://discord.gg/ZHUwz3UFt9" target="_blank" rel="noopener noreferrer" aria-label="Comunidade oficial no Discord">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.48 0c-.17-.39-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.12c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.24.2.37.29a.08.08 0 0 1-.01.12c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.78 1.37 1.23 2a.08.08 0 0 0 .08.03 19.83 19.83 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.17 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.17 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
+              <span>Discord</span>
+            </a>
+            <a class="rede-link" href="https://x.com/Lusocodigo" target="_blank" rel="noopener noreferrer" aria-label="Perfil oficial no X">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.11l11.97 15.64z"/></svg>
+              <span>X</span>
+            </a>
+            <a class="rede-link" href="https://bsky.app/profile/lusocodigo.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Perfil oficial no Bluesky">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.09-2.11-4.05-6.05-6.8-7.99C2.56.95 1.56 1.27.9 1.57.14 1.91 0 3.09 0 3.78c0 .69.38 5.66.63 6.49.82 2.74 3.74 3.67 6.43 3.37-4.05.59-7.61 2.08-2.92 7.31 5.16 5.34 7.08-1.15 7.86-4.43.78 3.28 2.13 9.54 7.77 4.43 4.39-4.43 1.21-6.72-2.84-7.31 2.69.3 5.61-.63 6.43-3.37.25-.83.63-5.8.63-6.49 0-.69-.14-1.87-.9-2.21-.66-.3-1.66-.62-4.3 1.24C16.05 4.75 13.09 8.69 12 10.8z"/></svg>
+              <span>Bluesky</span>
+            </a>
+            <a class="rede-link" href="https://www.tiktok.com/@lusocodigo" target="_blank" rel="noopener noreferrer" aria-label="Perfil oficial no TikTok">
+              <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.2 8.2 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="rodape-links">
+            <li><a href="/comecar/">Começar</a></li>
+            <li><a href="/transferencias/">Transferências</a></li>
+            <li><a href="/niveis/">Níveis e Arquiteturas</a></li>
+            <li><a href="/programas/">Programas</a></li>
+            <li><a href="/institucional/">Sobre o Projeto</a></li>
+            <li><a href="https://github.com/lusocodigo">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto Oficial</h4>
+          <ul class="rodape-links">
+            <li>Geral e parcerias: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a></li>
+            <li>Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a></li>
+            <li>Domínio principal: <a href="https://lusocodigo.org">lusocodigo.org</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="rodape-base">
-        <span>Distribuído sob a <strong>Licença MIT</strong> · <a href="/">lusocodigo.org</a></span>
+        <span>Distribuído sob a <strong>Licença MIT</strong> · Python &gt;= 3.12</span>
         <span>LusoCódigo · Código Aberto</span>
       </div>
     </div>
@@ -304,32 +316,13 @@ lusocodigo compilar super_mario_luso_2d.luso formato executavel_windows saida ma
           if (!Array.isArray(itens) || itens.length === 0) return;
           var grelha = document.getElementById("grelha-programas");
           if (!grelha) return;
-          var html = itens.map(function (item) {
+          var adicionais = itens.filter(function (item) {
+            return item && item.id !== "super-mario-luso-2d";
+          });
+          var html = adicionais.map(function (item) {
             var tags = Array.isArray(item.etiquetas)
               ? '<div class="cartao-tags">' + item.etiquetas.map(function (t) { return '<span class="tag-pill">' + t + '</span>'; }).join("") + '</div>'
               : "";
-            if (item.miniatura) {
-              var dl = item.downloads || null;
-              var acoesDl = dl
-                ? '<a class="btn btn-primario" href="' + dl.windows + '" download>⬇ Instalar (Win)</a>' +
-                  '<a class="btn btn-secundario" href="#instalar">Linux / Mac</a>'
-                : '<a class="btn btn-secundario" href="' + item.url_fonte + '" target="_blank" rel="noopener noreferrer">Código .luso</a>';
-              return (
-                '<article class="cartao cartao-programa">' +
-                '<a class="cartao-media" href="' + item.url_jogar + '">' +
-                '<img src="' + item.miniatura + '" alt="' + item.titulo + '" loading="lazy" />' +
-                '<span class="cartao-selo">' + (item.nivel || item.categoria || "WebAssembly") + '</span>' +
-                '</a>' +
-                '<div class="cartao-corpo">' +
-                '<h3>' + item.titulo + '</h3>' +
-                '<p>' + item.descricao + '</p>' +
-                tags +
-                '<div class="acoes" style="margin-top:16px;justify-content:flex-start;">' +
-                '<a class="btn btn-destaque" href="' + item.url_jogar + '">▶ Jogar na Web</a>' +
-                acoesDl +
-                '</div></div></article>'
-              );
-            }
             return (
               '<article class="cartao">' +
               '<div class="cartao-icone">' + (item.categoria ? item.categoria.slice(0, 2).toUpperCase() : "LC") + '</div>' +

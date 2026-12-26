@@ -43,7 +43,7 @@ jobs:
           )
           txt = txt.replace(
               '<header>\n    <h1>Super Mario Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n  </header>',
-              '<header>\n    <a class="link-topo" href="/programas/">← Programas Web</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
+              '<header>\n    <a class="link-topo" href="/programas/">← Programas</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <a class="link-topo" href="/programas/#instalar">Instalar no PC</a>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
           )
           p.write_text(txt, encoding="utf-8")
           PY

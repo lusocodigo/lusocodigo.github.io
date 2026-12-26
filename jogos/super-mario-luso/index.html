@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super Mario Luso 2D</title>
+  <title>Super Mário Luso 2D — LusoCódigo (.luso)</title>
+  <link rel="icon" type="image/png" href="../../favicon.png" />
   <style>
     * { box-sizing: border-box; }
     body {
@@ -43,6 +44,8 @@
       cursor: pointer;
     }
     button:hover { background: #14b8a6; }
+    a.link-topo { color: #94a3b8; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 6px 10px; border: 1px solid #334155; border-radius: 6px; }
+    a.link-topo:hover { color: #e2e8f0; border-color: #64748b; }
     #tela {
       display: none;
       border: 2px solid #334155;
@@ -230,9 +233,12 @@
 </head>
 <body>
   <header>
-    <h1>Super Mario Luso 2D</h1>
+    <a class="link-topo" href="/programas/">← Programas</a>
+    <h1>Super Mário Luso 2D</h1>
     <button id="btn-reiniciar" type="button">Reiniciar</button>
     <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>
+    <a class="link-topo" href="/programas/#instalar">Instalar no PC</a>
+    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>
   </header>
   <canvas id="tela" width="320" height="192" tabindex="0"></canvas>
   <div id="controlos-moveis" class="controlos-moveis" aria-label="Controlos tácteis">
