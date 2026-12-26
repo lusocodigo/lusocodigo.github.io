@@ -20,9 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261225" />
+  <link rel="stylesheet" href="styles.css?v=20261226" />
 </head>
 <body>
+  <a class="skip-link" href="#conteudo-principal">Saltar para o conteúdo</a>
   <header class="topo">
     <div class="container nav">
       <a class="marca" href="/">
@@ -43,27 +44,67 @@
     </div>
   </header>
 
-  <main>
-    <section class="hero" style="border-top:none;">
+  <main id="conteudo-principal">
+    <section class="hero hero-editorial" style="border-top:none;">
       <div class="container">
-        <div class="hero-brasao-wrap">
-          <div class="hero-halo" aria-hidden="true"></div>
-          <img class="hero-logo" src="assets/logotipo_lusocodigo.png" alt="Logótipo LusoCódigo" />
-        </div>
-        <div>
-          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Licença MIT</span>
-        </div>
-        <h1>Aprende a programar em Português — do código simples ao computador real</h1>
-        <p class="hero-sub">
-          Começa a escrever os teus primeiros programas sem a barreira do inglês e, quando quiseres,
-          vê como o processador funciona por dentro. Um compilador real
-          (Níveis 0.1 a 3), 6 arquiteturas em ficheiros JSON e zero dependências externas.
-        </p>
-        <div class="acoes">
-          <a class="btn btn-destaque" href="/editor/">▶ Escrever no Navegador</a>
-          <a class="btn btn-primario" href="/jogos/super-mario-luso/">▶ Jogar Demo 2D</a>
-          <a class="btn btn-secundario" href="/comecar/">Começar</a>
-          <a class="btn btn-secundario" href="/transferencias/">Descarregar v0.4.2</a>
+        <div class="hero-split">
+          <div>
+            <div>
+              <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Licença MIT · Sem instalação</span>
+            </div>
+            <h1>Programa em Português — do texto ao processador real</h1>
+            <p class="hero-sub">
+              Escreve o teu primeiro programa sem saber inglês nem decorar siglas curtas.
+              Um compilador real em 7 níveis (do binário ao alto nível), 6 arquiteturas em JSON e zero dependências externas.
+            </p>
+            <div class="acoes">
+              <a class="btn btn-destaque" href="/editor/">▶ Escrever no Navegador</a>
+              <a class="btn btn-secundario" href="/transferencias/">Descarregar v0.4.2</a>
+            </div>
+            <p class="hero-link-inline">
+              Ou experimenta o <a href="/jogos/super-mario-luso/">Super Mário Luso 2D no navegador →</a>
+            </p>
+          </div>
+
+          <div class="palco-3d-cartao">
+            <div class="palco-3d-topo">
+              <span class="palco-3d-titulo">Camadas do Compilador (3 → 0.1)</span>
+              <span id="estado-3d" class="palco-3d-estado">A preparar vista...</span>
+            </div>
+
+            <div id="palco-3d-wrap" class="palco-3d-wrap">
+              <div class="palco-2d-poster">
+                <img src="assets/logotipo_lusocodigo.png" width="168" height="168" alt="Brasão LusoCódigo" fetchpriority="high" />
+                <span>Vista 2D imediata · Seleciona um nível abaixo</span>
+              </div>
+              <canvas id="canvas-niveis-3d" aria-label="Modelo 3D interativo dos 7 níveis do LusoCódigo"></canvas>
+            </div>
+
+            <div class="palco-3d-controlos">
+              <div class="palco-3d-camadas" role="group" aria-label="Selecionar camada de nível">
+                <button class="palco-3d-btn ativo" type="button" data-camada="3">Nível 3</button>
+                <button class="palco-3d-btn" type="button" data-camada="2">Nível 2</button>
+                <button class="palco-3d-btn" type="button" data-camada="1">Nível 1</button>
+                <button class="palco-3d-btn" type="button" data-camada="0.4">Nível 0.4</button>
+                <button class="palco-3d-btn" type="button" data-camada="0.1">Nível 0.1</button>
+              </div>
+              <div class="palco-3d-acoes" role="group" aria-label="Controlos do palco 3D">
+                <button id="btn-3d-explodir" class="palco-3d-btn" type="button">Separar</button>
+                <button id="btn-3d-zoom-in" class="palco-3d-btn" type="button" aria-label="Aproximar">+</button>
+                <button id="btn-3d-zoom-out" class="palco-3d-btn" type="button" aria-label="Afastar">−</button>
+                <button id="btn-3d-reset" class="palco-3d-btn" type="button">Repor</button>
+                <button id="btn-3d-alternar" class="palco-3d-btn" type="button">Vista 2D</button>
+              </div>
+            </div>
+
+            <div class="palco-3d-legenda" aria-live="polite">
+              <div class="palco-3d-legenda-topo">
+                <strong id="legenda-3d-titulo">Nível 3 — Alto Nível</strong>
+                <span id="legenda-3d-desc">Escrita legível com listas, textos e funções.</span>
+              </div>
+              <code id="legenda-3d-codigo">escrever_linha("Olá, Mundo em LusoCódigo!")</code>
+            </div>
+          </div>
         </div>
 
         <div class="metricas">
@@ -272,6 +313,7 @@ enquanto sistema_janela_ativa(jan):
   </footer>
 
   <script src="app.js"></script>
+  <script src="hero3d.js?v=20261226" defer></script>
   <script data-goatcounter="https://lusocodigo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
