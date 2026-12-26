@@ -138,7 +138,6 @@ ciclo:
       ],
       rodape: "Tipagem estática · Varrimento linear de registos · Executáveis nativos",
       codigo: `; Exemplo Nível 2 — Fatorial recursivo
-.nível 2
 
 função fatorial(inteiro_64 n) devolve inteiro_64:
     se n menor_ou_igual 1:
@@ -161,7 +160,6 @@ função principal devolve inteiro_64:
       ],
       rodape: "Alto nível · Contagem automática de referências · Biblioteca padrão",
       codigo: `; Exemplo Nível 3 — Estruturas, listas e texto
-.nível 3
 
 estrutura Pessoa:
     texto nome

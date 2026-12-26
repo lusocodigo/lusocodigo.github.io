@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261225" />
-  <link rel="stylesheet" href="./editor.css?v=20261226" />
+  <link rel="stylesheet" href="./editor.css?v=20261226c" />
 </head>
 <body>
   <header class="topo">
@@ -39,7 +39,7 @@
         <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Compilador e Servidor de Editor no Navegador · Sem Instalação</span>
         <h1>Escreve e executa o teu primeiro programa em Português</h1>
         <p class="subtitulo" style="margin:0;">
-          Testa o LusoCódigo diretamente no navegador sem instalar nada. Podes escrever código, usar a consola, guardar o ficheiro no teu computador ou partilhar no repositório comunitário com o teu login do GitHub.
+          Testa o LusoCódigo diretamente no navegador sem instalar nada. Escreve código com sugestões automáticas, usa a consola, guarda o ficheiro no teu computador ou partilha no repositório comunitário com o teu login do GitHub.
         </p>
         <div class="editor-barra-estado">
           <div id="estado-motor" class="estado-pill">A carregar compilador LusoCódigo no navegador...</div>
@@ -58,15 +58,18 @@
               <select id="select-exemplo" aria-label="Escolher exemplo">
                 <option value="ola_mundo">Exemplo: Olá, Mundo (Nível 3)</option>
                 <option value="funcao_ciclo">Exemplo: Funções e Lista (Nível 3)</option>
+                <option value="tabuada">Exemplo: Tabuada do 7 (Nível 3)</option>
                 <option value="janela_2d_som">Exemplo: Janela 2D e Som (Nível 3)</option>
                 <option value="nivel2_fatorial">Exemplo: Fatorial (Nível 2)</option>
                 <option value="nivel1_soma">Exemplo: Soma Portátil (Nível 1)</option>
                 <option value="nivel04_soma">Exemplo: Montagem Luso (Nível 0.4)</option>
               </select>
               <input id="nome-ficheiro" type="text" value="meu_programa.luso" aria-label="Nome do ficheiro" />
+              <button id="btn-novo" class="btn-ed" type="button">Novo</button>
               <button id="btn-executar" class="btn-ed btn-ed-executar" type="button" disabled>▶ Executar</button>
               <button id="btn-verificar" class="btn-ed" type="button" disabled>Verificar</button>
               <button id="btn-corrigir" class="btn-ed" type="button" disabled>Corrigir</button>
+              <button id="btn-sugestoes" class="btn-ed" type="button" disabled>Sugestões</button>
               <button id="btn-raiox" class="btn-ed" type="button" disabled>Raio-X</button>
               <select id="select-traduzir" aria-label="Traduzir para nível" disabled>
                 <option value="">Traduzir...</option>
@@ -88,6 +91,18 @@
               <button id="btn-partilhar" class="btn-ed btn-ed-partilhar" type="button" disabled>Partilhar no GitHub</button>
             </div>
 
+            <div class="barra-blocos" aria-label="Blocos rápidos para iniciantes">
+              <span class="barra-blocos-titulo">Inserir:</span>
+              <button class="btn-bloco" type="button" data-inserir-bloco='escrever_linha("$0")'>+ Escrever</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='inteiro_64 $0 = 0'>+ Variável</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='se $0 igual 0:&#10;    escrever_linha("Verdadeiro")&#10;se_não:&#10;    escrever_linha("Falso")'>+ Se / Senão</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='inteiro_64 i = 1&#10;enquanto i menor_ou_igual 5:&#10;    escrever_linha(inteiro_para_texto(i))&#10;    i = i + 1'>+ Enquanto</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='lista itens = [1, 2, 3]&#10;para_cada inteiro_64 x em itens:&#10;    escrever_linha(inteiro_para_texto(x))'>+ Lista</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='função $0(inteiro_64 a) devolve inteiro_64:&#10;    devolver a'>+ Função</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='ponteiro jan = sistema_criar_janela("$0", 320, 192, 2)&#10;enquanto sistema_janela_ativa(jan):&#10;    sistema_limpar_janela(jan, 0x0F172A)&#10;    sistema_desenhar_retângulo(jan, 120, 80, 40, 40, 0xE5B94E)&#10;    sistema_mostrar_janela(jan)&#10;    sistema_esperar_milissegundos(16)'>+ Janela 2D</button>
+              <button class="btn-bloco" type="button" data-inserir-bloco='sistema_tocar_som(440, 120)'>+ Som</button>
+            </div>
+
             <div class="codigo-wrap">
               <div id="num-linhas" class="num-linhas" aria-hidden="true">1</div>
               <div class="editor-sobreposicao">
@@ -107,8 +122,12 @@
               <div class="abas-grupo" role="tablist">
                 <button id="aba-execucao" class="aba-btn ativa" type="button" role="tab" aria-selected="true">Execução</button>
                 <button id="aba-consola" class="aba-btn" type="button" role="tab" aria-selected="false">Consola LusoCódigo</button>
+                <button id="aba-guia" class="aba-btn" type="button" role="tab" aria-selected="false">Guia Rápido</button>
               </div>
-              <button id="btn-limpar-saida" class="btn-ed" type="button">Limpar</button>
+              <div class="saida-acoes">
+                <span id="saida-estado" class="saida-estado">Pronto</span>
+                <button id="btn-limpar-saida" class="btn-ed" type="button">Limpar</button>
+              </div>
             </div>
 
             <div id="painel-execucao" class="conteudo-aba ativa">
@@ -131,6 +150,66 @@ Exemplo: inspecionar programa.luso com visual
                 <input id="consola-input" type="text" placeholder="Escreve um comando (ex.: ajuda, verificar programa.luso)..." autocomplete="off" />
                 <button class="btn-ed" type="submit">Correr</button>
               </form>
+            </div>
+
+            <div id="painel-guia" class="conteudo-aba">
+              <div class="guia-rapido">
+                <div class="guia-cartao">
+                  <div class="guia-topo">
+                    <strong>1. Escrever texto e números no ecrã</strong>
+                    <button class="btn-bloco" type="button" data-inserir-bloco='escrever_linha("Olá!")&#10;escrever_linha(inteiro_para_texto(42))'>Inserir</button>
+                  </div>
+                  <p>Usa <code>escrever_linha</code> para imprimir com mudança de linha e <code>inteiro_para_texto</code> para números.</p>
+                  <pre>escrever_linha("Olá!")
+escrever_linha(inteiro_para_texto(42))</pre>
+                </div>
+
+                <div class="guia-cartao">
+                  <div class="guia-topo">
+                    <strong>2. Variáveis e tipos principais</strong>
+                    <button class="btn-bloco" type="button" data-inserir-bloco='inteiro_64 idade = 20&#10;decimal altura = 1.75&#10;texto nome = "Ana"&#10;booleano ativo = verdadeiro'>Inserir</button>
+                  </div>
+                  <p>Tipos mais usados: <code>inteiro_64</code>, <code>decimal</code>, <code>texto</code>, <code>booleano</code> e <code>lista</code>.</p>
+                  <pre>inteiro_64 idade = 20
+decimal altura = 1.75
+texto nome = "Ana"
+booleano ativo = verdadeiro</pre>
+                </div>
+
+                <div class="guia-cartao">
+                  <div class="guia-topo">
+                    <strong>3. Condições e operadores em Português</strong>
+                    <button class="btn-bloco" type="button" data-inserir-bloco='se x maior_ou_igual 10 e x diferente 99:&#10;    escrever_linha("Válido")&#10;se_não:&#10;    escrever_linha("Outro valor")'>Inserir</button>
+                  </div>
+                  <p>Compara com <code>igual</code>, <code>diferente</code>, <code>menor_que</code>, <code>menor_ou_igual</code>, <code>maior_que</code>, <code>maior_ou_igual</code>, <code>resto</code>, <code>e</code>, <code>ou</code>, <code>não</code>.</p>
+                  <pre>se x maior_ou_igual 10 e x diferente 99:
+    escrever_linha("Válido")
+se_não:
+    escrever_linha("Outro valor")</pre>
+                </div>
+
+                <div class="guia-cartao">
+                  <div class="guia-topo">
+                    <strong>4. Ciclos (<code>enquanto</code> e <code>para_cada</code>)</strong>
+                    <button class="btn-bloco" type="button" data-inserir-bloco='inteiro_64 i = 1&#10;enquanto i menor_ou_igual 5:&#10;    escrever_linha(inteiro_para_texto(i))&#10;    i = i + 1'>Inserir</button>
+                  </div>
+                  <p>Repete blocos enquanto uma condição for verdadeira ou percorre todos os itens de uma <code>lista</code>.</p>
+                  <pre>inteiro_64 i = 1
+enquanto i menor_ou_igual 5:
+    escrever_linha(inteiro_para_texto(i))
+    i = i + 1</pre>
+                </div>
+
+                <div class="guia-cartao">
+                  <div class="guia-topo">
+                    <strong>5. Janela 2D e Som</strong>
+                    <button class="btn-bloco" type="button" data-inserir-bloco='ponteiro jan = sistema_criar_janela("Jogo", 320, 192, 2)&#10;sistema_tocar_som(440, 120)'>Inserir</button>
+                  </div>
+                  <p>Usa <code>sistema_criar_janela</code>, <code>sistema_limpar_janela</code>, <code>sistema_desenhar_retângulo</code>, <code>sistema_mostrar_janela</code>, <code>sistema_tecla_premida</code> e <code>sistema_tocar_som</code>.</p>
+                  <pre>ponteiro jan = sistema_criar_janela("Jogo", 320, 192, 2)
+sistema_tocar_som(440, 120)</pre>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -219,7 +298,7 @@ Exemplo: inspecionar programa.luso com visual
   </footer>
 
   <script src="../app.js"></script>
-  <script src="./editor.js?v=20261226b"></script>
+  <script src="./editor.js?v=20261226c"></script>
   <script data-goatcounter="https://lusocodigo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

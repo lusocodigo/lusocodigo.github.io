@@ -10,7 +10,7 @@ função principal devolve inteiro_64:
 `,
     funcao_ciclo: `; Funções, listas e ciclo (Nível 3)
 
-função somar_pares(lista[inteiro_64] numeros) devolve inteiro_64:
+função somar_pares(lista numeros) devolve inteiro_64:
     inteiro_64 total = 0
     para_cada inteiro_64 n em numeros:
         se (n resto 2) igual 0:
@@ -18,10 +18,22 @@ função somar_pares(lista[inteiro_64] numeros) devolve inteiro_64:
     devolver total
 
 função principal devolve inteiro_64:
-    lista[inteiro_64] valores = [2, 5, 8, 11, 14]
+    lista valores = [2, 5, 8, 11, 14]
     inteiro_64 soma = somar_pares(valores)
     escrever("Soma dos números pares: ")
     escrever_linha(inteiro_para_texto(soma))
+    devolver 0
+`,
+    tabuada: `; Tabuada do 7 com ciclo enquanto (Nível 3)
+
+função principal devolve inteiro_64:
+    inteiro_64 i = 1
+    enquanto i menor_ou_igual 10:
+        escrever("7 x ")
+        escrever(inteiro_para_texto(i))
+        escrever(" = ")
+        escrever_linha(inteiro_para_texto(7 * i))
+        i = i + 1
     devolver 0
 `,
     janela_2d_som: `; Janela gráfica 2D e som no navegador (Nível 3)
@@ -31,7 +43,6 @@ função principal devolve inteiro_64:
     inteiro_64 px = 40
     inteiro_64 py = 80
     inteiro_64 vx = 3
-    inteiro_64 quadros = 0
     sistema_tocar_som(523, 90)
     enquanto sistema_janela_ativa(jan):
         se sistema_tecla_premida(37):
@@ -48,11 +59,9 @@ função principal devolve inteiro_64:
         sistema_desenhar_retângulo(jan, px, py, 28, 28, 0xE5B94E)
         sistema_mostrar_janela(jan)
         sistema_esperar_milissegundos(16)
-        quadros = quadros + 1
     devolver 0
 `,
     nivel2_fatorial: `; Fatorial recursivo (Nível 2 — Estruturado)
-.nível 2
 
 função fatorial(inteiro_64 n) devolve inteiro_64:
     se n menor_ou_igual 1:
@@ -98,10 +107,21 @@ ciclo:
     "para_cada", "em", "de", "até", "quebrar", "continuar", "estrutura",
     "lista", "dicionário", "texto", "inteiro_64", "inteiro_32", "inteiro_16",
     "inteiro_8", "decimal", "booleano", "caractere", "ponteiro", "vazio",
-    "importar", "como", "menor_ou_igual", "maior_ou_igual", "menor_que",
-    "maior_que", "igual", "diferente", "resto", "e", "ou", "não",
-    "verdadeiro", "falso", "mover_valor", "somar", "subtrair", "decrementar",
-    "comparar", "saltar_se_diferente", "retornar"
+    "importar", "como", "externo", "menor_ou_igual", "maior_ou_igual",
+    "menor_que", "maior_que", "igual", "diferente", "resto", "e", "ou",
+    "não", "e_bit", "ou_bit", "ou_exclusivo_bit", "inverter_bits",
+    "deslocar_esquerda", "deslocar_direita", "verdadeiro", "falso",
+    "montador_início", "montador_fim", "mover_valor", "somar", "subtrair",
+    "decrementar", "incrementar", "comparar", "saltar_se_diferente", "retornar"
+  ]);
+
+  const FUNCOES_PADRAO = new Set([
+    "escrever", "escrever_linha", "ler_linha", "inteiro_para_texto",
+    "decimal_para_texto", "para_inteiro", "para_decimal", "comprimento",
+    "comprimento_octetos", "adicionar", "remover_último", "somar_lista",
+    "máximo", "mínimo", "valor_absoluto", "contém_chave", "textos_iguais",
+    "concatenar", "caractere_em", "contagem_referências", "alocar_memória",
+    "libertar_memória"
   ]);
 
   const PREPOSICOES = new Set([
@@ -109,11 +129,13 @@ ciclo:
   ]);
 
   const elEstado = document.getElementById("estado-motor");
+  const elSaidaEstado = document.getElementById("saida-estado");
   const elExemplo = document.getElementById("select-exemplo");
   const elNome = document.getElementById("nome-ficheiro");
   const elTextarea = document.getElementById("editor-texto");
   const elRealce = document.getElementById("editor-realce");
   const elNumLinhas = document.getElementById("num-linhas");
+  const elSobreposicao = document.querySelector(".editor-sobreposicao");
   const elPopup = document.getElementById("popup-sugestoes");
   const elDiags = document.getElementById("painel-diagnosticos");
   const elPreview = document.getElementById("preview-execucao");
@@ -121,9 +143,11 @@ ciclo:
   const elConsolaInput = document.getElementById("consola-input");
   const elFormConsola = document.getElementById("form-consola");
 
+  const btnNovo = document.getElementById("btn-novo");
   const btnExecutar = document.getElementById("btn-executar");
   const btnVerificar = document.getElementById("btn-verificar");
   const btnCorrigir = document.getElementById("btn-corrigir");
+  const btnSugestoes = document.getElementById("btn-sugestoes");
   const btnRaiox = document.getElementById("btn-raiox");
   const selTraduzir = document.getElementById("select-traduzir");
   const btnGuardar = document.getElementById("btn-guardar");
@@ -133,8 +157,10 @@ ciclo:
 
   const abaExecucao = document.getElementById("aba-execucao");
   const abaConsola = document.getElementById("aba-consola");
+  const abaGuia = document.getElementById("aba-guia");
   const painelExecucao = document.getElementById("painel-execucao");
   const painelConsola = document.getElementById("painel-consola");
+  const painelGuia = document.getElementById("painel-guia");
 
   const modalPartilhar = document.getElementById("modal-partilhar");
   const inputPartNome = document.getElementById("partilhar-nome");
@@ -147,12 +173,19 @@ ciclo:
   let pyodide = null;
   let motorPronto = false;
   let diagTimer = null;
+  let sugTimer = null;
   let versaoDoc = 1;
   let sugestoesAtuais = [];
   let idxSugestao = 0;
 
   function escaparHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function definirSaidaEstado(texto, tipo) {
+    if (!elSaidaEstado) return;
+    elSaidaEstado.textContent = texto;
+    elSaidaEstado.className = "saida-estado" + (tipo ? " " + tipo : "");
   }
 
   function realcarLinha(linha) {
@@ -172,6 +205,12 @@ ciclo:
         }
         if (/^(?:0x[0-9a-fA-F]+|\d+(?:\.\d+)?)$/.test(tok)) {
           return '<span class="tok-num">' + escaparHtml(tok) + "</span>";
+        }
+        if (tok.startsWith("sistema_")) {
+          return '<span class="tok-sistema">' + escaparHtml(tok) + "</span>";
+        }
+        if (FUNCOES_PADRAO.has(tok)) {
+          return '<span class="tok-funcao">' + escaparHtml(tok) + "</span>";
         }
         if (PREPOSICOES.has(tok)) {
           return '<span class="tok-prep">' + escaparHtml(tok) + "</span>";
@@ -198,6 +237,7 @@ ciclo:
       nums += i + (i < linhas.length ? "\n" : "");
     }
     elNumLinhas.textContent = nums;
+    sincronizarScroll();
   }
 
   function sincronizarScroll() {
@@ -207,13 +247,17 @@ ciclo:
   }
 
   function ativarAba(qual) {
-    const ehExec = qual === "execucao";
-    abaExecucao.classList.toggle("ativa", ehExec);
-    abaExecucao.setAttribute("aria-selected", ehExec ? "true" : "false");
-    abaConsola.classList.toggle("ativa", !ehExec);
-    abaConsola.setAttribute("aria-selected", !ehExec ? "true" : "false");
-    painelExecucao.classList.toggle("ativa", ehExec);
-    painelConsola.classList.toggle("ativa", !ehExec);
+    const abas = [
+      { id: "execucao", btn: abaExecucao, painel: painelExecucao },
+      { id: "consola", btn: abaConsola, painel: painelConsola },
+      { id: "guia", btn: abaGuia, painel: painelGuia }
+    ];
+    abas.forEach(function (a) {
+      const ativo = a.id === qual;
+      a.btn.classList.toggle("ativa", ativo);
+      a.btn.setAttribute("aria-selected", ativo ? "true" : "false");
+      a.painel.classList.toggle("ativa", ativo);
+    });
   }
 
   function escreverConsola(texto, limpar) {
@@ -225,17 +269,18 @@ ciclo:
     elConsola.scrollTop = elConsola.scrollHeight;
   }
 
-  function mostrarAvisoPreview(titulo, texto) {
+  function mostrarCartaoPreview(titulo, texto, corTitulo) {
+    const cor = corTitulo || "#38bdf8";
     elPreview.srcdoc =
       '<!DOCTYPE html><html lang="pt"><body style="margin:0;padding:24px;background:#020617;color:#cbd5e1;font-family:system-ui,sans-serif;">' +
-      '<h3 style="margin:0 0 8px;color:#38bdf8;">' + escaparHtml(titulo) + "</h3>" +
-      '<pre style="margin:0;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:14px;color:#a7f3d0;">' +
+      '<h3 style="margin:0 0 10px;color:' + cor + ';">' + escaparHtml(titulo) + "</h3>" +
+      '<pre style="margin:0;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:14px;line-height:1.55;color:#e2e8f0;">' +
       escaparHtml(texto) +
       "</pre></body></html>";
   }
 
   function definirBotoesAtivos(ativo) {
-    [btnExecutar, btnVerificar, btnCorrigir, btnRaiox, selTraduzir, selExportar, btnPartilhar].forEach(function (el) {
+    [btnExecutar, btnVerificar, btnCorrigir, btnSugestoes, btnRaiox, selTraduzir, selExportar, btnPartilhar].forEach(function (el) {
       el.disabled = !ativo;
     });
   }
@@ -262,7 +307,7 @@ ciclo:
       pyodide.FS.writeFile("/tmp/lusocodigo_runtime.zip", new Uint8Array(zipBuf));
 
       await pyodide.runPythonAsync(`
-import io, json, os, shlex, sys, zipfile
+import io, json, os, re, shlex, sys, zipfile
 from pathlib import Path
 
 pkg_dir = Path("/tmp/lusocodigo_pkg")
@@ -277,7 +322,7 @@ work_dir = Path("/tmp/work")
 work_dir.mkdir(parents=True, exist_ok=True)
 os.chdir(work_dir)
 
-from lusocodigo.ferramentas.dicionario_ortografico import VocabularioLusoCodigo, detetar_nivel_codigo
+from lusocodigo.ferramentas.dicionario_ortografico import VocabularioLusoCodigo, detetar_nivel_codigo, remover_diacriticos
 from lusocodigo.ferramentas.servidor_editor import ServidorLSP
 from lusocodigo.ferramentas.linha_comandos import executar_cli as cli_main
 from lusocodigo.nucleo.recursos import obter_versao_pacote
@@ -290,6 +335,59 @@ _LSP.processar_mensagem({
     "method": "textDocument/didOpen",
     "params": {"textDocument": {"uri": _DOC_URI, "languageId": "lusocodigo", "version": 1, "text": ""}},
 })
+
+_SNIPPETS_INICIANTE = [
+    ("escrever_linha", "funcao_padrao", 'escrever_linha("$0")', "Imprime texto e muda de linha."),
+    ("escrever", "funcao_padrao", 'escrever("$0")', "Imprime texto sem mudar de linha."),
+    ("inteiro_para_texto", "funcao_padrao", "inteiro_para_texto($0)", "Converte um número inteiro para texto."),
+    ("decimal_para_texto", "funcao_padrao", "decimal_para_texto($0)", "Converte um número decimal para texto."),
+    ("para_inteiro", "funcao_padrao", "para_inteiro($0)", "Converte texto para inteiro_64."),
+    ("para_decimal", "funcao_padrao", "para_decimal($0)", "Converte texto para decimal."),
+    ("ler_linha", "funcao_padrao", "ler_linha()", "Lê uma linha de texto da entrada."),
+    ("se ... se_não", "estrutura_controlo", 'se $0:\n    escrever_linha("")\nse_não:\n    escrever_linha("")', "Condição com alternativa se_não."),
+    ("enquanto", "estrutura_controlo", "enquanto $0:\n    ", "Ciclo que repete enquanto a condição for verdadeira."),
+    ("para_cada", "estrutura_controlo", "para_cada inteiro_64 item em $0:\n    ", "Percorre cada elemento de uma lista."),
+    ("função", "declaracao", "função $0 devolve inteiro_64:\n    devolver 0", "Declara uma função com tipo de retorno."),
+    ("estrutura", "declaracao", "estrutura $0:\n    texto nome", "Define um tipo composto com campos."),
+    ("lista", "tipo", "lista $0 = []", "Cria uma lista dinâmica."),
+    ("sistema_criar_janela", "sistema_2d", 'sistema_criar_janela("$0", 320, 192, 2)', "Abre uma janela gráfica 2D (título, largura, altura, escala)."),
+    ("sistema_janela_ativa", "sistema_2d", "sistema_janela_ativa($0)", "Verifica se a janela 2D continua aberta."),
+    ("sistema_limpar_janela", "sistema_2d", "sistema_limpar_janela($0, 0x0F172A)", "Pinta toda a janela com uma cor hexadecimal."),
+    ("sistema_desenhar_retângulo", "sistema_2d", "sistema_desenhar_retângulo($0, 10, 10, 40, 40, 0xE5B94E)", "Desenha um retângulo preenchido na janela."),
+    ("sistema_mostrar_janela", "sistema_2d", "sistema_mostrar_janela($0)", "Atualiza o ecrã com o desenho atual."),
+    ("sistema_tecla_premida", "sistema_2d", "sistema_tecla_premida($0)", "Verifica se uma tecla (ex.: 32=Espaço, 37/39=Setas) está premida."),
+    ("sistema_esperar_milissegundos", "sistema_2d", "sistema_esperar_milissegundos($0)", "Pausa a execução em milissegundos (ex.: 16 para ~60 FPS)."),
+    ("sistema_tocar_som", "sistema_audio", "sistema_tocar_som($0, 120)", "Toca um som (frequência em Hz, duração em ms)."),
+]
+
+_CAT_LABEL = {
+    "palavra_chave": "palavra",
+    "tipo": "tipo",
+    "funcao_padrao": "função",
+    "sistema_2d": "sistema 2D",
+    "sistema_audio": "sistema som",
+    "estrutura_controlo": "bloco",
+    "declaracao": "modelo",
+    "simbolo": "local",
+    "diretiva_montagem": "diretiva",
+    "instrucao": "instrução",
+    "registo": "registo",
+}
+
+def _eh_contexto_montagem(codigo: str, linha: int) -> bool:
+    linhas = codigo.splitlines()
+    for ln in linhas[:8]:
+        m = re.match(r"^\\s*\\.n[íi]vel\\s+(0\\.[1-4]|1)\\b", ln)
+        if m:
+            return True
+    dentro_asm = False
+    for idx, ln in enumerate(linhas[: linha + 1]):
+        s = ln.strip().lower()
+        if s.startswith("montador_início") or s.startswith("montador_inicio"):
+            dentro_asm = True
+        elif s.startswith("montador_fim"):
+            dentro_asm = False
+    return dentro_asm
 
 def _web_sincronizar_codigo(codigo: str, versao: int) -> str:
     Path("/tmp/work/programa.luso").write_text(codigo, encoding="utf-8")
@@ -308,6 +406,47 @@ def _web_sincronizar_codigo(codigo: str, versao: int) -> str:
     return json.dumps(diags, ensure_ascii=False)
 
 def _web_completar(codigo: str, linha: int, coluna: int) -> str:
+    linhas = codigo.splitlines()
+    conteudo_linha = linhas[linha] if 0 <= linha < len(linhas) else ""
+    pref = ""
+    i = min(coluna, len(conteudo_linha))
+    while i > 0 and (conteudo_linha[i - 1].isalnum() or conteudo_linha[i - 1] in "_."):
+        i -= 1
+    pref = conteudo_linha[i:min(coluna, len(conteudo_linha))]
+    pref_norm = remover_diacriticos(pref).casefold()
+    em_montagem = _eh_contexto_montagem(codigo, linha)
+
+    candidatos = []
+    vistos = set()
+
+    def _adicionar(label: str, cat: str, snippet: str, detail: str, peso_base: int) -> None:
+        if label in vistos:
+            return
+        label_norm = remover_diacriticos(label).casefold()
+        if not pref_norm:
+            score = peso_base
+        elif label_norm.startswith(pref_norm):
+            score = peso_base
+        elif pref_norm in label_norm:
+            score = peso_base + 50
+        else:
+            return
+        vistos.add(label)
+        candidatos.append((
+            score,
+            len(label),
+            {
+                "label": label,
+                "categoria": _CAT_LABEL.get(cat, cat),
+                "snippet": snippet,
+                "detail": detail,
+            },
+        ))
+
+    if not em_montagem:
+        for label, cat, snip, desc in _SNIPPETS_INICIANTE:
+            _adicionar(label, cat, snip, desc, 0)
+
     _LSP.documentos[_DOC_URI] = codigo
     msgs = _LSP.processar_mensagem({
         "jsonrpc": "2.0",
@@ -318,10 +457,27 @@ def _web_completar(codigo: str, linha: int, coluna: int) -> str:
             "position": {"line": linha, "character": coluna},
         },
     })
-    itens = []
     if msgs and isinstance(msgs[0].get("result"), list):
-        itens = msgs[0]["result"][:12]
-    return json.dumps(itens, ensure_ascii=False)
+        for it in msgs[0]["result"]:
+            lbl = str(it.get("label", ""))
+            det = str(it.get("detail", ""))
+            if not em_montagem and ("[instrucao]" in det or "[registo]" in det):
+                continue
+            cat = "simbolo" if "[simbolo_documento]" in det else "palavra_chave"
+            desc = det.split("]", 1)[1].strip() if "]" in det else det
+            _adicionar(lbl, cat, lbl, desc, 10)
+
+    for entrada in _VOCAB.entradas.values():
+        if not em_montagem and entrada.categoria in {"instrucao", "registo", "diretiva_montagem"}:
+            continue
+        if em_montagem and entrada.categoria in {"palavra_chave", "tipo", "funcao_padrao"}:
+            continue
+        cat = "sistema_2d" if entrada.termo.startswith("sistema_") else entrada.categoria
+        peso = 15 if entrada.termo.startswith("sistema_") else 20
+        _adicionar(entrada.termo, cat, entrada.termo, entrada.descricao, peso)
+
+    candidatos.sort(key=lambda x: (x[0], x[1], x[2]["label"]))
+    return json.dumps([c[2] for c in candidatos[:14]], ensure_ascii=False)
 
 def _web_corrigir(codigo: str) -> str:
     return _VOCAB.corrigir_texto_completo(codigo)
@@ -358,25 +514,32 @@ def _web_executar_linha(codigo: str, linha_cmd: str) -> str:
 
 def _web_compilar_execucao(codigo: str) -> str:
     nivel = detetar_nivel_codigo(codigo)
+    saida_html = Path("/tmp/work/saida.html")
+    if saida_html.exists():
+        saida_html.unlink()
     if nivel in (2, 3):
         res_json = _web_executar_cli(codigo, ["compilar", "programa.luso", "formato", "executavel_web", "saida", "saida.html"])
         res = json.loads(res_json)
-        if res["rc"] == 0 and Path("/tmp/work/saida.html").is_file():
+        if res["rc"] == 0 and saida_html.is_file():
             res["modo"] = "html"
-            res["html"] = Path("/tmp/work/saida.html").read_text(encoding="utf-8")
+            res["html"] = saida_html.read_text(encoding="utf-8")
         else:
             res["modo"] = "erro"
         return json.dumps(res, ensure_ascii=False)
     res_json = _web_executar_cli(codigo, ["simular", "programa.luso", "com", "rastreio"])
     res = json.loads(res_json)
-    res["modo"] = "simular"
+    res["modo"] = "simular" if res["rc"] == 0 else "erro"
+    res["nivel"] = nivel
     return json.dumps(res, ensure_ascii=False)
 
 def _web_exportar_formato(codigo: str, formato: str, nome_saida: str) -> dict[str, object]:
+    p_saida = Path(nome_saida)
+    if p_saida.exists():
+        p_saida.unlink()
     res_json = _web_executar_cli(codigo, ["compilar", "programa.luso", "formato", formato, "saida", nome_saida])
     res = json.loads(res_json)
-    if res["rc"] == 0 and Path(nome_saida).is_file():
-        return {"ok": True, "bytes": Path(nome_saida).read_bytes(), "msg": res["stdout"]}
+    if res["rc"] == 0 and p_saida.is_file():
+        return {"ok": True, "bytes": p_saida.read_bytes(), "msg": res["stdout"]}
     return {"ok": False, "bytes": b"", "msg": res["stderr"] or res["stdout"]}
 
 _VERSAO_LUSO = obter_versao_pacote()
@@ -387,10 +550,12 @@ _VERSAO_LUSO = obter_versao_pacote()
       definirBotoesAtivos(true);
       elEstado.textContent = "Compilador LusoCódigo v" + versao + " e servidor de editor ativos";
       elEstado.classList.add("pronto");
+      definirSaidaEstado("Compilador pronto", "ok");
       await atualizarDiagnosticos();
     } catch (err) {
       elEstado.textContent = "Erro ao carregar compilador: " + (err && err.message ? err.message : String(err));
       elEstado.classList.add("erro");
+      definirSaidaEstado("Erro no motor", "erro");
     }
   }
 
@@ -428,26 +593,36 @@ _VERSAO_LUSO = obter_versao_pacote()
 
   async function executarPrograma() {
     if (!motorPronto) return;
+    definirSaidaEstado("A compilar...", "aviso");
     pyodide.globals.set("_arg_codigo", elTextarea.value);
     const raw = await pyodide.runPythonAsync("_web_compilar_execucao(_arg_codigo)");
     const res = JSON.parse(raw);
     if (res.modo === "html" && res.html) {
       ativarAba("execucao");
       elPreview.srcdoc = res.html;
+      definirSaidaEstado("✓ Executado (WebAssembly)", "ok");
       escreverConsola("[executar] Compilado para WebAssembly com sucesso.\n", false);
     } else if (res.modo === "simular") {
-      ativarAba("consola");
-      escreverConsola("$ lusocodigo simular programa.luso com rastreio\n" + (res.stdout || "") + (res.stderr || ""), false);
+      ativarAba("execucao");
+      const saidaSim = (res.stdout || "").trim();
+      mostrarCartaoPreview("Simulação concluída (Baixo Nível)", saidaSim || "Programa executado sem saída.", "#22c55e");
+      escreverConsola("$ lusocodigo simular programa.luso com rastreio\n" + saidaSim + "\n", true);
+      definirSaidaEstado("✓ Simulado", "ok");
     } else {
-      ativarAba("consola");
-      escreverConsola("$ lusocodigo compilar ...\n" + (res.stderr || res.stdout || "Erro ao compilar."), false);
-      mostrarAvisoPreview("Erro ao compilar", res.stderr || res.stdout || "Verifica o painel de diagnósticos.");
+      const errMsg = (res.stderr || res.stdout || "Erro ao compilar.").trim();
+      ativarAba("execucao");
+      mostrarCartaoPreview("Erro ao compilar", errMsg, "#f87171");
+      escreverConsola("$ lusocodigo compilar ...\n" + errMsg + "\n", false);
+      definirSaidaEstado("✗ Erro ao compilar", "erro");
     }
   }
 
-  async function correrComandoConsola(cmdTexto) {
+  async function correrComandoConsola(cmdTexto, limparAntes) {
     if (!motorPronto) return;
     ativarAba("consola");
+    if (limparAntes) {
+      elConsola.textContent = "";
+    }
     escreverConsola("$ lusocodigo " + cmdTexto.replace(/^lusocodigo\s+/, ""), false);
     pyodide.globals.set("_arg_codigo", elTextarea.value);
     pyodide.globals.set("_arg_cmd", cmdTexto);
@@ -455,12 +630,29 @@ _VERSAO_LUSO = obter_versao_pacote()
     const res = JSON.parse(raw);
     if (res.stdout) escreverConsola(res.stdout, false);
     if (res.stderr) escreverConsola(res.stderr, false);
+    if (res.rc === 0) {
+      definirSaidaEstado("✓ Concluído", "ok");
+    } else {
+      definirSaidaEstado("✗ Com erro", "erro");
+    }
+    return res;
   }
 
-  async function abrirSugestoes() {
+  function fecharSugestoes() {
+    elPopup.classList.remove("visivel");
+  }
+
+  async function abrirSugestoes(automatico) {
     if (!motorPronto) return;
     const pos = elTextarea.selectionStart;
     const antes = elTextarea.value.slice(0, pos);
+    const mPref = antes.match(/[A-Za-zÀ-ÿ0-9_.]+$/);
+    const pref = mPref ? mPref[0] : "";
+    if (automatico && pref.length < 2 && !pref.startsWith(".") && !pref.startsWith("sistema_")) {
+      fecharSugestoes();
+      return;
+    }
+
     const linhas = antes.split("\n");
     const linhaIdx = linhas.length - 1;
     const colIdx = linhas[linhaIdx].length;
@@ -471,39 +663,66 @@ _VERSAO_LUSO = obter_versao_pacote()
     sugestoesAtuais = JSON.parse(raw);
     idxSugestao = 0;
     if (!sugestoesAtuais.length) {
-      elPopup.classList.remove("visivel");
+      fecharSugestoes();
       return;
     }
     elPopup.innerHTML = sugestoesAtuais
       .map(function (it, i) {
         return (
           '<div class="sugestao-item' + (i === 0 ? " ativa" : "") + '" data-idx="' + i + '">' +
+          '<div class="sugestao-topo">' +
           '<span class="sugestao-nome">' + escaparHtml(it.label) + "</span>" +
+          '<span class="sugestao-cat">' + escaparHtml(it.categoria || "") + "</span>" +
+          "</div>" +
           '<span class="sugestao-detalhe">' + escaparHtml(it.detail || "") + "</span>" +
           "</div>"
         );
       })
       .join("");
-    elPopup.style.left = Math.min(colIdx * 8 + 16, 260) + "px";
-    elPopup.style.top = Math.min((linhaIdx + 1) * 22 + 12, 240) + "px";
+
+    const maxW = elSobreposicao ? elSobreposicao.clientWidth : 400;
+    const maxH = elSobreposicao ? elSobreposicao.clientHeight : 320;
+    const leftPx = Math.max(8, Math.min(colIdx * 8.4 + 16 - elTextarea.scrollLeft, maxW - 320));
+    const topPx = Math.max(8, Math.min((linhaIdx + 1) * 22 + 16 - elTextarea.scrollTop, maxH - 180));
+    elPopup.style.left = leftPx + "px";
+    elPopup.style.top = topPx + "px";
     elPopup.classList.add("visivel");
+  }
+
+  function inserirTextoComCursor(textoBruto, substituirPrefixo) {
+    const pos = elTextarea.selectionStart;
+    const fimSel = elTextarea.selectionEnd;
+    const val = elTextarea.value;
+    const antes = val.slice(0, pos);
+
+    let ini = pos;
+    if (substituirPrefixo) {
+      const m = antes.match(/[A-Za-zÀ-ÿ0-9_.]+$/);
+      if (m) ini = pos - m[0].length;
+    }
+
+    const iniLinha = val.lastIndexOf("\n", ini - 1) + 1;
+    const indentMatch = val.slice(iniLinha, ini).match(/^\s*/);
+    const indent = indentMatch ? indentMatch[0] : "";
+    const comIndent = textoBruto.replace(/\n/g, "\n" + indent);
+
+    const marcador = "$0";
+    const idxCursor = comIndent.indexOf(marcador);
+    const textoFinal = idxCursor >= 0 ? comIndent.replace(marcador, "") : comIndent;
+    const novaPos = ini + (idxCursor >= 0 ? idxCursor : textoFinal.length);
+
+    elTextarea.value = val.slice(0, ini) + textoFinal + val.slice(fimSel);
+    elTextarea.selectionStart = elTextarea.selectionEnd = novaPos;
+    fecharSugestoes();
+    atualizarRealceELinhas();
+    atualizarDiagnosticos();
+    elTextarea.focus();
   }
 
   function aplicarSugestao(idx) {
     const item = sugestoesAtuais[idx];
     if (!item) return;
-    const pos = elTextarea.selectionStart;
-    const val = elTextarea.value;
-    const antes = val.slice(0, pos);
-    const m = antes.match(/[A-Za-zÀ-ÿ0-9_.]+$/);
-    const ini = m ? pos - m[0].length : pos;
-    const inserir = item.insertText || item.label;
-    elTextarea.value = val.slice(0, ini) + inserir + val.slice(pos);
-    elTextarea.selectionStart = elTextarea.selectionEnd = ini + inserir.length;
-    elPopup.classList.remove("visivel");
-    atualizarRealceELinhas();
-    atualizarDiagnosticos();
-    elTextarea.focus();
+    inserirTextoComCursor(item.snippet || item.label, true);
   }
 
   function descarregarFicheiro(nome, conteudo, tipoMime) {
@@ -521,9 +740,17 @@ _VERSAO_LUSO = obter_versao_pacote()
   elTextarea.addEventListener("input", function () {
     atualizarRealceELinhas();
     clearTimeout(diagTimer);
-    diagTimer = setTimeout(atualizarDiagnosticos, 380);
+    diagTimer = setTimeout(atualizarDiagnosticos, 350);
+    clearTimeout(sugTimer);
+    sugTimer = setTimeout(function () { abrirSugestoes(true); }, 110);
   });
   elTextarea.addEventListener("scroll", sincronizarScroll);
+
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest(".editor-sobreposicao") && !ev.target.closest("#btn-sugestoes")) {
+      fecharSugestoes();
+    }
+  });
 
   elTextarea.addEventListener("keydown", function (ev) {
     if (elPopup.classList.contains("visivel")) {
@@ -549,14 +776,15 @@ _VERSAO_LUSO = obter_versao_pacote()
         return;
       }
       if (ev.key === "Escape") {
-        elPopup.classList.remove("visivel");
+        ev.preventDefault();
+        fecharSugestoes();
         return;
       }
     }
 
     if (ev.ctrlKey && ev.code === "Space") {
       ev.preventDefault();
-      abrirSugestoes();
+      abrirSugestoes(false);
       return;
     }
     if (ev.ctrlKey && ev.key === "Enter") {
@@ -564,19 +792,50 @@ _VERSAO_LUSO = obter_versao_pacote()
       executarPrograma();
       return;
     }
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      const pos = elTextarea.selectionStart;
+      const val = elTextarea.value;
+      const iniLinha = val.lastIndexOf("\n", pos - 1) + 1;
+      const linhaAtual = val.slice(iniLinha, pos);
+      const indentMatch = linhaAtual.match(/^\s*/);
+      let indent = indentMatch ? indentMatch[0] : "";
+      if (linhaAtual.trimEnd().endsWith(":")) {
+        indent += "    ";
+      }
+      elTextarea.value = val.slice(0, pos) + "\n" + indent + val.slice(elTextarea.selectionEnd);
+      elTextarea.selectionStart = elTextarea.selectionEnd = pos + 1 + indent.length;
+      atualizarRealceELinhas();
+      return;
+    }
     if (ev.key === "Tab") {
       ev.preventDefault();
       const s = elTextarea.selectionStart;
       const e = elTextarea.selectionEnd;
-      elTextarea.value = elTextarea.value.slice(0, s) + "    " + elTextarea.value.slice(e);
-      elTextarea.selectionStart = elTextarea.selectionEnd = s + 4;
-      atualizarRealceELinhas();
+      if (ev.shiftKey) {
+        const iniLinha = elTextarea.value.lastIndexOf("\n", s - 1) + 1;
+        const prefixoLinha = elTextarea.value.slice(iniLinha, iniLinha + 4);
+        const rem = prefixoLinha.match(/^ {1,4}/);
+        if (rem) {
+          const n = rem[0].length;
+          elTextarea.value = elTextarea.value.slice(0, iniLinha) + elTextarea.value.slice(iniLinha + n);
+          elTextarea.selectionStart = elTextarea.selectionEnd = Math.max(iniLinha, s - n);
+          atualizarRealceELinhas();
+        }
+      } else {
+        elTextarea.value = elTextarea.value.slice(0, s) + "    " + elTextarea.value.slice(e);
+        elTextarea.selectionStart = elTextarea.selectionEnd = s + 4;
+        atualizarRealceELinhas();
+      }
     }
   });
 
-  elPopup.addEventListener("click", function (ev) {
+  elPopup.addEventListener("mousedown", function (ev) {
     const item = ev.target.closest(".sugestao-item");
-    if (item) aplicarSugestao(Number(item.getAttribute("data-idx")));
+    if (item) {
+      ev.preventDefault();
+      aplicarSugestao(Number(item.getAttribute("data-idx")));
+    }
   });
 
   elDiags.addEventListener("click", async function (ev) {
@@ -585,7 +844,15 @@ _VERSAO_LUSO = obter_versao_pacote()
       elTextarea.value = await pyodide.runPythonAsync("_web_corrigir(_arg_codigo)");
       atualizarRealceELinhas();
       await atualizarDiagnosticos();
+      definirSaidaEstado("✓ Acentuação corrigida", "ok");
     }
+  });
+
+  document.querySelectorAll("[data-inserir-bloco]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const bloco = btn.getAttribute("data-inserir-bloco") || "";
+      inserirTextoComCursor(bloco, false);
+    });
   });
 
   elExemplo.addEventListener("change", function () {
@@ -593,33 +860,61 @@ _VERSAO_LUSO = obter_versao_pacote()
     if (EXEMPLOS[chave]) {
       elTextarea.value = EXEMPLOS[chave];
       elNome.value = chave + ".luso";
+      fecharSugestoes();
       atualizarRealceELinhas();
       atualizarDiagnosticos();
+      mostrarCartaoPreview("Exemplo carregado", "Clica em ▶ Executar para correr " + elNome.value + ".", "#38bdf8");
+      definirSaidaEstado("Pronto", "");
     }
   });
 
+  btnNovo.addEventListener("click", function () {
+    elTextarea.value = `; Novo programa em LusoCódigo (Nível 3)\n\nfunção principal devolve inteiro_64:\n    escrever_linha("Olá!")\n    devolver 0\n`;
+    elNome.value = "meu_programa.luso";
+    fecharSugestoes();
+    atualizarRealceELinhas();
+    atualizarDiagnosticos();
+    mostrarCartaoPreview("Novo ficheiro", "Escreve o teu código e clica em ▶ Executar.", "#38bdf8");
+    definirSaidaEstado("Pronto", "");
+    elTextarea.focus();
+  });
+
   btnExecutar.addEventListener("click", executarPrograma);
-  btnVerificar.addEventListener("click", function () { correrComandoConsola("verificar programa.luso"); });
-  btnRaiox.addEventListener("click", function () { correrComandoConsola("inspecionar programa.luso com visual"); });
+  btnVerificar.addEventListener("click", async function () {
+    await atualizarDiagnosticos();
+    await correrComandoConsola("verificar programa.luso", true);
+  });
+  btnRaiox.addEventListener("click", function () {
+    correrComandoConsola("inspecionar programa.luso com visual", true);
+  });
+  btnSugestoes.addEventListener("click", function () {
+    elTextarea.focus();
+    abrirSugestoes(false);
+  });
   btnCorrigir.addEventListener("click", async function () {
     if (!motorPronto) return;
-    pyodide.globals.set("_arg_codigo", elTextarea.value);
-    elTextarea.value = await pyodide.runPythonAsync("_web_corrigir(_arg_codigo)");
+    const antes = elTextarea.value;
+    pyodide.globals.set("_arg_codigo", antes);
+    const depois = await pyodide.runPythonAsync("_web_corrigir(_arg_codigo)");
+    elTextarea.value = depois;
     atualizarRealceELinhas();
     await atualizarDiagnosticos();
+    definirSaidaEstado(depois !== antes ? "✓ Código corrigido" : "✓ Já está correto", "ok");
   });
 
   selTraduzir.addEventListener("change", function () {
     const nivel = selTraduzir.value;
     selTraduzir.value = "";
     if (!nivel) return;
-    correrComandoConsola("traduzir programa.luso para nivel " + nivel);
+    const extras = (nivel === "0.4" || nivel === "1") ? " com preposicoes" : "";
+    correrComandoConsola("traduzir programa.luso para nivel " + nivel + extras, true);
   });
 
   btnGuardar.addEventListener("click", function () {
     let nome = (elNome.value || "meu_programa.luso").trim();
     if (!nome.endsWith(".luso")) nome += ".luso";
     descarregarFicheiro(nome, elTextarea.value, "text/plain;charset=utf-8");
+    definirSaidaEstado("✓ Guardado: " + nome, "ok");
   });
 
   selExportar.addEventListener("change", async function () {
@@ -629,6 +924,7 @@ _VERSAO_LUSO = obter_versao_pacote()
     const base = (elNome.value || "meu_programa").replace(/\.luso$/i, "");
     const ext = formato === "executavel_web" ? ".html" : formato === "executavel_windows" ? ".exe" : "";
     const saida = "/tmp/work/" + base + ext;
+    definirSaidaEstado("A exportar...", "aviso");
     pyodide.globals.set("_arg_codigo", elTextarea.value);
     pyodide.globals.set("_arg_fmt", formato);
     pyodide.globals.set("_arg_saida", saida);
@@ -638,9 +934,11 @@ _VERSAO_LUSO = obter_versao_pacote()
     if (res.ok) {
       const dados = res.bytes instanceof Uint8Array ? res.bytes : new Uint8Array(res.bytes);
       descarregarFicheiro(base + ext, dados, "application/octet-stream");
+      definirSaidaEstado("✓ Exportado: " + base + ext, "ok");
     } else {
       ativarAba("consola");
-      escreverConsola("Erro ao exportar: " + res.msg, false);
+      escreverConsola("Erro ao exportar: " + res.msg + "\n", true);
+      definirSaidaEstado("✗ Erro ao exportar", "erro");
     }
   });
 
@@ -680,17 +978,21 @@ _VERSAO_LUSO = obter_versao_pacote()
 
   abaExecucao.addEventListener("click", function () { ativarAba("execucao"); });
   abaConsola.addEventListener("click", function () { ativarAba("consola"); });
+  abaGuia.addEventListener("click", function () { ativarAba("guia"); });
+
   btnLimparSaida.addEventListener("click", function () {
     if (painelConsola.classList.contains("ativa")) {
       elConsola.textContent = "";
     } else {
-      mostrarAvisoPreview("Saída limpa", "Clica em Executar para correr o programa.");
+      ativarAba("execucao");
+      mostrarCartaoPreview("Saída limpa", "Clica em ▶ Executar para correr o programa.", "#38bdf8");
     }
+    definirSaidaEstado("Pronto", "");
   });
 
   document.querySelectorAll("[data-cmd]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      correrComandoConsola(btn.getAttribute("data-cmd"));
+      correrComandoConsola(btn.getAttribute("data-cmd"), false);
     });
   });
 
@@ -699,7 +1001,7 @@ _VERSAO_LUSO = obter_versao_pacote()
     const cmd = elConsolaInput.value.trim();
     if (!cmd) return;
     elConsolaInput.value = "";
-    correrComandoConsola(cmd);
+    correrComandoConsola(cmd, false);
   });
 
   async function carregarGaleriaComunidade() {
@@ -756,7 +1058,7 @@ _VERSAO_LUSO = obter_versao_pacote()
 
   elTextarea.value = EXEMPLOS.ola_mundo;
   atualizarRealceELinhas();
-  mostrarAvisoPreview("Pronto", "Clica em ▶ Executar para correr o programa no navegador.");
+  mostrarCartaoPreview("Pronto", "Clica em ▶ Executar para correr o programa no navegador.", "#38bdf8");
 
   const qs = new URLSearchParams(window.location.search);
   const comParam = qs.get("comunidade");
