@@ -1,10 +1,10 @@
 # LusoCódigo (`.luso`)
 
-> Aprende a programar em Português — do primeiro código ao coração do computador. Compilador multinível pedagógico em LusoCódigo (linguagem 100% Português, Níveis 0.1 a 3), com tabelas externas de arquiteturas e zero dependências externas em tempo de execução.
+> Aprende a programar em Português — do código simples ao funcionamento real do computador. Compilador multinível pedagógico em LusoCódigo (linguagem 100% Português, Níveis 0.1 a 3), com tabelas externas de arquiteturas e zero dependências externas em tempo de execução.
 
-O LusoCódigo destina-se a falantes nativos de Português (em todo o espaço lusófono) que querem aprender como um computador funciona por dentro e programar em Português sem a barreira inicial do inglês técnico.
+O LusoCódigo destina-se a quem fala Português e quer aprender a programar e perceber como o computador funciona por dentro sem a barreira inicial do inglês técnico.
 
-- **Estado atual:** versão `0.4.2` (pré-lançamento experimental público, com referências `fraco` seguras, listas genéricas tipadas `lista[Tipo]`, chamadas `sistema_*` multiplataforma com relógio real e encerramento limpo de áudio, compiladores autónomos sem Python e WebAssembly `executavel_web`; à procura de utilizadores piloto, professores e revisores técnicos para auditoria e amadurecimento rumo à versão `1.0.0`).
+- **Estado atual:** versão `0.4.2` (pré-lançamento experimental público, com referências `fraco` seguras, listas genéricas tipadas `lista[Tipo]`, chamadas `sistema_*` multiplataforma com relógio real e áudio limpo, compiladores autónomos sem Python e WebAssembly `executavel_web`; aberto a utilizadores, professores e revisores técnicos para testar e ajudar a evoluir até à versão `1.0.0`).
 - **Licença:** MIT (código aberto e gratuito).
 - **Requisitos:** executáveis autónomos (sem Python) em Windows, Linux e macOS, ou pacote Python `>= 3.12` (zero dependências externas em tempo de execução).
 - **Instalação rápida:** download direto em https://lusocodigo.org/transferencias/ ou `python -m pip install lusocodigo` (PyPI).
@@ -17,11 +17,12 @@ O LusoCódigo destina-se a falantes nativos de Português (em todo o espaço lus
 
 ## Páginas Principais do Site
 
-- [Página Inicial](https://lusocodigo.org/): Visão geral do compilador, explorador interativo dos 7 níveis e comandos da consola em Português controlado.
-- [Começar do Zero](https://lusocodigo.org/comecar/): Guia passo a passo para iniciantes absolutos (instalar Python, `pip install lusocodigo`, extensão de editor e primeiro programa `ola.luso`).
-- [Transferências e Versões](https://lusocodigo.org/transferencias/): Descarga direta dos pacotes `.whl`, `.tar.gz` e da extensão `.vsix` para VS Code e Antigravity IDE.
+- [Página Inicial](https://lusocodigo.org/): Visão geral do compilador, jogo 2D em WebAssembly, explorador interativo dos 7 níveis e comandos da consola.
+- [Começar do Zero](https://lusocodigo.org/comecar/): Guia passo a passo para iniciantes (download direto sem Python ou `pip install lusocodigo`, extensão de editor e primeiro programa `ola.luso`).
+- [Transferências e Versões](https://lusocodigo.org/transferencias/): Download direto do compilador autónomo (Windows, Linux, macOS), pacotes `.whl`/`.tar.gz` e extensão `.vsix`.
 - [Os 7 Níveis e Arquiteturas](https://lusocodigo.org/niveis/): Tabela comparativa dos níveis `0.1` a `3`, arquiteturas, formatos e ferramentas (`simular`, `inspecionar`, `traduzir`, `desmontar`, `corrigir`).
-- [Visão Institucional e Sustentabilidade](https://lusocodigo.org/institucional/): Missão lusófona, transparência sobre a origem autodidata com apoio de Inteligência Artificial e plano de sustentabilidade.
+- [Programas Web](https://lusocodigo.org/programas/): Jogos e exemplos em `.luso` compilados para WebAssembly e instaladores locais sem Python.
+- [Visão do Projeto e Sustentabilidade](https://lusocodigo.org/institucional/): Objetivo do projeto, transparência sobre a origem com apoio de Inteligência Artificial e plano de sustentabilidade.
 
 ## Repositório, Pacote e Documentação Técnica
 
