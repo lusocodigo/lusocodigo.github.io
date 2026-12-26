@@ -19,6 +19,7 @@ O LusoCódigo nasceu da ideia de ter uma linguagem totalmente em Português, sem
 
 - [Página Inicial](https://lusocodigo.org/): Visão geral do compilador, jogo 2D em WebAssembly, explorador interativo dos 7 níveis e comandos da consola.
 - [Começar do Zero](https://lusocodigo.org/comecar/): Guia passo a passo para iniciantes (download direto sem Python ou `pip install lusocodigo`, extensão de editor e primeiro programa `ola.luso`).
+- [Editor Online e Consola](https://lusocodigo.org/editor/): Escreve, verifica, corrige e executa programas `.luso` no navegador sem instalar nada, com partilha comunitária em `lusocodigo/o-meu-primeiro-programa`.
 - [Transferências e Versões](https://lusocodigo.org/transferencias/): Download direto do compilador autónomo (Windows, Linux, macOS), pacotes `.whl`/`.tar.gz` e extensão `.vsix`.
 - [Os 7 Níveis e Arquiteturas](https://lusocodigo.org/niveis/): Tabela comparativa dos níveis `0.1` a `3`, arquiteturas, formatos e ferramentas (`simular`, `inspecionar`, `traduzir`, `desmontar`, `corrigir`).
 - [Programas Web](https://lusocodigo.org/programas/): Jogos e exemplos em `.luso` compilados para WebAssembly e instaladores locais sem Python.

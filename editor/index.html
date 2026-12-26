@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor Online e Consola — LusoCódigo (.luso)</title>
+  <meta name="description" content="Escreve, verifica, corrige e executa programas em LusoCódigo (linguagem 100% Português) diretamente no navegador, sem instalar nada." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261225" />
+  <link rel="stylesheet" href="./editor.css?v=20261226" />
+</head>
+<body>
+  <header class="topo">
+    <div class="container nav">
+      <a class="marca" href="/">
+        <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+        <span class="marca-texto">LusoCódigo <span class="marca-ext">(.luso)</span></span>
+      </a>
+      <button id="menu-btn" class="menu-btn" type="button" aria-label="Abrir navegação" aria-expanded="false">☰</button>
+      <nav id="nav-links" class="nav-links">
+        <a href="/">Início</a>
+        <a href="/comecar/">Começar</a>
+        <a class="ativo" href="/editor/">Editor</a>
+        <a href="/transferencias/">Transferências</a>
+        <a href="/niveis/">Níveis</a>
+        <a href="/programas/">Programas</a>
+        <a href="/institucional/">Sobre</a>
+        <a class="nav-cta" href="https://github.com/lusocodigo">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="editor-hero">
+      <div class="container">
+        <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Compilador e Servidor de Editor no Navegador · Sem Instalação</span>
+        <h1>Escreve e executa o teu primeiro programa em Português</h1>
+        <p class="subtitulo" style="margin:0;">
+          Testa o LusoCódigo diretamente no navegador sem instalar nada. Podes escrever código, usar a consola, guardar o ficheiro no teu computador ou partilhar no repositório comunitário com o teu login do GitHub.
+        </p>
+        <div class="editor-barra-estado">
+          <div id="estado-motor" class="estado-pill">A carregar compilador LusoCódigo no navegador...</div>
+          <div style="font-size:0.83rem;color:var(--texto-suave);">
+            Atalhos: <code>Ctrl+Enter</code> executar · <code>Ctrl+Espaço</code> sugestões · <code>Tab</code> indentar
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px;border-top:none;">
+      <div class="container">
+        <div class="editor-workspace">
+          <div class="painel-editor">
+            <div class="barra-ferramentas">
+              <select id="select-exemplo" aria-label="Escolher exemplo">
+                <option value="ola_mundo">Exemplo: Olá, Mundo (Nível 3)</option>
+                <option value="funcao_ciclo">Exemplo: Funções e Lista (Nível 3)</option>
+                <option value="janela_2d_som">Exemplo: Janela 2D e Som (Nível 3)</option>
+                <option value="nivel2_fatorial">Exemplo: Fatorial (Nível 2)</option>
+                <option value="nivel1_soma">Exemplo: Soma Portátil (Nível 1)</option>
+                <option value="nivel04_soma">Exemplo: Montagem Luso (Nível 0.4)</option>
+              </select>
+              <input id="nome-ficheiro" type="text" value="meu_programa.luso" aria-label="Nome do ficheiro" />
+              <button id="btn-executar" class="btn-ed btn-ed-executar" type="button" disabled>▶ Executar</button>
+              <button id="btn-verificar" class="btn-ed" type="button" disabled>Verificar</button>
+              <button id="btn-corrigir" class="btn-ed" type="button" disabled>Corrigir</button>
+              <button id="btn-raiox" class="btn-ed" type="button" disabled>Raio-X</button>
+              <select id="select-traduzir" aria-label="Traduzir para nível" disabled>
+                <option value="">Traduzir...</option>
+                <option value="2">Para Nível 2</option>
+                <option value="1">Para Nível 1</option>
+                <option value="0.4">Para Nível 0.4</option>
+                <option value="0.3">Para Nível 0.3</option>
+                <option value="0.2">Para Nível 0.2</option>
+                <option value="0.1">Para Nível 0.1</option>
+              </select>
+              <button id="btn-guardar" class="btn-ed" type="button">Guardar .luso</button>
+              <select id="select-exportar" aria-label="Exportar compilado" disabled>
+                <option value="">Exportar...</option>
+                <option value="executavel_web">HTML WebAssembly (.html)</option>
+                <option value="executavel_windows">Windows (.exe)</option>
+                <option value="executavel_linux">Linux (ELF64)</option>
+                <option value="executavel_macos">macOS (Mach-O)</option>
+              </select>
+              <button id="btn-partilhar" class="btn-ed btn-ed-partilhar" type="button" disabled>Partilhar no GitHub</button>
+            </div>
+
+            <div class="codigo-wrap">
+              <div id="num-linhas" class="num-linhas" aria-hidden="true">1</div>
+              <div class="editor-sobreposicao">
+                <pre id="editor-realce" class="editor-realce" aria-hidden="true"></pre>
+                <textarea id="editor-texto" class="editor-texto" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editor de código LusoCódigo"></textarea>
+                <div id="popup-sugestoes" class="popup-sugestoes" role="listbox" aria-label="Sugestões"></div>
+              </div>
+            </div>
+
+            <div id="painel-diagnosticos" class="painel-diagnosticos">
+              <span class="diag-ok">Servidor de editor pronto a analisar o código.</span>
+            </div>
+          </div>
+
+          <div class="painel-saida">
+            <div class="abas-saida">
+              <div class="abas-grupo" role="tablist">
+                <button id="aba-execucao" class="aba-btn ativa" type="button" role="tab" aria-selected="true">Execução</button>
+                <button id="aba-consola" class="aba-btn" type="button" role="tab" aria-selected="false">Consola LusoCódigo</button>
+              </div>
+              <button id="btn-limpar-saida" class="btn-ed" type="button">Limpar</button>
+            </div>
+
+            <div id="painel-execucao" class="conteudo-aba ativa">
+              <iframe id="preview-execucao" title="Execução do programa LusoCódigo" sandbox="allow-scripts"></iframe>
+            </div>
+
+            <div id="painel-consola" class="conteudo-aba">
+              <pre id="consola-saida" class="consola-saida">Consola LusoCódigo no navegador.
+Podes correr qualquer comando usando o ficheiro atual (programa.luso).
+Exemplo: inspecionar programa.luso com visual
+</pre>
+              <div class="consola-atalhos">
+                <button class="btn-ed" type="button" data-cmd="ajuda">ajuda</button>
+                <button class="btn-ed" type="button" data-cmd="verificar programa.luso">verificar</button>
+                <button class="btn-ed" type="button" data-cmd="inspecionar programa.luso com visual">inspecionar</button>
+                <button class="btn-ed" type="button" data-cmd="simular programa.luso com rastreio">simular</button>
+              </div>
+              <form id="form-consola" class="consola-entrada">
+                <span>lusocodigo &gt;</span>
+                <input id="consola-input" type="text" placeholder="Escreve um comando (ex.: ajuda, verificar programa.luso)..." autocomplete="off" />
+                <button class="btn-ed" type="submit">Correr</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comunidade">
+      <div class="container">
+        <div class="cabecalho-seccao">
+          <span class="kicker">Galeria da Comunidade</span>
+          <h2>Programas partilhados em <code>o-meu-primeiro-programa</code></h2>
+          <p class="subtitulo">
+            Todos os programas abaixo foram escritos por utilizadores e validados automaticamente com <code>lusocodigo verificar</code>. Clica em <strong>Abrir no Editor</strong> para testar ou modificar qualquer um.
+          </p>
+        </div>
+        <div id="grelha-comunidade" class="grelha-3">
+          <article class="cartao">
+            <h3>A carregar programas...</h3>
+            <p>A ligar ao repositório comunitário no GitHub.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-partilhar" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-partilhar">
+    <div class="modal-caixa">
+      <h3 id="titulo-modal-partilhar">Partilhar programa no GitHub</h3>
+      <p style="margin:0;color:var(--texto-suave);font-size:0.88rem;">
+        O programa é verificado aqui primeiro e enviado para o formulário do repositório <code>lusocodigo/o-meu-primeiro-programa</code>. Só precisas do teu login do GitHub: o fluxo automático aprova e publica se não houver erros.
+      </p>
+      <div class="modal-campo">
+        <label for="partilhar-nome">Nome do programa (sem espaços)</label>
+        <input id="partilhar-nome" type="text" value="meu_programa" />
+      </div>
+      <div class="modal-campo">
+        <label for="partilhar-desc">Descrição curta</label>
+        <input id="partilhar-desc" type="text" placeholder="Ex.: Calcula a tabuada em LusoCódigo" />
+      </div>
+      <div id="modal-estado" class="modal-estado"></div>
+      <div class="acoes" style="justify-content:flex-end;margin-top:16px;">
+        <button id="btn-fechar-modal" class="btn-ed" type="button">Cancelar</button>
+        <button id="btn-confirmar-partilha" class="btn-ed btn-ed-executar" type="button">Verificar e Abrir GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="marca" href="/" style="margin-bottom:10px;">
+            <img src="../assets/logotipo_lusocodigo.png" alt="Brasão LusoCódigo" />
+            <span class="marca-texto">LusoCódigo</span>
+          </a>
+          <p style="margin:0; max-width:340px;">
+            Aprende a programar em Português — do teu primeiro «Olá, Mundo!» à arquitetura real do processador, em código aberto.
+          </p>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul class="rodape-links">
+            <li><a href="/comecar/">Começar</a></li>
+            <li><a href="/editor/">Editor</a></li>
+            <li><a href="/transferencias/">Transferências</a></li>
+            <li><a href="/niveis/">Níveis e Arquiteturas</a></li>
+            <li><a href="/programas/">Programas</a></li>
+            <li><a href="/institucional/">Sobre o Projeto</a></li>
+            <li><a href="https://github.com/lusocodigo">GitHub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contacto Oficial</h4>
+          <ul class="rodape-links">
+            <li>Geral e parcerias: <a href="mailto:geral@lusocodigo.org">geral@lusocodigo.org</a></li>
+            <li>Segurança: <a href="mailto:seguranca@lusocodigo.org">seguranca@lusocodigo.org</a></li>
+            <li>Domínio principal: <a href="https://lusocodigo.org">lusocodigo.org</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="rodape-base">
+        <span>Distribuído sob a <strong>Licença MIT</strong> · Python &gt;= 3.12</span>
+        <span>LusoCódigo · Código Aberto</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+  <script src="./editor.js?v=20261226"></script>
+  <script data-goatcounter="https://lusocodigo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
