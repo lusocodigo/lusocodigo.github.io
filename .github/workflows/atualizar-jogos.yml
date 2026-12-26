@@ -28,17 +28,29 @@ jobs:
 
       - name: Compilar Super Mário Luso 2D (WebAssembly e Android APK) e atualizar runtime do Editor
         run: |
-          lusocodigo compilar /tmp/programas-exemplo/jogos/super_mario_luso/super_mario_luso_2d.luso formato executavel_web saida jogos/super-mario-luso/index.html
           python - << 'PY'
           from pathlib import Path
-          import zipfile
+          import hashlib, json, zipfile
           from lusocodigo.nucleo.nivel3.tradutor_n3 import traduzir_nivel3_para_nivel2
           from lusocodigo.nucleo.nivel2.sintatico_n2 import analisar_nivel2
           from lusocodigo.nucleo.nivel2.gerador_wasm import compilar_programa_n2_para_wasm
+          from lusocodigo.empacotadores.executavel_web import empacotar_html_web, gravar_modulo_web
           from lusocodigo.empacotadores.executavel_android import gravar_executavel_android
 
+          url_atualizacao = "https://lusocodigo.org/jogos/super-mario-luso/"
+          fonte = Path("/tmp/programas-exemplo/jogos/super_mario_luso/super_mario_luso_2d.luso")
+          cod_n2 = traduzir_nivel3_para_nivel2(fonte.read_text(encoding="utf-8"), alvo_so="web", diretorio_base=fonte.parent)
+          wasm = compilar_programa_n2_para_wasm(analisar_nivel2(cod_n2))
+          versao = hashlib.sha256(wasm).hexdigest()[:16]
+
+          gravar_modulo_web(wasm, Path("jogos/super-mario-luso/super_mario_luso.wasm"))
+          Path("jogos/super-mario-luso/versao.json").write_text(
+              json.dumps({"versao": versao, "wasm": "super_mario_luso.wasm"}, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
           p = Path("jogos/super-mario-luso/index.html")
-          txt = p.read_text(encoding="utf-8")
+          txt = empacotar_html_web(wasm, titulo="Super Mario Luso 2D", url_atualizacao=url_atualizacao, versao_wasm=versao)
           txt = txt.replace(
               "<title>Super Mario Luso 2D</title>",
               '<title>Super Mário Luso 2D — LusoCódigo (.luso)</title>\n  <link rel="icon" type="image/png" href="../../favicon.png" />\n  <link rel="manifest" href="./manifest.json" />\n  <meta name="theme-color" content="#0f172a" />\n  <link rel="apple-touch-icon" href="./icon-192.png" />',
@@ -49,11 +61,9 @@ jobs:
           )
           txt = txt.replace(
               '<header>\n    <h1>Super Mario Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>\n  </header>',
-              '<header>\n    <a class="link-topo" href="/programas/">← Programas</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>\n    <button id="btn-instalar-pwa" type="button" style="display:none;background:#2563eb;">Instalar App</button>\n    <a class="link-topo" href="/programas/#instalar">Instalar / APK</a>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
+              '<header>\n    <a class="link-topo" href="/programas/">← Programas</a>\n    <h1>Super Mário Luso 2D</h1>\n    <button id="btn-reiniciar" type="button">Reiniciar</button>\n    <button id="btn-controlos" type="button" style="display:none;background:#334155;">Controlos</button>\n    <button id="btn-rodar-ecra" type="button" style="display:none;background:#1e293b;border:1px solid #475569;" title="Rodar ecrã">&#x27F3;</button>\n    <button id="btn-atualizar" type="button" style="display:none;background:#0284c7;">Atualizar</button>\n    <button id="btn-instalar-pwa" type="button" style="display:none;background:#2563eb;">Instalar App</button>\n    <a class="link-topo" href="/programas/#instalar">Instalar / APK</a>\n    <a class="link-topo" href="https://github.com/lusocodigo/programas-exemplo/blob/main/jogos/super_mario_luso/super_mario_luso_2d.luso" target="_blank" rel="noopener">Ver código .luso</a>\n  </header>',
           )
-          pwa_js = """      arrancar();
-
-      if ("serviceWorker" in navigator) {
+          pwa_js = """      if ("serviceWorker" in navigator) {
         navigator.serviceWorker.register("./sw.js").catch(function () {});
       }
       var eventoInstalacaoPwa = null;
@@ -76,12 +86,9 @@ jobs:
         });
       }
     })();"""
-          txt = txt.replace("      arrancar();\n    })();", pwa_js)
+          txt = txt.replace("    })();", pwa_js)
           p.write_text(txt, encoding="utf-8")
 
-          fonte = Path("/tmp/programas-exemplo/jogos/super_mario_luso/super_mario_luso_2d.luso")
-          cod_n2 = traduzir_nivel3_para_nivel2(fonte.read_text(encoding="utf-8"), alvo_so="web", diretorio_base=fonte.parent)
-          wasm = compilar_programa_n2_para_wasm(analisar_nivel2(cod_n2))
           gravar_executavel_android(
               wasm,
               Path("jogos/super-mario-luso/downloads/super_mario_luso_android.apk"),
@@ -90,6 +97,7 @@ jobs:
               caminho_icone=Path("jogos/super-mario-luso/downloads/mario_luso.png"),
               caminho_icone_fundo=Path("jogos/super-mario-luso/downloads/mario_luso_bg.png"),
               caminho_icone_frente=Path("jogos/super-mario-luso/downloads/mario_luso_fg.png"),
+              url_atualizacao=url_atualizacao,
           )
 
           src = Path("/tmp/lusocodigo/fonte/lusocodigo")
@@ -107,7 +115,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jogos/super-mario-luso/index.html jogos/super-mario-luso/downloads/super_mario_luso_android.apk editor/lusocodigo_runtime.zip
+          git add jogos/super-mario-luso/index.html jogos/super-mario-luso/super_mario_luso.wasm jogos/super-mario-luso/versao.json jogos/super-mario-luso/downloads/super_mario_luso_android.apk editor/lusocodigo_runtime.zip
           if git diff --cached --quiet; then
             echo "Sem alterações no jogo compilado."
           else

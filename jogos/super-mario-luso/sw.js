@@ -1,10 +1,11 @@
-const CACHE_NOME = "mario-luso-v1";
+const CACHE_NOME = "mario-luso-v2";
 const FICHEIROS_ESSENCIAIS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./super_mario_luso.wasm"
 ];
 
 self.addEventListener("install", (evento) => {
@@ -27,6 +28,11 @@ self.addEventListener("activate", (evento) => {
 
 self.addEventListener("fetch", (evento) => {
   if (evento.request.method !== "GET") return;
+  const url = new URL(evento.request.url);
+  if (url.pathname.endsWith("/versao.json")) {
+    evento.respondWith(fetch(evento.request, { cache: "no-store" }));
+    return;
+  }
   evento.respondWith(
     fetch(evento.request)
       .then((resposta) => {
