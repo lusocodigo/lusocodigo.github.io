@@ -85,7 +85,7 @@ jobs:
           gravar_executavel_android(
               wasm,
               Path("jogos/super-mario-luso/downloads/super_mario_luso_android.apk"),
-              titulo="Super Mário Luso 2D",
+              titulo="Mário Luso",
               pacote="org.lusocodigo.app.super_mario_luso",
               caminho_icone=Path("jogos/super-mario-luso/downloads/mario_luso.png"),
               caminho_icone_fundo=Path("jogos/super-mario-luso/downloads/mario_luso_bg.png"),
