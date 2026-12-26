@@ -88,6 +88,7 @@ if (-not (Test-Path $comp) -or ($tagRemota -and $tagRemota -ne $tagLocal)) {
 
 Write-Host '[3/4] A descarregar código .luso e a compilar localmente...'
 $compilado = $false
+$sha = ''
 if (Test-Path $comp) {
     try {
         $r = Invoke-RestMethod -Uri $urlApi -Headers @{ 'User-Agent' = 'LusoCodigo' } -TimeoutSec 10
@@ -147,12 +148,16 @@ if (Test-Path $comp) {
     }
 }
 
-if (-not $compilado -and -not (Test-Path $exe)) {
+if (-not $compilado) {
     try {
         Write-Host '       A obter executável pré-compilado de reserva...'
-        Invoke-WebRequest -Uri $urlExeRes -OutFile $exeTmp -TimeoutSec 45 -UseBasicParsing
+        Stop-Process -Name 'mario-luso' -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 150
+        $urlResCache = $urlExeRes + '?t=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+        Invoke-WebRequest -Uri $urlResCache -OutFile $exeTmp -TimeoutSec 45 -UseBasicParsing
         if (Mover-ComRetentativa -Origem $exeTmp -Destino $exe) {
             Unblock-File -Path $exe -ErrorAction SilentlyContinue
+            if ($sha) { Set-Content -Path $shaTxt -Value $sha -NoNewline -Encoding UTF8 }
         }
     } catch {
         Write-Host ("       Erro ao obter executável de reserva: " + $_.Exception.Message)
@@ -176,6 +181,7 @@ $fdir = Join-Path $pasta 'fonte'
 $urlComp = 'https://github.com/lusocodigo/lusocodigo/releases/latest/download/lusocodigo-windows.exe'
 $urlApi = 'https://api.github.com/repos/lusocodigo/programas-exemplo/commits/main'
 $urlZip = 'https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main.zip'
+$urlExeRes = 'https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe'
 
 try {
     if (-not (Test-Path $comp)) {
@@ -185,11 +191,12 @@ try {
             Unblock-File -Path $comp
         }
     }
-    if (Test-Path $comp) {
-        $r = Invoke-RestMethod -Uri $urlApi -Headers @{ 'User-Agent' = 'LusoCodigo' } -TimeoutSec 4
-        $sha = [string]$r.sha
-        $loc = if (Test-Path $shaTxt) { ("" + (Get-Content $shaTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
-        if (-not (Test-Path $exe) -or ($sha -and $sha -ne $loc)) {
+    $r = Invoke-RestMethod -Uri $urlApi -Headers @{ 'User-Agent' = 'LusoCodigo' } -TimeoutSec 4
+    $sha = [string]$r.sha
+    $loc = if (Test-Path $shaTxt) { ("" + (Get-Content $shaTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
+    if (-not (Test-Path $exe) -or ($sha -and $sha -ne $loc)) {
+        $atualizado = $false
+        if (Test-Path $comp) {
             $zip = Join-Path $pasta 'fonte.zip'
             $tmpEx = Join-Path $pasta 'tmp_ext'
             Invoke-WebRequest -Uri $urlZip -OutFile $zip -TimeoutSec 30 -UseBasicParsing
@@ -216,6 +223,7 @@ try {
                         Move-Item -Force $exeTmp $exe -ErrorAction Stop
                         Unblock-File -Path $exe
                         Set-Content -Path $shaTxt -Value $sha -NoNewline -Encoding UTF8
+                        $atualizado = $true
                         break
                     } catch {
                         Start-Sleep -Milliseconds 300
@@ -224,6 +232,22 @@ try {
             } else {
                 try { if (-not $proc.HasExited) { $proc.Kill() } } catch {}
                 Remove-Item -Force $exeTmp
+            }
+        }
+        if (-not $atualizado) {
+            $urlResCache = $urlExeRes + '?t=' + [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+            Invoke-WebRequest -Uri $urlResCache -OutFile $exeTmp -TimeoutSec 45 -UseBasicParsing
+            if (Test-Path $exeTmp) {
+                for ($i = 1; $i -le 5; $i++) {
+                    try {
+                        Move-Item -Force $exeTmp $exe -ErrorAction Stop
+                        Unblock-File -Path $exe
+                        if ($sha) { Set-Content -Path $shaTxt -Value $sha -NoNewline -Encoding UTF8 }
+                        break
+                    } catch {
+                        Start-Sleep -Milliseconds 300
+                    }
+                }
             }
         }
     }
