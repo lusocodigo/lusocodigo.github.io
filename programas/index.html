@@ -128,7 +128,7 @@
           <span class="kicker">2 · Instalação Local e Auto-Atualização</span>
           <h2>Instalar no Computador (Compilação Universal · Sem Python)</h2>
           <p class="subtitulo">
-            O instalador descarrega o compilador autónomo <strong>LusoCódigo</strong> e o código-fonte único <code>.luso</code>, compila o jogo diretamente na tua máquina e cria <strong>apenas o atalho <code>mario-luso</code></strong> com o ícone oficial (sem consola aberta e com som ativo). Sempre que abres o jogo, verifica se há novidades em <code>programas-exemplo</code> e recompila automaticamente.
+            O instalador descarrega o compilador autónomo <strong>LusoCódigo</strong> e o código-fonte <code>.luso</code>, compila o jogo diretamente na tua máquina e cria o atalho <code>mario-luso</code> com o ícone oficial. Sempre que abres o jogo, verifica se há novidades em <code>programas-exemplo</code> e recompila automaticamente.
           </p>
         </div>
 
@@ -138,13 +138,13 @@
             <h3>Windows (64-bit)</h3>
             <ol class="passos-lista">
               <li>Descarrega e executa o instalador abaixo.</li>
-              <li>Instala em <code>%LOCALAPPDATA%\SuperMarioLuso\</code> sem consola de fundo.</li>
-              <li>Cria apenas o atalho <strong>mario-luso</strong> no Ambiente de Trabalho (com ícone Mário + LusoCódigo e auto-atualização).</li>
+              <li>Instala em <code>%LOCALAPPDATA%\SuperMarioLuso\</code>.</li>
+              <li>Cria o atalho <strong>mario-luso</strong> no Ambiente de Trabalho com atualização automática.</li>
             </ol>
             <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.cmd" download>⬇ Instalar / Atualizar (Windows)</a>
             <div style="margin-top:10px;background:#020617;border:1px solid #1e293b;border-radius:8px;padding:8px 10px;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-                <span style="font-size:0.75rem;color:#94a3b8;">Ou instala direto no PowerShell (sem bloqueios):</span>
+                <span style="font-size:0.75rem;color:#94a3b8;">Ou instala direto no PowerShell:</span>
                 <button class="btn-copiar" type="button" data-copiar-cmd="irm https://lusocodigo.org/jogos/super-mario-luso/downloads/instalar_mario_luso.ps1 | iex">Copiar</button>
               </div>
               <code style="font-size:0.74rem;color:#38bdf8;word-break:break-all;">irm https://lusocodigo.org/jogos/super-mario-luso/downloads/instalar_mario_luso.ps1 | iex</code>
@@ -160,7 +160,7 @@
             <ol class="passos-lista">
               <li>Descarrega o script e dá permissão: <code>chmod +x instalar_atualizar_super_mario_luso.sh</code>.</li>
               <li>Executa <code>./instalar_atualizar_super_mario_luso.sh</code>.</li>
-              <li>Instala em <code>~/.local/share/super-mario-luso/</code> e cria apenas o atalho <strong>mario-luso</strong> com som e auto-atualização.</li>
+              <li>Instala em <code>~/.local/share/super-mario-luso/</code> e cria o atalho <strong>mario-luso</strong> com atualização automática.</li>
             </ol>
             <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/instalar_atualizar_super_mario_luso.sh" download>⬇ Instalar / Atualizar (Linux)</a>
             <p class="link-discreto">
@@ -174,7 +174,7 @@
             <ol class="passos-lista">
               <li>Descarrega o instalador e executa (ou faz <code>chmod +x</code> e abre).</li>
               <li>Instala em <code>~/Library/Application Support/SuperMarioLuso/</code>.</li>
-              <li>Cria apenas <strong>mario-luso.app</strong> no Ambiente de Trabalho (com ícone Mário + LusoCódigo, som e auto-atualização).</li>
+              <li>Cria <strong>mario-luso.app</strong> no Ambiente de Trabalho com atualização automática.</li>
             </ol>
             <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.command" download>⬇ Instalar / Atualizar (macOS)</a>
             <p class="link-discreto">
@@ -198,7 +198,7 @@
             <ul class="passos-lista">
               <li><strong>Andar:</strong> <code>←</code> / <code>→</code> ou <code>A</code> / <code>D</code></li>
               <li><strong>Olhar cima / Agachar e Túnel:</strong> <code>↑</code>/<code>W</code> e <code>↓</code>/<code>S</code></li>
-              <li><strong>Saltar (1 clique por salto):</strong> <code>Espaço</code></li>
+              <li><strong>Saltar:</strong> <code>Espaço</code></li>
               <li><strong>Correr / Segurar e atirar casco:</strong> <code>1</code> ou <code>,</code></li>
               <li><strong>Disparar Fogo:</strong> <code>2</code> ou <code>.</code></li>
               <li><strong>Música / Reiniciar / Mapa:</strong> <code>M</code> · <code>R</code> · <code>Esc</code></li>
@@ -290,7 +290,7 @@ lusocodigo compilar super_mario_luso_2d.luso formato executavel_windows saida ma
     <div class="container">
       <div class="rodape-base">
         <span>Distribuído sob a <strong>Licença MIT</strong> · <a href="/">lusocodigo.org</a></span>
-        <span>Comunidade Lusófona · Código Aberto</span>
+        <span>LusoCódigo · Código Aberto</span>
       </div>
     </div>
   </footer>

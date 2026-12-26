@@ -42,7 +42,7 @@ if (-not (Test-Path $pasta)) {
     New-Item -ItemType Directory -Path $pasta -Force | Out-Null
 }
 
-# Limpar ficheiros obsoletos de instalações anteriores
+# Remove ficheiros temporários ou antigos da pasta de instalação
 foreach ($obsoleto in @(
     'Atualizar_Mario.ps1',
     'Atualizar_Mario.vbs',
@@ -94,7 +94,7 @@ if (Test-Path $comp) {
         $sha = [string]$r.sha
         $loc = if (Test-Path $shaTxt) { ("" + (Get-Content $shaTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
 
-        if (-not (Test-Path $exe) -or $compAtualizado -or ($sha -and $sha -ne $loc)) {
+        if (-not (Test-Path $exe) -or ($sha -and $sha -ne $loc)) {
             $zip = Join-Path $pasta 'fonte.zip'
             $tmpEx = Join-Path $pasta 'tmp_ext'
             Invoke-WebRequest -Uri $urlZip -OutFile $zip -TimeoutSec 45 -UseBasicParsing
@@ -189,7 +189,7 @@ try {
         $r = Invoke-RestMethod -Uri $urlApi -Headers @{ 'User-Agent' = 'LusoCodigo' } -TimeoutSec 4
         $sha = [string]$r.sha
         $loc = if (Test-Path $shaTxt) { ("" + (Get-Content $shaTxt -Raw -ErrorAction SilentlyContinue)).Trim() } else { '' }
-        if (-not (Test-Path $exe) -or $compAtualizado -or ($sha -and $sha -ne $loc)) {
+        if (-not (Test-Path $exe) -or ($sha -and $sha -ne $loc)) {
             $zip = Join-Path $pasta 'fonte.zip'
             $tmpEx = Join-Path $pasta 'tmp_ext'
             Invoke-WebRequest -Uri $urlZip -OutFile $zip -TimeoutSec 30 -UseBasicParsing

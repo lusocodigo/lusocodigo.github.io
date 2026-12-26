@@ -2,7 +2,7 @@
 
 > Aprende a programar em Português — do código simples ao funcionamento real do computador. Compilador multinível pedagógico em LusoCódigo (linguagem 100% Português, Níveis 0.1 a 3), com tabelas externas de arquiteturas e zero dependências externas em tempo de execução.
 
-O LusoCódigo destina-se a quem fala Português e quer aprender a programar e perceber como o computador funciona por dentro sem a barreira inicial do inglês técnico.
+O LusoCódigo nasceu da ideia de ter uma linguagem totalmente em Português, sem necessidade de saber inglês ou decorar siglas curtas, facilitando aprender lógica e depurar código.
 
 - **Estado atual:** versão `0.4.2` (pré-lançamento experimental público, com referências `fraco` seguras, listas genéricas tipadas `lista[Tipo]`, chamadas `sistema_*` multiplataforma com relógio real e áudio limpo, compiladores autónomos sem Python e WebAssembly `executavel_web`; aberto a utilizadores, professores e revisores técnicos para testar e ajudar a evoluir até à versão `1.0.0`).
 - **Licença:** MIT (código aberto e gratuito).
