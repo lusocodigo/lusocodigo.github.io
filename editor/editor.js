@@ -279,7 +279,7 @@ os.chdir(work_dir)
 
 from lusocodigo.ferramentas.dicionario_ortografico import VocabularioLusoCodigo, detetar_nivel_codigo
 from lusocodigo.ferramentas.servidor_editor import ServidorLSP
-from lusocodigo.ferramentas.linha_comandos import main as cli_main
+from lusocodigo.ferramentas.linha_comandos import executar_cli as cli_main
 from lusocodigo.nucleo.recursos import obter_versao_pacote
 
 _VOCAB = VocabularioLusoCodigo()
