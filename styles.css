@@ -1268,6 +1268,14 @@ tr:last-child td {
   margin-bottom: 36px;
 }
 
+.hero-split > div,
+.vitrine-web > *,
+.palco-3d-cartao,
+.palco-3d-legenda {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .hero-editorial h1 {
   margin: 0 0 16px;
   max-width: 100%;
@@ -1367,6 +1375,7 @@ tr:last-child td {
 
 .palco-3d-wrap.modo-3d .palco-2d-poster {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
