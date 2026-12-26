@@ -20,10 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261226c" />
+  <link rel="stylesheet" href="styles.css?v=20261225" />
 </head>
 <body>
-  <a class="skip-link" href="#conteudo-principal">Saltar para o conteúdo</a>
   <header class="topo">
     <div class="container nav">
       <a class="marca" href="/">
@@ -44,39 +43,27 @@
     </div>
   </header>
 
-  <main id="conteudo-principal">
-    <section class="hero hero-editorial" style="border-top:none;">
+  <main>
+    <section class="hero" style="border-top:none;">
       <div class="container">
-        <div class="hero-split">
-          <div>
-            <div>
-              <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Código aberto (MIT) · Sem instalação</span>
-            </div>
-            <h1>Programa em Português, sem saber inglês</h1>
-            <p class="hero-sub">
-              O LusoCódigo é uma linguagem e um compilador 100% em Português, sem precisar de decorar siglas curtas. Mesmo com a IA a escrever código, ter tudo em Português facilita aprender lógica e depurar programas.
-            </p>
-            <div class="acoes">
-              <a class="btn btn-destaque" href="/editor/">▶ Experimentar no Editor Online</a>
-              <a class="btn btn-secundario" href="/transferencias/">Descarregar v0.4.2</a>
-            </div>
-            <p class="hero-link-inline">
-              Ou joga o <a href="/jogos/super-mario-luso/">Super Mário Luso 2D no navegador →</a>
-            </p>
-          </div>
-
-          <div class="hero-emblema-cartao">
-            <div class="hero-emblema-wrap">
-              <img src="assets/logotipo_lusocodigo.png" width="210" height="210" alt="Brasão LusoCódigo" fetchpriority="high" />
-            </div>
-            <pre class="hero-amostra-codigo"><code><span class="tok-palavra">função</span> principal <span class="tok-palavra">devolve</span> <span class="tok-palavra">inteiro_64</span>:
-    escrever_linha(<span class="tok-texto">"Olá, Mundo!"</span>)
-    <span class="tok-palavra">devolver</span> <span class="tok-num">0</span></code></pre>
-            <div class="hero-emblema-rodape">
-              <span>LusoCódigo (linguagem 100% Português)</span>
-              <a href="/editor/">Abrir e executar no navegador →</a>
-            </div>
-          </div>
+        <div class="hero-brasao-wrap">
+          <div class="hero-halo" aria-hidden="true"></div>
+          <img class="hero-logo" src="assets/logotipo_lusocodigo.png" alt="Logótipo LusoCódigo" />
+        </div>
+        <div>
+          <span class="etiqueta"><span class="ponto-vivo" aria-hidden="true"></span> Versão 0.4.2 · Licença MIT</span>
+        </div>
+        <h1>Aprende a programar em Português — do código simples ao computador real</h1>
+        <p class="hero-sub">
+          Começa a escrever os teus primeiros programas sem a barreira do inglês e, quando quiseres,
+          vê como o processador funciona por dentro. Um compilador real
+          (Níveis 0.1 a 3), 6 arquiteturas em ficheiros JSON e zero dependências externas.
+        </p>
+        <div class="acoes">
+          <a class="btn btn-destaque" href="/editor/">▶ Escrever no Navegador</a>
+          <a class="btn btn-primario" href="/jogos/super-mario-luso/">▶ Jogar Demo 2D</a>
+          <a class="btn btn-secundario" href="/comecar/">Começar</a>
+          <a class="btn btn-secundario" href="/transferencias/">Descarregar v0.4.2</a>
         </div>
 
         <div class="metricas">
@@ -128,7 +115,8 @@ enquanto sistema_janela_ativa(jan):
     sistema_mostrar_janela(jan)</code></pre>
             <div class="acoes" style="justify-content:flex-start; margin-top:0;">
               <a class="btn btn-destaque" href="/jogos/super-mario-luso/">▶ Jogar no Navegador</a>
-              <a class="btn btn-secundario" href="/programas/#instalar">Instalar no PC / Mac</a>
+              <a class="btn btn-primario" href="/programas/#instalar">Instalar no PC / Mac</a>
+              <a class="btn btn-secundario" href="/programas/">Ver Programas</a>
             </div>
           </div>
         </div>
@@ -148,7 +136,7 @@ enquanto sistema_janela_ativa(jan):
             <h3>7 Níveis e 6 Arquiteturas</h3>
             <p>Compara o mesmo código do binário (<code>0.1</code>) ao alto nível (<code>3</code>), as arquiteturas em JSON e os formatos de saída.</p>
             <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
-              <a class="btn btn-primario" href="/niveis/">Ver os 7 Níveis</a>
+              <a class="btn btn-primario" href="/niveis/">Ver Níveis</a>
             </div>
           </article>
 
@@ -157,16 +145,17 @@ enquanto sistema_janela_ativa(jan):
             <h3>Instalar e Começar</h3>
             <p>Guia passo a passo para o teu primeiro programa <code>.luso</code> e downloads diretos sem Python ou via PyPI.</p>
             <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
-              <a class="btn btn-primario" href="/comecar/">Ver Guia de Início</a>
+              <a class="btn btn-primario" href="/comecar/">Começar</a>
+              <a class="btn btn-secundario" href="/transferencias/">Transferências</a>
             </div>
           </article>
 
           <article class="cartao">
             <div class="cartao-icone">Aa</div>
             <h3>Sobre o Projeto</h3>
-            <p>Linguagem 100% em Português para aprender lógica e depurar código com facilidade, em código aberto (Licença MIT).</p>
+            <p>Nascido para programar em Português sem saber inglês ou decorar siglas curtas, facilitando aprender lógica e depurar código (Licença MIT).</p>
             <div class="acoes" style="justify-content:flex-start; margin-top:16px;">
-              <a class="btn btn-secundario" href="/institucional/">Ler Sobre o Projeto</a>
+              <a class="btn btn-secundario" href="/institucional/">Saber Mais</a>
             </div>
           </article>
         </div>
