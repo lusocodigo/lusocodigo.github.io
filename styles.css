@@ -755,7 +755,7 @@ footer {
 }
 
 .rede-link:hover {
-  border-color: var(--destaque);
+  border-color: var(--ouro);
   color: var(--texto);
   transform: translateY(-1px);
 }
@@ -1154,54 +1154,6 @@ tr:last-child td {
   line-height: 1.55;
   overflow-x: auto;
   color: #dbeafe;
-}
-
-/* Cartões visuais na galeria de Programas Web */
-.cartao-programa {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  overflow: hidden;
-}
-
-.cartao-media {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: #040912;
-  overflow: hidden;
-  border-bottom: 1px solid var(--borda-suave);
-}
-
-.cartao-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.cartao-programa:hover .cartao-media img {
-  transform: scale(1.04);
-}
-
-.cartao-selo {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(5, 12, 23, 0.86);
-  border: 1px solid rgba(229, 185, 78, 0.4);
-  color: var(--ouro-brilho);
-  font-size: 0.74rem;
-  font-weight: 600;
-}
-
-.cartao-corpo {
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 }
 
 .cartao-tags {

@@ -283,7 +283,7 @@ if (-not $NaoAbrir) {
     if (Test-Path $exe) {
         Start-Process -FilePath $exe -WorkingDirectory $pasta
     } else {
-        Write-Host 'Não foi possível preparar o jogo. Verifique a ligação à Internet.'
+        Write-Host 'Não foi possível preparar o jogo. Verifica a ligação à Internet.'
         exit 1
     }
 }

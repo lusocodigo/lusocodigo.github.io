@@ -17,9 +17,12 @@ URL_TAR="https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main
 URL_HTML="https://lusocodigo.org/jogos/super-mario-luso/index.html"
 URL_ICO="https://lusocodigo.org/jogos/super-mario-luso/downloads/mario_luso.png"
 
+echo "[1/3] A preparar pasta local e ícone oficial do mario-luso..."
 mkdir -p "$PASTA" "$APPS_DIR" "$DESK_DIR"
 curl -fsSL --max-time 15 "$URL_ICO" -o "$ICONE" 2>/dev/null || true
 
+echo "[2/3] A configurar lançador e compilação automática local..."
+# Gera o lançador que descarrega o compilador, compila o código .luso ou usa a reserva pré-compilada.
 cat > "$LANCAR" << 'EOF'
 #!/usr/bin/env bash
 PASTA="$HOME/.local/share/super-mario-luso"
@@ -34,6 +37,7 @@ URL_TAR="https://github.com/lusocodigo/programas-exemplo/archive/refs/heads/main
 URL_BIN_RES="https://lusocodigo.org/jogos/super-mario-luso/downloads/super_mario_luso_linux"
 URL_HTML="https://lusocodigo.org/jogos/super-mario-luso/index.html"
 
+# Descarrega o compilador autónomo caso ainda não exista localmente.
 if [ ! -x "$COMP" ]; then
   if curl -fsSL --max-time 120 "$URL_COMP" -o "$COMP.tmp"; then
     mv -f "$COMP.tmp" "$COMP"
@@ -43,6 +47,7 @@ if [ ! -x "$COMP" ]; then
   fi
 fi
 
+# Verifica o último commit do repositório de exemplos para atualizar e recompilar quando necessário.
 SHA="$(curl -fsSL --max-time 4 -H "User-Agent: LusoCodigo" "$URL_API" 2>/dev/null | sed -n 's/.*"sha"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1 || true)"
 LOC=""
 [ -f "$SHA_TXT" ] && LOC="$(tr -d '[:space:]' < "$SHA_TXT")"
@@ -85,6 +90,7 @@ if [ ! -x "$JOGO_BIN" ] || { [ -n "$SHA" ] && [ "$SHA" != "$LOC" ]; }; then
   fi
 fi
 
+# Inicia o binário nativo em X11 ou abre a versão HTML autónoma em janela de aplicação.
 if [ -x "$JOGO_BIN" ] && [ -S /tmp/.X11-unix/X0 ]; then
   exec "$JOGO_BIN"
 fi
@@ -105,6 +111,8 @@ fi
 EOF
 chmod +x "$LANCAR"
 
+echo "[3/3] A criar atalhos do sistema e a iniciar o mario-luso..."
+# Remove atalhos obsoletos de versões anteriores e cria a entrada atual no menu e ambiente de trabalho.
 rm -f "$APPS_DIR/mario.desktop" "$DESK_DIR/Mario.desktop" "$DESK_DIR/Atualizar Mario.desktop" 2>/dev/null || true
 
 cat > "$APPS_DIR/mario-luso.desktop" << EOF

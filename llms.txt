@@ -4,23 +4,23 @@
 
 O LusoCódigo nasceu da ideia de ter uma linguagem totalmente em Português, sem necessidade de saber inglês ou decorar siglas curtas, facilitando aprender lógica e depurar código.
 
-- **Estado atual:** versão `0.4.2` (pré-lançamento experimental público, com referências `fraco` seguras, listas genéricas tipadas `lista[Tipo]`, chamadas `sistema_*` multiplataforma com relógio real e áudio limpo, compiladores autónomos sem Python e WebAssembly `executavel_web`; aberto a utilizadores, professores e revisores técnicos para testar e ajudar a evoluir até à versão `1.0.0`).
+- **Estado atual:** versão `0.4.3` (pré-lançamento experimental público, com listas genéricas tipadas `lista[Tipo]`, referências `fraco`, chamadas `sistema_*` multiplataforma com relógio real e áudio multi-timbre, armazenamento local com `sistema_guardar_valor` e `sistema_ler_valor`, compiladores autónomos sem Python, WebAssembly `executavel_web` e empacotamento nativo Android `executavel_android` em `.apk`; aberto a utilizadores, professores e revisores técnicos para testar e ajudar a evoluir até à versão `1.0.0`).
 - **Licença:** MIT (código aberto e gratuito).
 - **Requisitos:** executáveis autónomos (sem Python) em Windows, Linux e macOS, ou pacote Python `>= 3.12` (zero dependências externas em tempo de execução).
-- **Instalação rápida:** download direto em https://lusocodigo.org/transferencias/ ou `python -m pip install lusocodigo` (PyPI).
+- **Instalação rápida:** transferência direta em https://lusocodigo.org/transferencias/ ou `python -m pip install lusocodigo` (PyPI).
 
 ## Níveis Pedagógicos e Arquiteturas
 
-- **7 Níveis contínuos:** `0.1` (Binário Direto e Visual `0`/`1` e `█`/`░`), `0.2` (Hexadecimal Direto), `0.3` (Montagem Clássica 1-para-1 nativa), `0.4` (Montagem Luso com ordem `origem → destino` e preposições), `1` (Montagem Portátil multi-arquitetura), `2` (Estruturado com tipagem estática) e `3` (Alto Nível com estruturas, `lista` e `lista[Tipo]`, referências `fraco` seguras, contagem automática de referências e biblioteca padrão).
+- **7 Níveis contínuos:** `0.1` (Binário Direto e Visual `0`/`1` e `█`/`░`), `0.2` (Hexadecimal Direto), `0.3` (Montagem Clássica 1-para-1 nativa), `0.4` (Montagem Luso com ordem `origem → destino` e preposições), `1` (Montagem Portátil multi-arquitetura), `2` (Estruturado com tipagem estática) e `3` (Alto Nível com estruturas, `lista` e `lista[Tipo]`, referências `fraco`, contagem automática de referências e biblioteca padrão).
 - **6 Arquiteturas orientadas a dados (JSON validado por esquema):** `x86_64`, `arm64`, `riscv64`, `avr`, `z80` e `mos6502`.
-- **Empacotadores nativos e Web:** executáveis e objetos para Linux, Windows e macOS, WebAssembly (`executavel_web`, `modulo_web`), binário puro e hexadecimal Intel.
+- **Empacotadores nativos e Web:** executáveis e objetos para Linux, Windows e macOS, pacote Android (`executavel_android`, `.apk`), WebAssembly (`executavel_web`, `modulo_web`), binário puro e hexadecimal Intel.
 
 ## Páginas Principais do Site
 
 - [Página Inicial](https://lusocodigo.org/): Visão geral do compilador, jogo 2D em WebAssembly, explorador interativo dos 7 níveis e comandos da consola.
-- [Começar do Zero](https://lusocodigo.org/comecar/): Guia passo a passo para iniciantes (download direto sem Python ou `pip install lusocodigo`, extensão de editor e primeiro programa `ola.luso`).
+- [Começar do Zero](https://lusocodigo.org/comecar/): Guia passo a passo para iniciantes (transferência direta sem Python ou `pip install lusocodigo`, extensão de editor e primeiro programa `ola.luso`).
 - [Editor Online e Consola](https://lusocodigo.org/editor/): Escreve, verifica, corrige e executa programas `.luso` no navegador sem instalar nada, com partilha comunitária em `lusocodigo/o-meu-primeiro-programa`.
-- [Transferências e Versões](https://lusocodigo.org/transferencias/): Download direto do compilador autónomo (Windows, Linux, macOS), pacotes `.whl`/`.tar.gz` e extensão `.vsix`.
+- [Transferências e Versões](https://lusocodigo.org/transferencias/): Transferência direta do compilador autónomo (Windows, Linux, macOS), pacotes `.whl`/`.tar.gz` e extensão `.vsix`.
 - [Os 7 Níveis e Arquiteturas](https://lusocodigo.org/niveis/): Tabela comparativa dos níveis `0.1` a `3`, arquiteturas, formatos e ferramentas (`simular`, `inspecionar`, `traduzir`, `desmontar`, `corrigir`).
 - [Programas Web](https://lusocodigo.org/programas/): Jogos e exemplos em `.luso` compilados para WebAssembly e instaladores locais sem Python.
 - [Visão do Projeto e Sustentabilidade](https://lusocodigo.org/institucional/): Objetivo do projeto, transparência sobre a origem com apoio de Inteligência Artificial e plano de sustentabilidade.

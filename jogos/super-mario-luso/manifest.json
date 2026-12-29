@@ -1,7 +1,7 @@
 {
   "name": "Super Mário Luso 2D",
   "short_name": "Mário Luso",
-  "description": "Jogo de plataformas escrito 100% em LusoCódigo (.luso) a correr offline em WebAssembly.",
+  "description": "Jogo de plataformas escrito 100% em LusoCódigo (.luso) a correr em WebAssembly sem ligação à rede.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

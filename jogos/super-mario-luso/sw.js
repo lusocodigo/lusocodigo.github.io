@@ -43,6 +43,6 @@ self.addEventListener("fetch", (evento) => {
         }
         return resposta;
       })
-      .catch(() => caches.match(evento.request).then((cached) => cached || caches.match("./index.html")))
+      .catch(() => caches.match(evento.request).then((guardada) => guardada || caches.match("./index.html")))
   );
 });

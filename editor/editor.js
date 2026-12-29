@@ -1,6 +1,7 @@
 (function () {
   "use strict";
 
+  // Exemplos pré-carregados por nível pedagógico.
   const EXEMPLOS = {
     ola_mundo: `; O teu primeiro programa em LusoCódigo (Nível 3)
 
@@ -102,6 +103,7 @@ ciclo:
 `
   };
 
+  // Vocabulário base para realce sintático em tempo real.
   const PALAVRAS = new Set([
     "função", "devolve", "devolver", "se", "se_não", "se_não_se", "enquanto",
     "para_cada", "em", "de", "até", "quebrar", "continuar", "estrutura",
@@ -128,6 +130,7 @@ ciclo:
     "para", "em", "de", "com", "por", "a", "sobre", "no", "na", "do", "da", "ao"
   ]);
 
+  // Referências aos elementos da interface do editor e painéis de saída.
   const elEstado = document.getElementById("estado-motor");
   const elSaidaEstado = document.getElementById("saida-estado");
   const elExemplo = document.getElementById("select-exemplo");
@@ -178,6 +181,7 @@ ciclo:
   let sugestoesAtuais = [];
   let idxSugestao = 0;
 
+  // Realce de sintaxe, numeração de linhas e gestão das abas de saída.
   function escaparHtml(str) {
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -285,6 +289,7 @@ ciclo:
     });
   }
 
+  // Inicialização do motor Python (Pyodide) e do servidor LSP no navegador.
   async function inicializarPyodide() {
     try {
       const pyodideScript = document.createElement("script");
@@ -356,7 +361,7 @@ _SNIPPETS_INICIANTE = [
     ("sistema_desenhar_retângulo", "sistema_2d", "sistema_desenhar_retângulo($0, 10, 10, 40, 40, 0xE5B94E)", "Desenha um retângulo preenchido na janela."),
     ("sistema_mostrar_janela", "sistema_2d", "sistema_mostrar_janela($0)", "Atualiza o ecrã com o desenho atual."),
     ("sistema_tecla_premida", "sistema_2d", "sistema_tecla_premida($0)", "Verifica se uma tecla (ex.: 32=Espaço, 37/39=Setas) está premida."),
-    ("sistema_esperar_milissegundos", "sistema_2d", "sistema_esperar_milissegundos($0)", "Pausa a execução em milissegundos (ex.: 16 para ~60 FPS)."),
+    ("sistema_esperar_milissegundos", "sistema_2d", "sistema_esperar_milissegundos($0)", "Pausa a execução em milissegundos (ex.: 16 para ~60 quadros por segundo)."),
     ("sistema_tocar_som", "sistema_audio", "sistema_tocar_som($0, 120)", "Toca um som (frequência em Hz, duração em ms)."),
 ]
 
@@ -559,6 +564,7 @@ _VERSAO_LUSO = obter_versao_pacote()
     }
   }
 
+  // Compilação, execução em WebAssembly e consola interativa LusoCódigo.
   async function atualizarDiagnosticos() {
     if (!motorPronto) return;
     versaoDoc += 1;
@@ -638,6 +644,7 @@ _VERSAO_LUSO = obter_versao_pacote()
     return res;
   }
 
+  // Sugestões contextuais e inserção de blocos de código com recuo automático.
   function fecharSugestoes() {
     elPopup.classList.remove("visivel");
   }
@@ -737,6 +744,7 @@ _VERSAO_LUSO = obter_versao_pacote()
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
+  // Gestão de eventos de teclado, botões de barra e seleção de exemplos.
   elTextarea.addEventListener("input", function () {
     atualizarRealceELinhas();
     clearTimeout(diagTimer);
@@ -917,12 +925,13 @@ _VERSAO_LUSO = obter_versao_pacote()
     definirSaidaEstado("✓ Guardado: " + nome, "ok");
   });
 
+  // Exportação para formatos nativos/Web, partilha no GitHub e galeria comunitária.
   selExportar.addEventListener("change", async function () {
     const formato = selExportar.value;
     selExportar.value = "";
     if (!formato || !motorPronto) return;
     const base = (elNome.value || "meu_programa").replace(/\.luso$/i, "");
-    const ext = formato === "executavel_web" ? ".html" : formato === "executavel_windows" ? ".exe" : "";
+    const ext = formato === "executavel_web" ? ".html" : formato === "executavel_windows" ? ".exe" : formato === "executavel_android" ? ".apk" : "";
     const saida = "/tmp/work/" + base + ext;
     definirSaidaEstado("A exportar...", "aviso");
     pyodide.globals.set("_arg_codigo", elTextarea.value);

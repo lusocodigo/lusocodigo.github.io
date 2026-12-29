@@ -19,13 +19,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261225" />
   <style>
-    .atalhos-seccao { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .atalho-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
-      border-radius: 999px; border: 1px solid #334155; background: rgba(15, 23, 42, 0.72);
-      color: #cbd5e1; text-decoration: none; font-size: 0.86rem; font-weight: 500;
-    }
-    .atalho-pill:hover { border-color: #2dd4bf; color: #ffffff; }
     .galeria-dupla {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px; margin-bottom: 20px;
@@ -93,14 +86,14 @@
           <span class="kicker">1 · Destaque Principal</span>
           <h2>Super Mário Luso 2D (960×576 HD)</h2>
           <p class="subtitulo">
-            11 níveis temáticos com músicas completas em 2 canais, música da Estrela, passagens secretas, cascos Koopa (agarrar, atirar, chutar e reviver), poderes e brasão oficial das 5 Quinas.
+            11 níveis temáticos com músicas completas em 2 canais, música da Estrela, passagens secretas, cascos de tartaruga (agarrar, atirar, chutar e reviver), poderes e brasão oficial das 5 Quinas.
           </p>
         </div>
 
         <div class="galeria-dupla">
           <a class="galeria-item" href="/jogos/super-mario-luso/">
             <img src="../assets/preview-super-mario-luso.png?v=20261225b" alt="Super Mário Luso 2D — Nível 1 com brasão oficial das 5 Quinas" loading="lazy" />
-            <div class="galeria-legenda">Nível 1 (Planície Lusitana) — Bandeira com brasão das 5 Quinas, moedas brasão e sprites HD.</div>
+            <div class="galeria-legenda">Nível 1 (Planície Lusitana) — Bandeira com brasão das 5 Quinas, moedas brasão e figuras de alta definição.</div>
           </a>
           <a class="galeria-item" href="/jogos/super-mario-luso/">
             <img src="../assets/preview-super-mario-mapa.png?v=20261225b" alt="Super Mário Luso 2D — Mapa do Mundo com 11 níveis" loading="lazy" />
@@ -144,7 +137,7 @@
               <code style="font-size:0.74rem;color:#38bdf8;word-break:break-all;">irm https://lusocodigo.org/jogos/super-mario-luso/downloads/instalar_mario_luso.ps1 | iex</code>
             </div>
             <p class="link-discreto">
-              Download direto: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe" download>super_mario_luso_windows.exe</a> · <a href="/jogos/super-mario-luso/downloads/instalar_mario_luso.ps1" download>instalar_mario_luso.ps1</a>
+              Transferência direta: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_windows.exe" download>super_mario_luso_windows.exe</a> · <a href="/jogos/super-mario-luso/downloads/instalar_mario_luso.ps1" download>instalar_mario_luso.ps1</a>
             </p>
           </article>
 
@@ -152,13 +145,13 @@
             <div class="cartao-icone">LIN</div>
             <h3>Linux (x86_64)</h3>
             <ol class="passos-lista">
-              <li>Descarrega o script e dá permissão: <code>chmod +x instalar_atualizar_super_mario_luso.sh</code>.</li>
+              <li>Descarrega o ficheiro de automação e dá permissão: <code>chmod +x instalar_atualizar_super_mario_luso.sh</code>.</li>
               <li>Executa <code>./instalar_atualizar_super_mario_luso.sh</code>.</li>
               <li>Instala em <code>~/.local/share/super-mario-luso/</code> e cria o atalho <strong>mario-luso</strong> com atualização automática.</li>
             </ol>
             <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/instalar_atualizar_super_mario_luso.sh" download>⬇ Instalar / Atualizar (Linux)</a>
             <p class="link-discreto">
-              Download direto: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_linux" download>super_mario_luso_linux</a>
+              Transferência direta: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_linux" download>super_mario_luso_linux</a>
             </p>
           </article>
 
@@ -172,20 +165,20 @@
             </ol>
             <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/Instalar_Atualizar_Super_Mario_Luso.command" download>⬇ Instalar / Atualizar (macOS)</a>
             <p class="link-discreto">
-              Download direto: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_macos" download>super_mario_luso_macos</a>
+              Transferência direta: <a href="/jogos/super-mario-luso/downloads/super_mario_luso_macos" download>super_mario_luso_macos</a>
             </p>
           </article>
 
           <article class="cartao">
             <div class="cartao-icone">APK</div>
-            <h3>Android (APK e App Offline)</h3>
+            <h3>Android (.apk e Aplicação Web)</h3>
             <ol class="passos-lista">
-              <li><strong>APK nativo (.apk):</strong> compilado diretamente pelo LusoCódigo (<code>formato executavel_android</code>) a partir do mesmo ficheiro <code>.luso</code>.</li>
-              <li><strong>App Offline (PWA):</strong> abre o jogo no Chrome ou Safari móvel e escolhe <strong>Instalar App / Adicionar ao ecrã inicial</strong> (funciona offline sem avisos).</li>
+              <li><strong>Pacote Android (.apk):</strong> compilado diretamente pelo LusoCódigo (<code>formato executavel_android</code>) a partir do mesmo ficheiro <code>.luso</code>.</li>
+              <li><strong>Aplicação sem ligação à rede:</strong> abre o jogo no Chrome ou Safari móvel e escolhe <strong>Instalar App / Adicionar ao ecrã inicial</strong>.</li>
             </ol>
-            <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/super_mario_luso_android.apk" download>⬇ Descarregar APK (Android)</a>
+            <a class="btn btn-primario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/downloads/super_mario_luso_android.apk" download>⬇ Descarregar .apk (Android)</a>
             <div style="margin-top:10px;">
-              <a class="btn btn-secundario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/">📱 Abrir e Instalar como App Offline (PWA)</a>
+              <a class="btn btn-secundario" style="width:100%;justify-content:center;" href="/jogos/super-mario-luso/">📱 Abrir e Instalar sem Ligação à Rede</a>
             </div>
             <p class="link-discreto">
               Como o <code>.apk</code> é distribuído fora da Play Store, o Android pede confirmação para instalar aplicações desconhecidas.
@@ -227,15 +220,15 @@
           <article class="cartao">
             <h3>11 Níveis com Música Própria</h3>
             <ul class="passos-lista">
-              <li><strong>1 · Planície Lusitana:</strong> Tema Overworld completo.</li>
-              <li><strong>2 · Colinas do Sol:</strong> Tema Athletic completo.</li>
-              <li><strong>3 · Gruta Subterrânea:</strong> Tema Underground clássico.</li>
+              <li><strong>1 · Planície Lusitana:</strong> Tema da Planície completo.</li>
+              <li><strong>2 · Colinas do Sol:</strong> Tema das Colinas completo.</li>
+              <li><strong>3 · Gruta Subterrânea:</strong> Tema da Gruta clássico.</li>
               <li><strong>4 · Ponte das Nuvens:</strong> Valsa clássica 3/4.</li>
               <li><strong>5 · Fortaleza Final:</strong> Tema do Castelo + tema da Estrela.</li>
               <li><strong>6 · Terras de Gelo:</strong> Neve, plataformas e passagens secretas.</li>
               <li><strong>7 · Cidadela do Dragão:</strong> Desafio com lava e fortaleza.</li>
               <li><strong>8 · Deserto das Pirâmides:</strong> Dunas, pirâmides e tema do Deserto.</li>
-              <li><strong>9 · Armada Aérea Final:</strong> Navios aéreos e marcha Airship.</li>
+              <li><strong>9 · Armada Aérea Final:</strong> Navios aéreos e marcha da Armada Aérea.</li>
               <li><strong>10 · Estrada Estelar:</strong> Plataformas celestes e tema estelar.</li>
               <li><strong>11 · Selva Tropical:</strong> Copa das árvores, plataformas e serenata coral.</li>
             </ul>
