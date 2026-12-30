@@ -137,7 +137,7 @@ jobs:
               for fp in sorted(src.rglob("*")):
                   if not fp.is_file() or "__pycache__" in fp.parts or fp.suffix == ".pyc":
                       continue
-                  if fp.suffix in {".py", ".json", ".luso"}:
+                  if fp.suffix in {".py", ".json", ".luso", ".html"}:
                       zf.write(fp, "lusocodigo/" + str(fp.relative_to(src)).replace("\\", "/"))
           PY
 
