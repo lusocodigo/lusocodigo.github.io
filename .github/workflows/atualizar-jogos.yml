@@ -31,11 +31,17 @@ jobs:
           python - << 'PY'
           from pathlib import Path
           import hashlib, json, re, zipfile
+          from lusocodigo.nucleo.nivel3 import compilar_nivel3
           from lusocodigo.nucleo.nivel3.tradutor_n3 import traduzir_nivel3_para_nivel2
           from lusocodigo.nucleo.nivel2.sintatico_n2 import analisar_nivel2
           from lusocodigo.nucleo.nivel2.gerador_wasm import compilar_programa_n2_para_wasm
+          from lusocodigo.nucleo.recursos import obter_diretorio_tabelas
+          from lusocodigo.nucleo.tabela import carregar_tabela_arquivo
           from lusocodigo.empacotadores.executavel_web import empacotar_html_web, gravar_modulo_web
           from lusocodigo.empacotadores.executavel_android import gravar_executavel_android, verificar_assinatura_apk_v2
+          from lusocodigo.empacotadores.executavel_windows import gravar_pe_executavel
+          from lusocodigo.empacotadores.executavel_linux import gravar_elf64_executavel
+          from lusocodigo.empacotadores.executavel_macos import gravar_macho64_executavel
 
           url_atualizacao = "https://lusocodigo.org/jogos/super-mario-luso/"
           fonte = Path("/tmp/programas-exemplo/jogos/super_mario_luso/super_mario_luso_2d.luso")
@@ -130,6 +136,29 @@ jobs:
           )
           assert verificar_assinatura_apk_v2(apk_path.read_bytes()), "Assinatura APK v2 inválida"
 
+          codigo_fonte_jogo = fonte.read_text(encoding="utf-8")
+          tabela_x86 = carregar_tabela_arquivo(obter_diretorio_tabelas() / "x86_64.json")
+
+          res_win = compilar_nivel3(codigo_fonte_jogo, tabela_x86, diretorio_base=fonte.parent, alvo_so="windows_pe")
+          exe_win = gravar_pe_executavel(res_win, Path("jogos/super-mario-luso/downloads/super_mario_luso_windows.exe"))
+          assert b"CreateFileA" in exe_win.read_bytes(), "Importação CreateFileA em falta no executável Windows"
+          with zipfile.ZipFile(
+              Path("jogos/super-mario-luso/downloads/super_mario_luso_windows.zip"),
+              "w",
+              compression=zipfile.ZIP_DEFLATED,
+              compresslevel=9,
+          ) as zf_win:
+              zf_win.write(exe_win, "super_mario_luso_windows.exe")
+
+          res_lin = compilar_nivel3(codigo_fonte_jogo, tabela_x86, diretorio_base=fonte.parent, alvo_so="linux_x86_64")
+          exe_lin = gravar_elf64_executavel(res_lin, Path("jogos/super-mario-luso/downloads/super_mario_luso_linux"))
+          assert exe_lin.read_bytes()[:4] == b"\x7fELF", "Cabeçalho ELF inválido"
+
+          res_mac = compilar_nivel3(codigo_fonte_jogo, tabela_x86, diretorio_base=fonte.parent, alvo_so="macho")
+          exe_mac = gravar_macho64_executavel(res_mac, Path("jogos/super-mario-luso/downloads/super_mario_luso_macos"))
+          mac_bytes = exe_mac.read_bytes()
+          assert b"_open\x00" in mac_bytes and b"__NSGetExecutablePath\x00" in mac_bytes, "Símbolos macOS em falta"
+
           src = Path("/tmp/lusocodigo/fonte/lusocodigo")
           dest_zip = Path("editor/lusocodigo_runtime.zip")
           dest_zip.parent.mkdir(parents=True, exist_ok=True)
@@ -145,7 +174,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jogos/super-mario-luso/index.html jogos/super-mario-luso/super_mario_luso.wasm jogos/super-mario-luso/estilo.css jogos/super-mario-luso/versao.json jogos/super-mario-luso/downloads/super_mario_luso_android.apk editor/lusocodigo_runtime.zip
+          git add jogos/super-mario-luso/index.html jogos/super-mario-luso/super_mario_luso.wasm jogos/super-mario-luso/estilo.css jogos/super-mario-luso/versao.json jogos/super-mario-luso/downloads/super_mario_luso_android.apk jogos/super-mario-luso/downloads/super_mario_luso_windows.exe jogos/super-mario-luso/downloads/super_mario_luso_windows.zip jogos/super-mario-luso/downloads/super_mario_luso_linux jogos/super-mario-luso/downloads/super_mario_luso_macos editor/lusocodigo_runtime.zip
           if git diff --cached --quiet; then
             echo "Sem alterações no jogo compilado."
           else
